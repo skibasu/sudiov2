@@ -5,13 +5,14 @@
     background: transparent !important;
     box-shadow: none !important;
     color: #000 !important;
+
     /* Black prints faster */
     text-shadow: none !important;
   }
 
-  .mainHeader,
-  .mainFooter,
-  .wpFooter {
+  .main-header,
+  .main-footer,
+  .wp-footer {
     display: none !important;
   }
 
@@ -21,7 +22,7 @@
   }
 
   [href]::after {
-    content: '('attr(href)')';
+    content: '(' attr(href) ')';
     display: inline;
   }
 
@@ -30,8 +31,9 @@
     max-inline-size: 100%;
   }
 
-  abbr[title]::after { /* stylelint-disable-line selector-no-qualifying-type */
-    content: '('attr(title)')';
+  abbr[title]::after {
+    /* stylelint-disable-line selector-no-qualifying-type */
+    content: '(' attr(title) ')';
   }
 
   /**
@@ -50,7 +52,7 @@
 
   pre,
   blockquote {
-    border: 1px solid #999;
+    border: 0.0625rem solid #999;
     page-break-inside: avoid;
   }
 

@@ -1,5 +1,5 @@
 <flynt-component name="NavigationFooter">
-  <div class="container">
+  <div class="sudio-container py-6">
     {% if menu %}
       <nav class="navigation" aria-label="{{ labels.ariaLabel }}">
         {% include 'Partials/_menu.twig' with {'items': menu.get_items, 'level': '0', 'maxLevel': maxLevel} only %}

@@ -1,0 +1,5 @@
+@import './sudio-theme.css';
+
+body {
+  @apply bg-sudio-canvas font-sudio text-sudio-body text-sudio-text;
+}

@@ -1,20 +1,18 @@
 import { defineConfig, loadEnv } from 'vite'
+import tailwindcss from '@tailwindcss/vite'
 import autoprefixer from 'autoprefixer'
 import flynt from './vite-plugin-flynt'
-import globImporter from 'node-sass-glob-importer'
 import FullReload from 'vite-plugin-full-reload'
 import fs from 'fs'
 
-const wordpressHost = 'http://localhost:3000'
+const wordpressHost = 'http://sudiov2.local'
 
 const dest = './dist'
 const entries = [
-  './assets/admin.js',
-  './assets/admin.scss',
-  './assets/main.js',
-  './assets/main.scss',
+  './assets/main.ts',
+  './assets/sudio.css',
   './assets/print.scss',
-  './assets/editor-style.scss'
+  './assets/editor-style.css'
 ]
 const watchFiles = [
   '*.php',
@@ -27,17 +25,14 @@ const watchFiles = [
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const host = env.VITE_DEV_SERVER_HOST || wordpressHost
-  const isSecure = host.indexOf('https://') === 0 && (env.VITE_DEV_SERVER_KEY || env.VITE_DEV_SERVER_CERT)
+  const isSecure =
+    host.indexOf('https://') === 0 &&
+    (env.VITE_DEV_SERVER_KEY || env.VITE_DEV_SERVER_CERT)
 
   return {
     base: './',
     css: {
       devSourcemap: true,
-      preprocessorOptions: {
-        scss: {
-          importer: globImporter()
-        }
-      },
       postcss: {
         plugins: [autoprefixer()]
       }
@@ -47,8 +42,9 @@ export default defineConfig(({ mode }) => {
         '@': __dirname
       }
     },
-    plugins: [flynt({ dest, host }), FullReload(watchFiles)],
+    plugins: [tailwindcss(), flynt({ dest, host }), FullReload(watchFiles)],
     server: {
+      cors: { origin: new URL(host).origin },
       https: isSecure
         ? {
             key: fs.readFileSync(env.VITE_DEV_SERVER_KEY),

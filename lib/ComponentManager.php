@@ -183,7 +183,7 @@ class ComponentManager
     }
 
     /**
-     * Get all components that have a script.js file.
+     * Get all components that have a TypeScript or JavaScript entry.
      */
     public function getComponentsWithScript(): array
     {
@@ -191,7 +191,7 @@ class ComponentManager
         foreach ($this->components as $componentName => $componentPath) {
             $componentPath = str_replace('/dist/', '/', $componentPath);
             $relativeComponentPath = trim(str_replace(get_template_directory() . '/Components/', '', $componentPath), '/');
-            if (file_exists($componentPath . '/script.js')) {
+            if (is_file($componentPath . '/script.ts') || is_file($componentPath . '/script.js')) {
                 $componentsWithScripts[$componentName] = $relativeComponentPath;
             }
         }

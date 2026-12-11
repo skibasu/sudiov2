@@ -1,7 +1,5 @@
-<flynt-component name="BlockWysiwyg" class="componentSpacing" {{ options.theme ? 'data-theme="' ~ options.theme ~ '"' }}>
-  <div class="container">
-    <div class="content" data-size="{{ options.size }}" data-align="{{ options.align }}" data-text-align="{{ options.textAlign }}">
-      {{ contentHtml|e('wp_kses_post') }}
-    </div>
+<flynt-component name="BlockWysiwyg" class="sudio-section text-sudio-body">
+  <div class="mx-auto max-w-[55rem]">
+    {{ contentHtml|e('wp_kses_post') }}
   </div>
 </flynt-component>

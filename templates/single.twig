@@ -1,18 +1,13 @@
 {% extends 'templates/_document.twig' %}
 
 {% block content %}
-  <article>
-    <header>
-      {{ renderComponent('BlockPostHeader', {post: post}) }}
-    </header>
-    <section class="wp-block-post-content has-global-padding is-layout-constrained">
-        {{ post.content }}
-    </section>
-    <footer>
-      {{ renderComponent('BlockPostFooter', {post: post}) }}
-    </footer>
-    <section>
-      {{ renderComponent('GridPostsLatest', {'taxonomies': post.categories(), 'options': {'theme': 'light', 'maxColumns': 3}}) }}
-    </section>
+  <article class="sudio-section">
+    <div class="mx-auto max-w-[55rem]">
+      <h1 class="text-sudio-heading-1">{{ post.title|e }}</h1>
+      {% if post.thumbnail %}
+        <img src="{{ post.thumbnail.src|e('esc_url') }}" alt="{{ post.thumbnail.alt|e }}">
+      {% endif %}
+      {{ post.content }}
+    </div>
   </article>
 {% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'templates/_document.twig' %}
+
+{% block layout %}
+  <main id="mainContent" class="absolute inset-0 grid place-items-center bg-sudio-surface p-5">
+    <h1 class="m-0 max-w-full" aria-label="Sudio">
+      <span class="block max-w-full" aria-hidden="true">
+        {% include 'assets/images/sudio-intro.svg' only %}
+      </span>
+    </h1>
+  </main>
+{% endblock %}

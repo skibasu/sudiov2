@@ -1,7 +1,10 @@
-<ul class="menu">
+<ul class="m-0 flex list-none flex-wrap items-center gap-x-[3.875rem] gap-y-2 p-0">
   {% for item in items %}
-    <li class="item {{- item.current ? ' current-menu-item' }}">
-      <a class="link" href="{{ item.link|e('esc_url') }}" {{- item.is_external or item.is_target_blank ? ' target="_blank" rel="noopener noreferrer"' -}}>{{ item.title }}</a>
+    <li>
+      <a class="inline-block rounded-[0.25rem] px-3 py-2 text-sudio-navigation no-underline hover:bg-sudio-hover aria-[current=page]:bg-sudio-active"
+         href="{{ item.link|e('esc_url') }}"
+         {% if item.current %}aria-current="page"{% endif %}
+         {% if item.is_external or item.is_target_blank %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.title|e }}</a>
     </li>
   {% endfor %}
 </ul>

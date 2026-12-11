@@ -1,5 +1,3 @@
-{% extends 'templates/_document.twig' %}
+{% extends 'templates/index.twig' %}
 
-{% block content %}
-  {{ renderComponent('ListSearchResults', {posts: posts, pagination: posts.pagination, searchTerm: searchTerm}) }}
-{% endblock %}
+{% block listTitle %}{{ __('Wyniki wyszukiwania', 'flynt')|e }} — {{ searchQuery|e }}{% endblock %}

@@ -1,8 +1,15 @@
 {% extends 'templates/_document.twig' %}
 
 {% block content %}
-  {{ renderComponent('GridPostsArchive', {posts: posts}) }}
-  {% for component in post.meta('pageComponents') %}
-    {{ renderComponent(component) }}
-  {% endfor %}
+  <section class="sudio-section">
+    <h1 class="text-sudio-heading-2">{% block listTitle %}{{ title|default(site.title)|e }}{% endblock %}</h1>
+    {% for item in posts %}
+      <article>
+        <h2 class="text-sudio-card"><a href="{{ item.link|e('esc_url') }}">{{ item.title|e }}</a></h2>
+      </article>
+    {% else %}
+      <p>{{ __('Brak wyników.', 'flynt')|e }}</p>
+    {% endfor %}
+    {{ function('get_the_posts_pagination') }}
+  </section>
 {% endblock %}

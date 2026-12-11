@@ -1,0 +1,61 @@
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import './sudio-theme.css';
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+
+@source "../Components";
+@source "../templates";
+@source "../inc";
+@source "./scripts";
+@source "./main.ts";
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    @apply box-border;
+  }
+
+  body {
+    @apply m-0 bg-sudio-canvas font-sudio text-sudio-body text-sudio-text;
+  }
+
+  flynt-component {
+    @apply block;
+  }
+
+  img,
+  svg {
+    @apply block h-auto max-w-full;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+
+  a {
+    @apply text-inherit;
+  }
+
+  :focus-visible {
+    @apply outline-solid outline-[0.125rem] outline-sudio-text outline-offset-[0.1875rem];
+  }
+}
+
+@layer components {
+  .skip-link {
+    @apply absolute start-4 top-0 z-10 -translate-y-[110%] bg-sudio-surface px-4 py-3 focus:translate-none;
+  }
+}
+
+@utility sudio-container {
+  @apply box-border w-full px-[1.25rem] md:px-[1.875rem] lg:px-[2.5rem] 2xl:px-[3.75rem] 3xl:px-[5.625rem] 4xl:px-[7.5rem];
+}
+
+@utility sudio-section {
+  @apply sudio-container py-[1.25rem] md:py-[1.875rem] lg:py-[2.5rem];
+}

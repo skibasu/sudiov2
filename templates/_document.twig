@@ -8,15 +8,14 @@
   </head>
   <body>
     {{ function('wp_body_open') }}
-    <a href="#mainContent" class="visuallyHidden-focusable">
+    <a href="#mainContent" class="skip-link">
       {{- theme.labels.skipToMainContent|e -}}
     </a>
     {% block layout %}
       <div class="pageWrapper">
-        <header class="mainHeader">
+        <header class="main-header">
           {% block header %}
             {{ renderComponent('NavigationMain') }}
-            {{ renderComponent('NavigationBurger') }}
           {% endblock %}
         </header>
         <main id="mainContent" class="mainContent" aria-label="{{- theme.labels.mainContentAriaLabel|e -}}">
@@ -28,14 +27,14 @@
             {% endblock %}
           {% endif %}
         </main>
-        <footer class="mainFooter">
+        <footer class="main-footer">
           {% block footer %}
             {{ renderComponent('NavigationFooter') }}
           {% endblock %}
         </footer>
       </div>
     {% endblock %}
-    <div class="wpFooter">
+    <div class="wp-footer">
       {{ function('wp_footer') }}
     </div>
   </body>
