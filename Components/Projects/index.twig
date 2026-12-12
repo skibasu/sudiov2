@@ -1,0 +1,27 @@
+{% for project in projects %}
+  <article class="flex max-w-sudio-reading flex-col gap-3">
+    <h3 class="m-0 text-sudio-h2">
+      {% if project.url %}
+        <a href="{{ project.url|e('esc_url') }}">{{ project.title|e }}</a>
+      {% else %}
+        {{ project.title|e }}
+      {% endif %}
+    </h3>
+    {% if project.category %}
+      <p class="m-0 text-sudio-label text-sudio-text-muted">{{ project.category|e }}</p>
+    {% endif %}
+    {% if project.image %}
+      <img class="self-start" src="{{ project.image.src|e('esc_url') }}" alt="{{ project.image.alt|e }}">
+    {% endif %}
+    {% if project.description %}
+      <p class="m-0 text-sudio-body">{{ project.description|e }}</p>
+    {% endif %}
+    {% if project.tags %}
+      <div class="flex flex-wrap gap-3">
+        {% for tag in project.tags %}
+          {% include 'Components/ProjectTag/index.twig' with tag only %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </article>
+{% endfor %}

@@ -4,7 +4,8 @@ Pracujemy w motywie WordPress `flynt`. Zakres ekranów, źródła i kolejność 
 
 ## Komponenty i treść
 
-- Sekcje twórz w `Components/NazwaKomponentu/`. Dane i definicje pól należą do PHP, znaczniki do `index.twig`. Komponenty edytowalne na stronie rejestruj w `inc/fieldGroups/pageComponents.php`.
+- Kod, komentarze i cały interfejs administracyjny WP i ACF pisz po angielsku. Treść strony i dokumentację projektu pisz po polsku zgodnie z [zasadami językowymi](spec.md#język-kodu-panelu-i-treści).
+- Sekcje twórz w `Components/ComponentName/`. Dane i definicje pól należą do PHP, znaczniki do `index.twig`. Komponenty edytowalne na stronie rejestruj w `inc/fieldGroups/pageComponents.php`.
 - Formularz edycji przygotuj dla jednego administratora. Tytuł, podtytuł, etykietę i cel CTA, media oraz listy opisuj osobnymi polami ACF. WYSIWYG stosuj do treści wymagających swobodnego formatowania.
 - Katalog `/sample/` składaj ze wspólnych szablonów Twig i statycznych danych w kodzie. Udostępniaj go w środowiskach określonych w `spec.md`.
 - Korzystaj z istniejącego menu WordPress i pętli `pageComponents`. Escapuj wartości dla kontekstu HTML, adresu lub atrybutu. Treść WYSIWYG filtruj przez `wp_kses_post`.

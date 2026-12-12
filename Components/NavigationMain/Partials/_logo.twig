@@ -5,7 +5,7 @@
   'desktop-loader': 'w-sudio-loader-desktop *:aspect-sudio-loader-desktop',
   'mobile-loader': 'w-sudio-loader-mobile *:aspect-sudio-loader-mobile'
 } %}
-<a class="block max-w-full *:w-full {{ sizes[size|default('auto')] }}" href="{{ site.link|e('esc_url') }}" aria-label="{{ logo.alt|default('Sudio')|e }}">
+<a class="block max-w-full *:w-full {{ sizes[size|default('auto')] }}" href="{{ homeLink|default(site.link)|e('esc_url') }}" aria-label="{{ logo.alt|default('Sudio')|e }}">
   {% if logo.src|default(false) %}
     <img src="{{ logo.src|e('esc_url') }}" alt="{{ logo.alt|e }}">
   {% else %}

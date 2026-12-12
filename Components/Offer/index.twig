@@ -1,0 +1,8 @@
+{% if stepsTitle %}
+  <h3 class="m-0 text-sudio-h2">{{ stepsTitle|e }}</h3>
+{% endif %}
+<div class="max-w-sudio-faq-list">
+  {% for step in steps %}
+    {% include 'Components/OfferStep/index.twig' with step|merge({number: '%02d'|format(loop.index)}) only %}
+  {% endfor %}
+</div>

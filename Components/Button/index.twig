@@ -9,7 +9,9 @@
   pressed: 'bg-sudio-action-pressed'
 } %}
 {% set variant = sizes[size|default('auto')]|default(sizes.auto) %}
-<button type="{{ submit|default(false) ? 'submit' : 'button' }}"
-        class="max-w-full cursor-pointer rounded-sudio-10 border-0 text-sudio-button text-sudio-on-action {{ variant }} {{ states[state|default('default')] }}">
-  {{- label|e -}}
-</button>
+{% set classes = 'inline-flex max-w-full cursor-pointer items-center justify-center rounded-sudio-10 border-0 text-sudio-button text-sudio-on-action no-underline ' ~ variant ~ ' ' ~ states[state|default('default')] %}
+{% if href|default('') %}
+  <a class="{{ classes }}" href="{{ href|e('esc_url') }}">{{ label|e }}</a>
+{% else %}
+  <button type="{{ submit|default(false) ? 'submit' : 'button' }}" class="{{ classes }}">{{ label|e }}</button>
+{% endif %}
