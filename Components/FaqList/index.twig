@@ -1,0 +1,5 @@
+<div class="flex flex-col">
+  {% for question in questions %}
+    {% include 'Components/FaqCard/index.twig' with question|merge({number: '%02d'|format(loop.index)}) only %}
+  {% endfor %}
+</div>

@@ -1,0 +1,11 @@
+<div class="flex w-[20.375rem] max-w-full flex-wrap items-center gap-4 lg:gap-5">
+  {% if icon in ['email', 'phone', 'location'] %}
+    <span aria-hidden="true" class="size-16 shrink-0">
+      {% include 'assets/images/icons/' ~ icon ~ '.svg' only %}
+    </span>
+  {% endif %}
+  <div class="flex min-w-0 flex-[1_1_10rem] flex-col gap-1 wrap-anywhere">
+    <span class="text-sudio-contact-label">{{ label|e }}</span>
+    <span class="text-[1.375rem] leading-7 font-bold lg:text-sudio-contact-value lg:leading-(--text-sudio-contact-value--line-height)">{{ value|e }}</span>
+  </div>
+</div>

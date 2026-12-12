@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" width="320" height="130" viewBox="0 0 320 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_3_399)">
+<path d="M24 1H274C278 1 281.667 2.66667 285 6L314 35C317.333 38.3333 319 42 319 46V106C319 121.333 311.333 129 296 129H24C8.66667 129 1 121.333 1 106V24C1 8.66667 8.66667 1 24 1Z" fill="url(#paint0_linear_3_399)" stroke-width="1.5" stroke="url(#paint1_linear_3_399)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_3_399" x1="1" y1="1" x2="89.6767" y2="221.306" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.9"/>
+<stop offset="1" stop-color="#F3F4F6" stop-opacity="0.85"/>
+</linearGradient>
+<linearGradient id="paint1_linear_3_399" x1="1" y1="129" x2="89.6767" y2="-91.3062" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="0.72" stop-color="#DCE0E3"/>
+<stop offset="0.87" stop-color="#DCE0E3"/>
+<stop offset="1" stop-color="#B9F500"/>
+</linearGradient>
+<clipPath id="clip0_3_399">
+<rect width="320" height="130" fill="white"/>
+</clipPath>
+</defs>
+</svg>

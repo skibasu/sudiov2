@@ -1,0 +1,32 @@
+<div class="flex flex-col gap-3">
+  <h3 class="m-0 text-sudio-lead">Cart / Ikona + Etykieta</h3>
+  <div class="flex flex-wrap items-start gap-4">
+    {% for service in sample.services %}
+      {% if loop.first %}
+        <div class="flex min-w-0 flex-col gap-4">
+          {% include 'Components/ServiceCard/index.twig' with service|merge({size: 'md'}) only %}
+          {% include 'Components/ServiceCard/index.twig' with service|merge({size: 'sm'}) only %}
+        </div>
+      {% else %}
+        {% include 'Components/ServiceCard/index.twig' with service|merge({size: 'md'}) only %}
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+<div class="flex flex-col gap-3">
+  <h3 class="m-0 text-sudio-lead">ContactCart / Ikona + Etykieta + Adres</h3>
+  <div class="flex flex-wrap gap-6">
+    {% for contact in sample.contacts %}
+      {% include 'Components/ContactCard/index.twig' with contact only %}
+    {% endfor %}
+  </div>
+</div>
+
+<div class="flex flex-col gap-3">
+  <div class="flex flex-col gap-1">
+    <h3 class="m-0 text-sudio-lead">Tag informacyjny / Etykieta projektu</h3>
+    <p class="m-0 text-sudio-feedback text-sudio-text-muted">Oznacza zakres prac na karcie projektu. Zmień etykietę we właściwości „Tekst”. Tag jest nieklikalny i nie ma stanów hover ani active.</p>
+  </div>
+  {% include 'Components/ProjectTag/index.twig' with {label: sample.tag} only %}
+</div>

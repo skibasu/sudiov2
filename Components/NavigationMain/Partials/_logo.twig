@@ -1,3 +1,14 @@
-<a href="{{ site.link|e('esc_url') }}">
-  <img class="w-[8.875rem]" width="142" height="42" src="{{ logo.src|e('esc_url') }}" fetchpriority="high" alt="{{ logo.alt|e }}">
+{% set sizes = {
+  auto: 'w-[7.25rem] [&>svg]:aspect-[116/34] lg:w-[7.875rem] lg:[&>svg]:aspect-[126/37]',
+  mobile: 'w-[7.25rem] [&>svg]:aspect-[116/34]',
+  desktop: 'w-[7.875rem] [&>svg]:aspect-[126/37]',
+  'desktop-loader': 'w-[11.875rem] [&>svg]:aspect-[190/55]',
+  'mobile-loader': 'w-[9.875rem] [&>svg]:aspect-[158/46]'
+} %}
+<a class="block max-w-full {{ sizes[size|default('auto')] }} [&>svg]:w-full" href="{{ site.link|e('esc_url') }}" aria-label="{{ logo.alt|default('Sudio')|e }}">
+  {% if logo.src|default(false) %}
+    <img class="w-full" src="{{ logo.src|e('esc_url') }}" alt="{{ logo.alt|e }}">
+  {% else %}
+    {{ include('assets/images/logo.svg', {}, false)|replace({'id="Vector"': 'aria-hidden="true"'})|raw }}
+  {% endif %}
 </a>
