@@ -1,0 +1,14 @@
+{% set sizes = {
+  sm: 'min-h-12 px-4 text-sudio-button-sm',
+  md: 'min-h-[3.25rem] px-6 text-sudio-button',
+  auto: 'min-h-12 px-4 text-sudio-button-sm lg:min-h-[3.25rem] lg:px-6 lg:text-sudio-button'
+} %}
+{% set states = {
+  default: 'bg-sudio-action hover:bg-sudio-action-hover active:bg-sudio-action-pressed',
+  hover: 'bg-sudio-action-hover active:bg-sudio-action-pressed',
+  pressed: 'bg-sudio-action-pressed'
+} %}
+<button type="{{ submit|default(false) ? 'submit' : 'button' }}"
+        class="max-w-full cursor-pointer rounded-sudio-10 border-0 py-3 text-sudio-on-action {{ sizes[size|default('auto')] }} {{ states[state|default('default')] }}">
+  {{- label|e -}}
+</button>

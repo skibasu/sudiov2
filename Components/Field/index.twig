@@ -1,0 +1,29 @@
+{% set multiline = type == 'textarea' %}
+{% set invalid = error|default('') is not empty or state|default('') in ['error', 'message'] %}
+{% set variants = {
+  default: 'border-[0.0625rem] border-sudio-border bg-sudio-surface hover:bg-sudio-hover focus:border-[0.125rem] focus:border-sudio-accent focus:bg-sudio-surface',
+  hover: 'border-[0.0625rem] border-sudio-border bg-sudio-hover',
+  focus: 'border-[0.125rem] border-sudio-accent bg-sudio-surface',
+  error: 'border-[0.125rem] border-sudio-error-border bg-sudio-error-bg'
+} %}
+{% set style = variants[invalid ? 'error' : state|default('default')] %}
+{% set attributes %}
+  id="{{ id|e('html_attr') }}"
+  name="{{ name|default(id)|e('html_attr') }}"
+  placeholder="{{ label|e('html_attr') }}"
+  {% if invalid %}aria-invalid="true"{% endif %}
+  {% if error|default('') %}aria-describedby="{{ id|e('html_attr') }}-error"{% endif %}
+  {% if required|default(false) %}required{% endif %}
+  class="w-full min-w-0 rounded-sudio-16 border-solid px-4 text-[1.0625rem] leading-6 font-medium lg:px-6 lg:text-sudio-field lg:leading-(--text-sudio-field--line-height) text-sudio-text placeholder:text-sudio-text-muted placeholder:opacity-100 {{ style }} {{ multiline ? 'min-h-28 resize-y py-4 md:min-h-34 lg:min-h-[9.0625rem]' : 'h-13 lg:h-[3.6875rem]' }}"
+{% endset %}
+<div class="flex flex-col gap-2">
+  <label for="{{ id|e('html_attr') }}" class="sr-only">{{ label|e }}</label>
+  {% if multiline %}
+    <textarea {{ attributes|raw }}>{{ value|default('')|e }}</textarea>
+  {% else %}
+    <input type="{{ type|default('text')|e('html_attr') }}" value="{{ value|default('')|e('html_attr') }}" {{ attributes|raw }}>
+  {% endif %}
+  {% if error|default('') %}
+    <span id="{{ id|e('html_attr') }}-error" class="text-sudio-feedback text-sudio-error-text">{{ error|e }}</span>
+  {% endif %}
+</div>

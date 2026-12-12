@@ -1,7 +1,7 @@
 @theme static {
   --breakpoint-xs: 0rem;
   --breakpoint-sm: 20rem;
-  --breakpoint-md: 40rem;
+  --breakpoint-md: 46.5rem;
   --breakpoint-lg: 67.5rem;
   --breakpoint-xl: 90rem;
   --breakpoint-2xl: 120rem;
@@ -16,6 +16,9 @@
   --color-sudio-accent: #b9f500;
   --color-sudio-hover: #eef5d8;
   --color-sudio-active: #e5fe98;
+  --color-sudio-faq-line: #e3f3bf;
+  --color-sudio-faq-body: #fcfdfa;
+  --color-sudio-faq-heading: #f1fbd6;
   --color-sudio-border: #cbd2e1;
   --color-sudio-action: #000;
   --color-sudio-action-hover: #3b4143;
@@ -35,6 +38,9 @@
   --text-sudio-heading-2--line-height: 2.5625rem;
   --text-sudio-heading-2--letter-spacing: -0.063rem;
   --text-sudio-heading-2--font-weight: 600;
+  --text-sudio-card-sm: 1.5rem;
+  --text-sudio-card-sm--line-height: 1.5625rem;
+  --text-sudio-card-sm--font-weight: 500;
   --text-sudio-card: 1.75rem;
   --text-sudio-card--line-height: 1.8125rem;
   --text-sudio-card--letter-spacing: 0;
@@ -51,6 +57,10 @@
   --text-sudio-navigation--line-height: 1.375rem;
   --text-sudio-navigation--letter-spacing: 0.125rem;
   --text-sudio-navigation--font-weight: 600;
+  --text-sudio-button-sm: 1rem;
+  --text-sudio-button-sm--line-height: 1rem;
+  --text-sudio-button-sm--letter-spacing: 0.08rem;
+  --text-sudio-button-sm--font-weight: 500;
   --text-sudio-button: 1.125rem;
   --text-sudio-button--line-height: 1.375rem;
   --text-sudio-button--letter-spacing: 0.09rem;

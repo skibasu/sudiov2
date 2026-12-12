@@ -47,13 +47,25 @@
 }
 
 @layer components {
+  .sudio-step-highlight {
+    @apply bg-size-[100%_100%] bg-no-repeat;
+
+    background-image: url('./images/ui/offer.svg');
+  }
+
   .skip-link {
     @apply absolute start-4 top-0 z-10 -translate-y-[110%] bg-sudio-surface px-4 py-3 focus:translate-none;
   }
 }
 
+@utility sudio-service-card {
+  @apply bg-size-[100%_100%] bg-no-repeat;
+
+  background-image: url('./images/ui/card.svg');
+}
+
 @utility sudio-container {
-  @apply box-border w-full px-[1.25rem] md:px-[1.875rem] lg:px-[2.5rem] 2xl:px-[3.75rem] 3xl:px-[5.625rem] 4xl:px-[7.5rem];
+  @apply box-border w-full px-[1.25rem] md:px-[2.5rem] 2xl:px-[3.75rem] 3xl:px-[5.625rem] 4xl:px-[7.5rem];
 }
 
 @utility sudio-section {

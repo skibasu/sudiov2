@@ -1,0 +1,36 @@
+<div class="flex flex-wrap gap-10">
+  <div class="flex w-[14.5rem] max-w-full flex-col gap-3">
+    <h3 class="m-0 text-sudio-lead">Logo</h3>
+    <div class="flex max-w-full flex-col gap-[1.5625rem] rounded-[0.25rem] border-[0.0625rem] border-dashed border-[#9747ff] p-5">
+      {% for size in ['desktop', 'mobile', 'desktop-loader', 'mobile-loader'] %}
+        {% include 'Components/NavigationMain/Partials/_logo.twig' with {site: site, size: size} only %}
+      {% endfor %}
+    </div>
+  </div>
+  <div class="flex min-w-0 flex-col gap-3">
+    <h3 class="m-0 text-sudio-lead">Nav link / Default · Hover · Active</h3>
+    <div class="flex flex-wrap gap-4">
+      {% for state in ['default', 'hover', 'active'] %}
+        {% include 'Components/NavigationMain/Partials/_link.twig' with {
+          item: sample.links[0], hover: state == 'hover', current: state == 'active'
+        } only %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<div class="flex flex-col gap-3">
+  <h3 class="m-0 text-sudio-lead">Navigation / Aktywna strona</h3>
+  <div class="flex flex-col gap-2">
+    {% for active in 0..(sample.links|length) %}
+      {% include 'Components/NavigationMain/Partials/_menu.twig' with {items: sample.links, activeIndex: active} only %}
+    {% endfor %}
+  </div>
+</div>
+
+<div class="flex max-w-[65rem] flex-col gap-3">
+  <h3 class="m-0 text-sudio-lead">Header / Logo + Navigation</h3>
+  {% include 'Components/NavigationMain/index.twig' with {
+    site: site, menu: {items: sample.links}, labels: {ariaLabel: 'Przykładowa nawigacja'}, preview: true
+  } only %}
+</div>

@@ -1,22 +1,33 @@
 # Sudio v2 — specyfikacja wdrożenia
 
-Strona Sudio powstaje jako motyw WordPress oparty na Flynt 2.1.2, Timber, Twig i ACF Pro. Docelowa strona główna to jedna strona z pięcioma sekcjami dostępnymi przez kotwice. Podczas prac towarzyszy jej dodatkowa, statyczna strona komponentów pod adresem `/sample/`. Projekt mobilny będzie osobnym etapem. Do tego czasu elementy powinny się zawijać, a treść i nawigacja pozostać dostępne przy zwężaniu okna.
+Strona Sudio powstaje jako motyw WordPress oparty na Flynt 2.1.2, Timber, Twig i ACF Pro. Docelowa strona główna to jedna strona z pięcioma sekcjami dostępnymi przez kotwice. Podczas prac towarzyszy jej dodatkowa, statyczna strona komponentów pod adresem `/sample/`. Gotowe są wszystkie trzy wersje pięciu ekranów. Pracujemy **mobile first**. Układ telefonu stanowi bazę, od `md` stosujemy wersję tabletową, a od `lg` desktopową.
 
 ## Materiały
 
 | Źródło | Zastosowanie |
 | --- | --- |
-| [Ekrany w Figmie](https://www.figma.com/design/76yfzuJ95GI4gCRMXwBPKX/screens?node-id=0-1) | Kompozycja, elementy i hierarchia treści. Home `1:627`, Realizacje `1:566`, loader `1:693`, Kontakt `1:507`, Oferta `1:453`, FAQ `1:761`. |
+| [Ekrany Sudio i tła](https://www.figma.com/design/YLUXeylmpL3tytdfjBl5E4/Untitled?node-id=0-1) | Aktualne źródło układu, ilustracji i teł dla mobile, tabletu i desktopu. |
+| [Pierwotne ekrany i Intro](https://www.figma.com/design/76yfzuJ95GI4gCRMXwBPKX/screens?node-id=0-1) | Źródło loadera `1:693` i znaku Intro. Dla pozostałych ekranów obowiązują nowsze ramki. |
 | [Design system](https://www.figma.com/design/76yfzuJ95GI4gCRMXwBPKX/screens?node-id=3-76) | Paleta, typografia, ikony oraz mapowanie zmiennych na Tailwind 4 w węźle `3:275`. |
 | [Biblioteka komponentów](https://www.figma.com/design/76yfzuJ95GI4gCRMXwBPKX/screens?node-id=3-277) | Nawigacja, przyciski i slider, karty, formularze, FAQ oraz kroki oferty. |
 | `sudio-demo.zip` | Referencja zachowania dwóch pierwszych ekranów, grafiki, lokalne fonty, przykłady GSAP i Lenis. |
 
 Archiwum znajduje się w `~/Documents/Codex/2026-12-11/referenced-chatgpt-conversation-this-is-an/outputs/sudio-demo.zip`. Wersja edytowalna składa się z `index.html`, `css/styles.css` i `js/app.js`. Plik `demo-jeden-plik.html` służy do szybkiego porównania.
 
+### Ramki do porównań
+
+| Wersja i szerokość wzorcowa | Home | Realizacje | Kontakt | Oferta | FAQ |
+| --- | --- | --- | --- | --- | --- |
+| Telefon · 25.125rem (402) | `2:393` | `2:411` | `2:438` | `2:467` | `2:486` |
+| Tablet · 46.5rem (744) | `2:720` | `2:742` | `2:770` | `2:801` | `2:822` |
+| Desktop · 90rem (1440) | `0:409` | `0:359` | `0:335` | `0:313` | `0:427` |
+
+Kolejność w tabeli odpowiada prezentacji projektu. Menu i kolejność sekcji w WordPressie pozostają niezależne. Dla każdej szerokości dobieramy odpowiednie tło wektorowe, zachowujemy położenie akcentów względem ilustracji i sprawdzamy przejścia między sąsiednimi sekcjami. Tło nie determinuje wysokości treści.
+
 ## Fundament dostępny w motywie
 
-- 15 kolorów semantycznych, 12 stylów typograficznych, cztery promienie narożników i rodzina Rethink Sans w wagach 400–700. Odstępy między literami zostały przeliczone na `rem` względem wielkości danego stylu. Definicje zawiera `assets/sudio-theme.css`.
-- Oryginalne logo oraz siedem ikon usług i kontaktu w `assets/images/`. Zasoby mają lokalne ścieżki i są uwzględniane w manifeście Vite.
+- 18 kolorów semantycznych, 14 stylów typograficznych, cztery promienie narożników i rodzina Rethink Sans w wagach 400–700. Odstępy między literami zostały przeliczone na `rem` względem wielkości danego stylu. Definicje zawiera `assets/sudio-theme.css`.
+- Oryginalne logo oraz siedem ikon usług i kontaktu w `assets/images/`. Logo i ikony wstawiamy jako SVG inline. Kształty kart i ikony FAQ są w `assets/images/ui/`.
 - Części wspólne to `NavigationMain` i `NavigationFooter`. `BlockWysiwyg` obsługuje edytowalny tekst. WordPress renderuje wpis, archiwum, wyniki wyszukiwania i błąd 404 przez szablony Twig.
 - Główny arkusz Tailwinda i arkusz edytora współdzielą tokeny. Sass odpowiada m.in. za arkusz druku. Rozmiary interfejsu zapisujemy w `rem` i `%`.
 
@@ -26,24 +37,30 @@ Zewnętrzny kontener ma szerokość `100%` i `box-sizing: border-box`. Odstępy 
 
 | Breakpoint | Szerokość okna w rem | Typ | Padding góra i dół | Padding lewo i prawo |
 | --- | --- | --- | --- | --- |
-| `xs` | poniżej 20 | mobile | 1.25rem | 1.25rem¹ |
-| `sm` | od 20 do 40 | mobile | 1.25rem | 1.25rem¹ |
-| `md` | od 40 do 67.5 | tablet | 1.875rem | 1.875rem¹ |
-| `lg` | od 67.5 do 90 | desktop | 2.5rem | 2.5rem¹ |
+| `xs` | poniżej 20 | mobile | 1.25rem | 1.25rem |
+| `sm` | od 20 do 46.5 | mobile | 1.25rem | 1.25rem |
+| `md` | od 46.5 do 67.5 | tablet | 1.875rem | 2.5rem |
+| `lg` | od 67.5 do 90 | desktop | 2.5rem | 2.5rem |
 | `xl` | od 90 do 120 | desktop | 2.5rem | 2.5rem |
 | `2xl` | od 120 do 160 | desktop | 2.5rem | 3.75rem |
 | `3xl` | od 160 do 240 | desktop 2K | 2.5rem | 5.625rem |
 | `4xl` | od 240 | desktop 4K | 2.5rem | 7.5rem |
 
-¹ Poniżej 90rem roboczo przyjmujemy boczny padding równy pionowemu. Progi 2K i 4K przyjęto odpowiednio jako 160rem i 240rem, czyli szerokości 2560 i 3840 przy bazie 16.
+Tablet zaczyna się przy 744. Boczne odstępy 2.5rem odpowiadają ramce iPada, pionowe zachowują 1.875rem. Progi 2K i 4K przyjęto odpowiednio jako 160rem i 240rem, czyli szerokości 2560 i 3840 przy bazie 16.
 
 W Twig stosuj `sudio-section` dla sekcji treści i `sudio-container` dla pełnoszerokich elementów z własnym pionowym rytmem, np. nawigacji. Węższą kolumnę tekstu wycentruj wewnątrz kontenera.
 
 ## Skalowanie desktopu
 
-Bazą desktopu jest szerokość `90rem` (1440 przy bazie 16). Dla Home i Realizacji ramka ma 1440 × 716. Do 4K pełnoekranowe tło skaluje się względem całej ramki: szerokość okna / 1440. Dla treści współczynnik to szerokość dostępna po odjęciu obu bocznych paddingów / 1360. Licznik i mianownik każdej proporcji mierzymy w tych samych jednostkach. Przy szerokości 1920 tło ma skalę 1920/1440, a treść 1800/1360. Zewnętrzny padding z tabeli nakładamy raz. Na progach 1920, 2560 i 3840 dopuszczamy skok szerokości treści wynikający ze zmiany paddingu.
+Układ desktopowy zaczyna się od `67.5rem` (1080). Bazą jego proporcji jest szerokość `90rem` (1440 przy bazie 16). Dla Home i Realizacji ramka ma 1440 × 716. Od 1080 do 4K pełnoekranowe tło skaluje się względem całej ramki: szerokość okna / 1440. Dla treści współczynnik to szerokość dostępna po odjęciu obu bocznych paddingów / 1360. Licznik i mianownik każdej proporcji mierzymy w tych samych jednostkach. Przy 1080 skala tła wynosi 1080/1440, a treści 1000/1360. Przy 1440 obie skale wynoszą 1. Przy szerokości 1920 tło ma skalę 1920/1440, a treść 1800/1360. Zewnętrzny padding z tabeli nakładamy raz. Na progach 1920, 2560 i 3840 dopuszczamy skok szerokości treści wynikający ze zmiany paddingu.
 
-Przy odbiorze porównujemy układ z Figmą przy szerokości bazowej, a powiększenie i kadrowanie na szerszych ekranach z demo. Poniżej `90rem` wymagamy czytelności, dostępnych kontrolek i braku poziomego przewijania całej strony. Docelową kompozycję mobilną określą jej ramki w Figmie.
+Przy odbiorze porównujemy układ z Figmą przy szerokości bazowej, a powiększenie i kadrowanie na szerszych ekranach z demo. Poniżej `90rem` wymagamy czytelności, dostępnych kontrolek i braku poziomego przewijania całej strony. Testujemy granice 743/744 i 1079/1080. Skalowanie dotyczy ekranów serwisu. Plansza komponentów ma własne wymiary wzorcowe i zawija przykłady na mniejszych ekranach.
+
+## Warianty komponentów
+
+Każdy rozmiar z Figmy ma jawny wariant `size` mapowany w Twig na pełne klasy Tailwind. Domyślne klasy odpowiadają telefonowi, a `md:` i `lg:` nadpisują wyłącznie zmienione właściwości. W katalogu można wymusić konkretny rozmiar niezależnie od szerokości okna. Przykładowo karta usługi występuje jako SM i MD, a logo w rozmiarach mobilnym i desktopowym dla nagłówka i loadera.
+
+Stany interaktywne korzystają z wariantów Tailwind `hover:`, `focus-visible:`, `active:` i atrybutów semantycznych, np. `aria-current` dla aktywnej sekcji. W katalogu pokazujemy też stałe przykłady tych stanów. Nie składamy fragmentów nazw klas dynamicznie.
 
 ## Dodatkowa strona komponentów
 
@@ -80,6 +97,13 @@ Używamy opisowych pól na tytuł, podtytuł, tekst, etykietę i cel przycisku, 
 ### Wynik wysyłki formularza
 
 Po potwierdzeniu wysyłki przez serwer formularz pokazuje tekst pola ACF „Komunikat sukcesu” z sekcji Kontakt. Domyślna treść to „Dziękuję za wiadomość”. Po błędzie formularz zachowuje wpisane dane i pozwala ponowić wysyłkę. Jeśli błąd zwraca niepusty `error.message` przeznaczony dla użytkownika, wyświetlamy go jako tekst. W pozostałych przypadkach wyświetlamy „Nie udało się wysłać wiadomości. Spróbuj ponownie”.
+
+## Podstawy SEO
+
+- Strona główna ma jeden publiczny adres kanoniczny HTTPS. Wszystkie pięć sekcji współdzieli jeden tytuł SEO i jeden opis meta. Administrator może zmieniać oba teksty w panelu WordPress. Motyw korzysta z mechanizmu `wp_head`, aby WordPress i wybrana wtyczka SEO mogły wygenerować po jednym tagu `title`, `meta name="description"` i `link rel="canonical"`. Adres kanoniczny wskazuje stronę główną bez fragmentu `#`.
+- Twig renderuje treść wszystkich sekcji i linki w początkowym HTML. Główny nagłówek `h1` w Home opisuje ofertę Sudio. Realizacje, Oferta, FAQ i Kontakt mają nagłówki `h2`, a ich podsekcje stosują kolejne poziomy zgodnie z hierarchią treści. Nawigacja używa linków `<a href="#…">`. Po wyłączeniu JavaScriptu treść pozostaje czytelna, kotwice działają, a loader nie zasłania strony.
+- Obrazy przekazujące informacje korzystają z opisów alternatywnych edytowalnych w bibliotece mediów WordPress. Obrazy dekoracyjne umieszczone przez `img` mają pusty `alt=""`.
+- Przy publikacji sprawdzamy, czy strona główna zwraca HTTP 200, pozwala na indeksowanie i występuje w mapie XML pod adresem kanonicznym. Mapa zawiera wyłącznie publiczne adresy przeznaczone do indeksowania. Kotwice sekcji i robocza strona `/sample/` są z niej wykluczone. Na produkcji `/sample/` zwraca HTTP 404.
 
 ## Animacje i slider
 
