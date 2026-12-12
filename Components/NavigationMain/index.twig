@@ -1,6 +1,6 @@
 <flynt-component name="NavigationMain">
   <nav class="flex flex-wrap items-center justify-between gap-4 py-3 {{ preview|default(false) ? 'px-6' : 'sudio-container' }}" aria-label="{{ labels.ariaLabel|e }}">
-    {% include 'Components/NavigationMain/Partials/_logo.twig' with {site: site, logo: logo|default(null)} only %}
+    {% include 'Components/NavigationMain/Partials/_logo.twig' with {site: site, homeLink: homeLink|default(site.link), logo: logo|default(null)} only %}
     {% if menu %}
       {% include 'Components/NavigationMain/Partials/_menu.twig' with {items: menu.items} only %}
     {% endif %}

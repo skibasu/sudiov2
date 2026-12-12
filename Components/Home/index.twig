@@ -1,0 +1,7 @@
+{% if services %}
+  <div class="flex flex-wrap gap-4">
+    {% for service in services %}
+      {% include 'Components/ServiceCard/index.twig' with service only %}
+    {% endfor %}
+  </div>
+{% endif %}

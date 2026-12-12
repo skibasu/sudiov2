@@ -2,6 +2,8 @@
 
 defined('ABSPATH') || exit;
 
+$sections = (require get_template_directory() . '/config/front-page.php')['sections'];
+
 return [
     'eyebrow' => 'SUDIO    /    01    KOMPONENTY',
     'title' => 'Komponenty',
@@ -57,44 +59,6 @@ return [
         'email' => ['title' => 'Input', 'label' => 'E-mail', 'error' => 'Podaj poprawny adres e-mail.'],
         'textarea' => ['title' => 'Textarea', 'label' => 'Wiadomość', 'error' => 'Wpisz treść wiadomości.'],
     ],
-    'questions' => [
-        [
-            'title' => 'Ile kosztuje stworzenie strony internetowej?',
-            'answer' => 'Każdy projekt wyceniam indywidualnie, w zależności od jego zakresu, '
-                . 'funkcjonalności i Twoich oczekiwań. Szczegółową ofertę otrzymasz wraz z wersją demo, '
-                . 'zanim zdecydujesz się na współpracę.',
-            'open' => true,
-        ],
-        ['title' => 'Czy przygotowanie wersji demo jest bezpłatne?'],
-        ['title' => 'Co jeśli zaproponowany projekt mi się nie spodoba?'],
-        ['title' => 'Czy strony budujesz z wykorzystaniem AI?'],
-        ['title' => 'Ile trwa realizacja strony internetowej?'],
-        ['title' => 'Czy korzystasz z gotowych szablonów?'],
-        ['title' => 'Czy każda strona posiada system WordPress (CMS)?'],
-        ['title' => 'Czy strona będzie przygotowana pod SEO?'],
-        ['title' => 'Czy po zakończeniu projektu mogę liczyć na wsparcie?'],
-        ['title' => 'Czy pomożesz mi w wyborze domeny i hostingu?'],
-        ['title' => 'Mam już stronę internetową. Czy możesz ją zmodernizować?'],
-    ],
-    'steps' => [
-        [
-            'title' => 'Zgłoszenie',
-            'description' => 'W formularzu kontaktowym krótko opisujesz swój pomysł.',
-        ],
-        [
-            'title' => 'Ustalamy potrzeby',
-            'description' => 'Wysyłam Ci formularz z pytaniami o cele i funkcje strony. '
-                . 'W razie potrzeby omawiamy szczegóły.',
-        ],
-        [
-            'title' => 'Oferta i demo',
-            'description' => 'Otrzymujesz wycenę i wersję demo strony.',
-            'note' => 'Na tym etapie możesz zrezygnować bez kosztów.',
-            'highlight' => true,
-        ],
-        [
-            'title' => 'Realizacja',
-            'description' => 'Po Twojej akceptacji buduję pełną wersję strony zgodnie z ustaleniami.',
-        ],
-    ],
+    'questions' => $sections['faq']['questions'],
+    'steps' => $sections['offer']['steps'],
 ];

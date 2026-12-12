@@ -12,7 +12,8 @@ add_action('init', function (): void {
 });
 
 add_filter('Flynt/addComponentData?name=NavigationMain', function (array $data): array {
-    $data['menu'] = Timber::get_menu('navigation_main') ?? Timber::get_pages_menu();
+    $data['menu'] = Timber::get_menu('navigation_main');
+    $data['homeLink'] = is_front_page() ? '#home' : home_url('/#home');
     $logoId = get_theme_mod('custom_logo');
     if ($logoId) {
         $data['logo'] = [

@@ -77,26 +77,35 @@ Stany interaktywne korzystają z wariantów Tailwind `hover:`, `focus-visible:`,
 
 [Biblioteka komponentów w Figmie](https://www.figma.com/design/76yfzuJ95GI4gCRMXwBPKX/screens?node-id=3-277)
 
+## Język kodu, panelu i treści
+
+- Kod motywu piszemy po angielsku. Dotyczy to nazw plików, zmiennych, funkcji, klas, komponentów, kluczy, komentarzy i komunikatów technicznych.
+- Interfejs administracyjny WordPressa i ACF jest po angielsku. Obejmuje nazwy grup i pól, etykiety, opisy, instrukcje, podpowiedzi edytora, opcje wyboru, przyciski, komunikaty walidacji i ustawienia.
+- Treść strony pozostaje po polsku, również gdy jest zapisana jako wartość początkowa w kodzie lub edytowana w ACF. Przykładowo pole `Success Message` zawiera tekst „Dziękuję za wiadomość”. Polskie etykiety menu i adresy kotwic są niezależne od nazw w panelu.
+- Dokumentację projektu, w tym pliki `.md`, piszemy po polsku. Nazwy elementów panelu i identyfikatory przytaczamy w oryginalnym brzmieniu.
+
 ## Jedna strona i edycja ACF
 
 Home, Realizacje, Oferta, FAQ i Kontakt są sekcjami jednej strony WordPress. Menu prowadzi odpowiednio do `#home`, `#realizacje`, `#oferta`, `#faq` i `#kontakt`. Kotwica jest przypisana do rodzaju sekcji, więc jej adres pozostaje stabilny po edycji tytułu lub zmianie kolejności.
 
+Pola ACF definiujemy w PHP w motywie. Na nowej instalacji administrator wybiera w kokpicie „Set Up Sudio”. Motyw ustawia stronę główną, uzupełnia dane początkowe z `config/front-page.php` i tworzy menu, jeśli lokalizacja menu głównego jest wolna. Odbiorcę formularza administrator wpisuje osobno w General Settings → Contact.
+
 Panel obsługuje jeden użytkownik z rolą Administrator. Edytuje treść i ustawienia kontaktowe. Każda z pięciu sekcji występuje dokładnie raz. Home ma stałą pierwszą pozycję. Administrator może zmieniać kolejność czterech pozostałych sekcji w ACF Flexible Content. Kolejność linków ustala osobno w menu WordPress. Przesunięcie FAQ przed Ofertę zmienia kolejność przewijania i przejść między sekcjami, a linki zachowują kolejność zapisaną w menu. Bezpośrednie wejście przez kotwicę, np. `/#kontakt`, kończy się w odpowiedniej sekcji także po zmianie jej pozycji.
 
-| Miejsce edycji | Przykładowe pola |
+| Miejsce edycji w panelu | Przykładowe pola |
 | --- | --- |
-| Home | Tytuł, podtytuł, etykieta i cel każdego CTA, grafika, lista usług. |
-| Realizacje | Tytuł, opis sekcji, projekty z nazwą, opisem, grafiką i linkiem. |
-| Oferta | Tytuł, podtytuł, lista kroków z tytułem, opisem i wariantem wyróżnienia. |
-| FAQ | Tytuł sekcji, lista par pytanie–odpowiedź. |
-| Kontakt | Tytuł, wprowadzenie, etykiety pól, przycisku i komunikatów formularza. |
-| General Settings → Kontakt | Publiczny e-mail, telefon, lokalizacja oraz osobne pole „Odbiorca formularza”. Formularz wysyła na adres odbiorcy. Karta kontaktowa pokazuje publiczny e-mail. |
+| Home | Title, Subtitle, Button, Secondary Button, Image, Services. |
+| Projects | Title, Subtitle, Projects (Project Name, Description, Image, Project URL). |
+| Offer | Title, Subtitle, Project Steps (Step Title, Description, Highlight Step). |
+| FAQ | Title, Questions and Answers (Question, Answer, Open by Default). |
+| Contact | Title, Subtitle, Contact Details Heading, Form (Label, Placeholder, Button Label, Success Message, Error Message). |
+| General Settings → Contact | Public Email, Phone, Location, Form Recipient. Formularz wysyła wiadomości na adres z pola „Form Recipient”. Karta kontaktowa pokazuje adres z pola „Public Email”. |
 
 Używamy opisowych pól na tytuł, podtytuł, tekst, etykietę i cel przycisku, media oraz listy. WYSIWYG rezerwujemy dla treści wymagających swobodnego formatowania. Teksty domyślne i początkowe wiersze pochodzą z odpowiednich ramek Figmy. Wartości początkowe wprowadzamy przy pierwszej inicjalizacji. Kolejne uruchomienia zachowują edycje administratora, w tym świadomie wyczyszczone pole i usunięty wiersz FAQ.
 
 ### Wynik wysyłki formularza
 
-Po potwierdzeniu wysyłki przez serwer formularz pokazuje tekst pola ACF „Komunikat sukcesu” z sekcji Kontakt. Domyślna treść to „Dziękuję za wiadomość”. Po błędzie formularz zachowuje wpisane dane i pozwala ponowić wysyłkę. Jeśli błąd zwraca niepusty `error.message` przeznaczony dla użytkownika, wyświetlamy go jako tekst. W pozostałych przypadkach wyświetlamy „Nie udało się wysłać wiadomości. Spróbuj ponownie”.
+Po potwierdzeniu wysyłki przez serwer formularz pokazuje tekst pola ACF „Success Message” z grupy Contact → Form. Domyślna treść to „Dziękuję za wiadomość”. Po błędzie formularz zachowuje wpisane dane i pozwala ponowić wysyłkę. Jeśli błąd zwraca niepusty `error.message` przeznaczony dla użytkownika, wyświetlamy go jako tekst. W pozostałych przypadkach wyświetlamy „Nie udało się wysłać wiadomości. Spróbuj ponownie”.
 
 ## Podstawy SEO
 
@@ -107,7 +116,7 @@ Po potwierdzeniu wysyłki przez serwer formularz pokazuje tekst pola ACF „Komu
 
 ## Animacje i slider
 
-Obecna strona główna wyświetla statyczne Intro według ramki `1:693`. Szablon WordPressa `front-page.php` renderuje `templates/intro.twig`. Pośrodku białego ekranu znajduje się znak z warstwy `3:913`, zapisany w `assets/images/sudio-intro.svg` i dołączany bezpośrednio do HTML przez Twig.
+Po konfiguracji `front-page.php` renderuje pięć sekcji przez `templates/front-page.twig`. Przed konfiguracją lub przy niekompletnym zestawie sekcji motyw wyświetla statyczne Intro z `templates/intro.twig` według ramki `1:693`. Pośrodku białego ekranu znajduje się znak z warstwy `3:913`, zapisany w `assets/images/sudio-intro.svg` i dołączany bezpośrednio do HTML przez Twig.
 
 Wzorzec ruchu stanowi `sudio-demo.zip`. Zachowanie przy otwarciu strony zależy od docelowej kotwicy.
 

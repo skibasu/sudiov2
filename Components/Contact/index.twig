@@ -1,0 +1,10 @@
+{% if details %}
+  {% if detailsTitle %}
+    <h3 class="m-0 text-sudio-h2">{{ detailsTitle|e }}</h3>
+  {% endif %}
+  <div class="flex flex-wrap gap-6">
+    {% for detail in details %}
+      {% include 'Components/ContactCard/index.twig' with detail only %}
+    {% endfor %}
+  </div>
+{% endif %}
