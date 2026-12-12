@@ -1,5 +1,11 @@
-<span class="flex min-h-sudio-slider-height w-sudio-slider-rail flex-col items-center gap-3 py-2" role="img" aria-label="Pozycja {{ position|e }} z 3">
-  {% for index in 1..3 %}
-    <span class="size-sudio-slider-dot rounded-full {{ index == position ? 'border-sudio-focus border-solid border-sudio-text bg-sudio-accent' : 'bg-sudio-text-muted' }}"></span>
+{% set total = count|default(3) %}
+<span class="flex w-sudio-slider-rail flex-col items-center {{ gallery|default(false) ? 'sudio-track' : 'min-h-sudio-slider-height gap-3 py-2' }}"
+      role="img" aria-label="Pozycja {{ position|e }} z {{ total|e }}">
+  {% for index in 1..total %}
+    {% if gallery|default(false) %}
+      <span class="rounded-full {{ index == position ? 'sudio-current-dot border-solid' : '' }}"></span>
+    {% else %}
+      <span class="size-sudio-slider-dot rounded-full {{ index == position ? 'border-sudio-focus border-solid border-sudio-text bg-sudio-accent' : 'bg-sudio-text-muted' }}"></span>
+    {% endif %}
   {% endfor %}
 </span>

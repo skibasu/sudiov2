@@ -1,8 +1,16 @@
-{% if stepsTitle %}
-  <h3 class="m-0 text-sudio-h2">{{ stepsTitle|e }}</h3>
-{% endif %}
-<div class="max-w-sudio-faq-list">
-  {% for step in steps %}
-    {% include 'Components/OfferStep/index.twig' with step|merge({number: '%02d'|format(loop.index)}) only %}
-  {% endfor %}
+<div class="sudio-columns">
+  <div>
+    {% include 'templates/_heading.twig' with {title: title, subtitle: subtitle, button: button} only %}
+  </div>
+  <div class="sudio-list">
+    {% if stepsTitle %}
+      <h3 class="m-0 mb-3 text-sudio-h2 md:mb-6 lg:sr-only">{{ stepsTitle|e }}</h3>
+    {% endif %}
+    <div class="grid gap-1 md:grid-cols-2 md:gap-x-6 md:gap-y-4 lg:grid-cols-1 lg:gap-y-8">
+      {% for step in steps %}
+        {% include 'Components/OfferStep/index.twig' with step|merge({number: '%02d'|format(loop.index), nested: stepsTitle is not empty}) only %}
+      {% endfor %}
+    </div>
+  </div>
+  {% include 'templates/_image.twig' with {image: image, class: 'sudio-offer-art', sizes: '(min-width: 67.5rem) 40vw, 24rem'} only %}
 </div>

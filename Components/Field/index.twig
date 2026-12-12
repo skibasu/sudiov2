@@ -22,18 +22,21 @@
 {% set attributes %}
   id="{{ id|e('html_attr') }}"
   name="{{ name|default(id)|e('html_attr') }}"
-  placeholder="{{ label|e('html_attr') }}"
+  placeholder="{{ (placeholder|default(label))|e('html_attr') }}"
   {% if invalid %}aria-invalid="true"{% endif %}
   {% if error|default('') %}aria-describedby="{{ id|e('html_attr') }}-error"{% endif %}
   {% if required|default(false) %}required{% endif %}
-  class="w-full min-w-0 rounded-sudio-16 border-solid text-sudio-body text-sudio-text placeholder:text-sudio-text-muted placeholder:opacity-100 {{ padding[variant] }} {{ heights[variant] }} {{ style }} {{ multiline ? 'resize-y py-4' : '' }}"
+  class="w-full min-w-0 rounded-sudio-16 border-solid text-sudio-body text-sudio-text placeholder:text-sudio-text-muted {{ visibleLabel|default(false) ? 'placeholder:opacity-100 lg:placeholder:opacity-0' : 'placeholder:opacity-100' }} {{ padding[variant] }} {{ heights[variant] }} {{ style }} {{ multiline ? 'resize-y py-4' : '' }}"
 {% endset %}
-<div class="flex flex-col gap-2">
-  <label for="{{ id|e('html_attr') }}" class="sr-only">{{ label|e }}</label>
+<div class="flex min-w-0 flex-col {{ visibleLabel|default(false) ? 'sudio-input relative gap-1 md:gap-2' : 'gap-2' }}">
+  <label for="{{ id|e('html_attr') }}" class="{{ visibleLabel|default(false) ? 'text-sudio-label lg:sr-only' : 'sr-only' }}">{{ label|e }}</label>
   {% if multiline %}
     <textarea {{ attributes|raw }}>{{ value|default('')|e }}</textarea>
   {% else %}
     <input type="{{ type|default('text')|e('html_attr') }}" value="{{ value|default('')|e('html_attr') }}" {{ attributes|raw }}>
+  {% endif %}
+  {% if visibleLabel|default(false) %}
+    <span class="sudio-input-caption pointer-events-none absolute top-4 left-6 text-sudio-body text-sudio-text-muted" aria-hidden="true">{{ label|e }}</span>
   {% endif %}
   {% if error|default('') %}
     <span id="{{ id|e('html_attr') }}-error" class="text-sudio-label text-sudio-error-text">{{ error|e }}</span>

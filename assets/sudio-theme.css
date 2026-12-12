@@ -62,6 +62,19 @@
   --spacing-sudio-gutter: 1.25rem;
   --spacing-sudio-section: 1.25rem;
 
+  /* Screen dimensions */
+  --spacing-sudio-frame: 85rem;
+  --spacing-sudio-tablet-screen: 70.8125rem;
+  --spacing-sudio-tablet-faq: 98.75rem;
+  --spacing-sudio-menu: 36.5625rem;
+  --spacing-sudio-hero-copy: 45.0625rem;
+  --spacing-sudio-hero-art: 92.375rem;
+  --spacing-sudio-project-heading: 43.5rem;
+  --spacing-sudio-project-preview: 43rem;
+  --spacing-sudio-contact-form: 53.25rem;
+  --aspect-sudio-screen: 1440 / 716;
+  --aspect-sudio-faq: 1440 / 1022;
+
   /* Component dimensions */
   --spacing-sudio-logo-mobile: 7.25rem;
   --spacing-sudio-logo-desktop: 7.875rem;
@@ -119,6 +132,8 @@
   --outline-offset-sudio-focus: 0.1875rem;
 
   /* Global type roles */
+  --text-sudio-hero-narrow: 2.125rem;
+  --text-sudio-hero-tablet: 3.875rem;
   --text-sudio-h1: 2.5rem;
   --text-sudio-h1--line-height: 2.75rem;
   --text-sudio-h1--letter-spacing: -0.05rem;

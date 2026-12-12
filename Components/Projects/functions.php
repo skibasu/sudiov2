@@ -7,6 +7,7 @@ use Flynt\FrontPage\Fields;
 function getACFLayout(): array
 {
     return Fields\section('projects', [
+        Fields\image('deskImage', 'Desk Image'),
         Fields\rows('projects', 'Projects', 'Add Project', [
             Fields\field('title', 'Project Name'),
             Fields\field('category', 'Category'),

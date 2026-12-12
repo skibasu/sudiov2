@@ -6,10 +6,9 @@ Strona Sudio powstaje jako motyw WordPress oparty na Flynt 2.1.2, Timber, Twig i
 
 | Źródło | Zastosowanie |
 | --- | --- |
-| [Ekrany Sudio i tła](https://www.figma.com/design/YLUXeylmpL3tytdfjBl5E4/Untitled?node-id=0-1) | Aktualne źródło układu, ilustracji i teł dla mobile, tabletu i desktopu. |
-| [Pierwotne ekrany i Intro](https://www.figma.com/design/76yfzuJ95GI4gCRMXwBPKX/screens?node-id=0-1) | Źródło loadera `1:693` i znaku Intro. Dla pozostałych ekranów obowiązują nowsze ramki. |
-| [Design system](https://www.figma.com/design/76yfzuJ95GI4gCRMXwBPKX/screens?node-id=3-76) | Paleta, typografia, ikony oraz mapowanie zmiennych na Tailwind 4 w węźle `3:275`. |
-| [Biblioteka komponentów](https://www.figma.com/design/76yfzuJ95GI4gCRMXwBPKX/screens?node-id=3-277) | Nawigacja, przyciski i slider, karty, formularze, FAQ oraz kroki oferty. |
+| [Ekrany Sudio i Intro](https://www.figma.com/design/76yfzuJ95GI4gCRMXwBPKX/screens?node-id=0-1) | Źródło układu, ilustracji i teł pięciu sekcji na telefon, tablet i desktop oraz loadera `1:693`. |
+| [Design system](https://www.figma.com/design/76yfzuJ95GI4gCRMXwBPKX/screens?node-id=3-19) | Fundamenty `3:76`, paleta, typografia, ikony oraz mapowanie zmiennych na Tailwind 4. |
+| [Komponenty](https://www.figma.com/design/76yfzuJ95GI4gCRMXwBPKX/screens?node-id=3-20) | Plansza `3:277` obejmuje nawigację, przyciski i slider, karty, formularze, FAQ oraz kroki oferty. |
 | `sudio-demo.zip` | Referencja zachowania dwóch pierwszych ekranów, grafiki, lokalne fonty, przykłady GSAP i Lenis. |
 
 Archiwum znajduje się w `~/Documents/Codex/2026-12-11/referenced-chatgpt-conversation-this-is-an/outputs/sudio-demo.zip`. Wersja edytowalna składa się z `index.html`, `css/styles.css` i `js/app.js`. Plik `demo-jeden-plik.html` służy do szybkiego porównania.
@@ -18,11 +17,18 @@ Archiwum znajduje się w `~/Documents/Codex/2026-12-11/referenced-chatgpt-conver
 
 | Wersja i szerokość wzorcowa | Home | Realizacje | Kontakt | Oferta | FAQ |
 | --- | --- | --- | --- | --- | --- |
-| Telefon · 25.125rem (402) | `2:393` | `2:411` | `2:438` | `2:467` | `2:486` |
-| Tablet · 46.5rem (744) | `2:720` | `2:742` | `2:770` | `2:801` | `2:822` |
-| Desktop · 90rem (1440) | `0:409` | `0:359` | `0:335` | `0:313` | `0:427` |
+| Telefon · 25.125rem (402) | `57:2531` | `57:2558` | `57:2601` | `57:2641` | `57:2670` |
+| Tablet · 46.5rem (744) | `57:2708` | `57:2740` | `57:2785` | `57:2829` | `57:2859` |
+| Desktop · 90rem (1440) | `57:2360` | `57:2387` | `57:2446` | `57:2478` | `57:2505` |
 
 Kolejność w tabeli odpowiada prezentacji projektu. Menu i kolejność sekcji w WordPressie pozostają niezależne. Dla każdej szerokości dobieramy odpowiednie tło wektorowe, zachowujemy położenie akcentów względem ilustracji i sprawdzamy przejścia między sąsiednimi sekcjami. Tło nie determinuje wysokości treści.
+
+### Ustalenia dla etapu 3
+
+- Nagłówek z logo i nawigacją występuje raz w Home, w normalnym przepływie strony. Na telefonie i tablecie widać logo, a linki menu są dostępne po przejściu do nich klawiaturą.
+- Home korzysta na wszystkich ekranach z jednego pola Title z tekstem „Dobrze zaprojektowane. Solidnie zbudowane.”. Na wąskim telefonie dopasowujemy rozmiar, aby zachować całe wyrazy.
+- Realizacje pokazują projekty w kolejności z ACF. Licznik i liczba punktów wynikają z liczby wierszy. Przy jednym projekcie pokazujemy `01 / 01`. Strzałki pozostają nieaktywne do etapu 5.
+- Kontakt obejmuje wyłącznie HTML i CSS. Pola mają edytowalne etykiety i podpowiedzi. Przycisk pozostaje nieaktywny. Wysyłka, walidacja i komunikaty po wysłaniu czekają na osobny etap.
 
 ## Fundament dostępny w motywie
 
@@ -90,24 +96,28 @@ Home, Realizacje, Oferta, FAQ i Kontakt są sekcjami jednej strony WordPress. Me
 
 Pola ACF definiujemy w PHP w motywie. Na nowej instalacji administrator wybiera w kokpicie „Set Up Sudio”. Motyw ustawia stronę główną, uzupełnia dane początkowe z `config/front-page.php` i tworzy menu, jeśli lokalizacja menu głównego jest wolna. Odbiorcę formularza administrator wpisuje osobno w General Settings → Contact.
 
+Po konfiguracji strony w kokpicie WordPress wybieramy jednorazowo „Import Sudio Images”. Motyw kopiuje grafiki WebP z `assets/images/screens/` do biblioteki mediów i uzupełnia puste pola ilustracji. Podgląd Studio Wood Yo przypisujemy tylko wtedy, gdy jest to pierwszy projekt. Kolejne edycje, również usunięcie obrazu, pozostają w gestii administratora. Tła dekoracyjne pochodzą z `assets/images/backgrounds/` i są dobierane przez CSS.
+
 Panel obsługuje jeden użytkownik z rolą Administrator. Edytuje treść i ustawienia kontaktowe. Każda z pięciu sekcji występuje dokładnie raz. Home ma stałą pierwszą pozycję. Administrator może zmieniać kolejność czterech pozostałych sekcji w ACF Flexible Content. Kolejność linków ustala osobno w menu WordPress. Przesunięcie FAQ przed Ofertę zmienia kolejność przewijania i przejść między sekcjami, a linki zachowują kolejność zapisaną w menu. Bezpośrednie wejście przez kotwicę, np. `/#kontakt`, kończy się w odpowiedniej sekcji także po zmianie jej pozycji.
 
 | Miejsce edycji w panelu | Przykładowe pola |
 | --- | --- |
-| Home | Title, Subtitle, Button, Secondary Button, Image, Services. |
-| Projects | Title, Subtitle, Projects (Project Name, Description, Image, Project URL). |
-| Offer | Title, Subtitle, Project Steps (Step Title, Description, Highlight Step). |
-| FAQ | Title, Questions and Answers (Question, Answer, Open by Default). |
-| Contact | Title, Subtitle, Contact Details Heading, Form (Label, Placeholder, Button Label, Success Message, Error Message). |
-| General Settings → Contact | Public Email, Phone, Location, Form Recipient. Formularz wysyła wiadomości na adres z pola „Form Recipient”. Karta kontaktowa pokazuje adres z pola „Public Email”. |
+| Home | Title, Subtitle, Button, Secondary Button, Mobile and Tablet Image, Desktop Image, Services. |
+| Projects | Title, Subtitle, Desk Image, Projects (Project Name, Description, Image, Project URL). |
+| Offer | Title, Subtitle, Image, Project Steps (Step Title, Description, Highlight Step). |
+| FAQ | Title, Subtitle, Button, Image, Questions and Answers (Question, Answer, Open by Default). |
+| Contact | Title, Subtitle, Image, Contact Details Heading, Form (Label, Placeholder, Button Label, Success Message, Error Message). |
+| General Settings → Contact | Public Email, Phone, Location, Form Recipient. Po wdrożeniu wysyłki formularz będzie kierował wiadomości na adres z pola „Form Recipient”. Karta kontaktowa pokazuje adres z pola „Public Email”. |
 
 Używamy opisowych pól na tytuł, podtytuł, tekst, etykietę i cel przycisku, media oraz listy. WYSIWYG rezerwujemy dla treści wymagających swobodnego formatowania. Teksty domyślne i początkowe wiersze pochodzą z odpowiednich ramek Figmy. Wartości początkowe wprowadzamy przy pierwszej inicjalizacji. Kolejne uruchomienia zachowują edycje administratora, w tym świadomie wyczyszczone pole i usunięty wiersz FAQ.
 
-### Wynik wysyłki formularza
+### Wynik wysyłki formularza po wdrożeniu obsługi (poza etapem 3)
 
 Po potwierdzeniu wysyłki przez serwer formularz pokazuje tekst pola ACF „Success Message” z grupy Contact → Form. Domyślna treść to „Dziękuję za wiadomość”. Po błędzie formularz zachowuje wpisane dane i pozwala ponowić wysyłkę. Jeśli błąd zwraca niepusty `error.message` przeznaczony dla użytkownika, wyświetlamy go jako tekst. W pozostałych przypadkach wyświetlamy „Nie udało się wysłać wiadomości. Spróbuj ponownie”.
 
 ## Podstawy SEO
+
+W edytorze strony głównej panel Search Appearance udostępnia pola SEO Title i Meta Description. Przy aktywacji wtyczki SEO sprawdzamy, który mechanizm generuje metadane. Adres kanoniczny generuje WordPress.
 
 - Strona główna ma jeden publiczny adres kanoniczny HTTPS. Wszystkie pięć sekcji współdzieli jeden tytuł SEO i jeden opis meta. Administrator może zmieniać oba teksty w panelu WordPress. Motyw korzysta z mechanizmu `wp_head`, aby WordPress i wybrana wtyczka SEO mogły wygenerować po jednym tagu `title`, `meta name="description"` i `link rel="canonical"`. Adres kanoniczny wskazuje stronę główną bez fragmentu `#`.
 - Twig renderuje treść wszystkich sekcji i linki w początkowym HTML. Główny nagłówek `h1` w Home opisuje ofertę Sudio. Realizacje, Oferta, FAQ i Kontakt mają nagłówki `h2`, a ich podsekcje stosują kolejne poziomy zgodnie z hierarchią treści. Nawigacja używa linków `<a href="#…">`. Po wyłączeniu JavaScriptu treść pozostaje czytelna, kotwice działają, a loader nie zasłania strony.

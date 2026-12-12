@@ -1,8 +1,9 @@
+{% set heading = nested|default(false) ? 'h4' : 'h3' %}
 {% set featured = highlight|default(false) %}
 <div class="flex items-start gap-3 p-3 md:p-4 lg:gap-8 lg:pt-sudio-13 lg:pb-sudio-15 lg:pl-7 {{ featured ? 'sudio-step-highlight' : 'border-0 border-b-sudio-line border-solid border-sudio-border' }}">
   <span class="shrink-0 text-sudio-strong">{{ number|e }}</span>
   <div class="flex min-w-0 flex-1 flex-col gap-1 border-0 border-solid pl-3 wrap-anywhere lg:gap-0.5 lg:pl-9 {{ featured ? 'border-l-sudio-emphasis border-sudio-accent' : 'border-l-sudio-divider border-sudio-border' }}">
-    <h3 class="m-0 text-sudio-h3 text-sudio-offer-heading">{{ title|e }}</h3>
+    <{{ heading }} class="m-0 text-sudio-h3 text-sudio-offer-heading">{{ title|e }}</{{ heading }}>
     <p class="m-0 text-sudio-body">{{ description|e }}</p>
     {% if note|default('') %}
       <p class="m-0 text-sudio-strong">{{ note|e }}</p>
