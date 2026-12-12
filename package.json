@@ -67,6 +67,8 @@
             "theme",
             "source",
             "utility",
+            "custom-variant",
+            "variant",
             "apply",
             "reference",
             "use",
@@ -86,6 +88,7 @@
           ]
         }
       ],
+      "function-no-unknown": [true, { "ignoreFunctions": ["theme"] }],
       "import-notation": null,
       "custom-property-pattern": null,
       "number-max-precision": 8

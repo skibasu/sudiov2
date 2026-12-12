@@ -1,11 +1,11 @@
 {% set featured = highlight|default(false) %}
-<div class="flex items-start gap-3 pt-[0.8125rem] pr-4 pb-[0.9375rem] pl-2 lg:gap-8 lg:pl-7 {{ featured ? 'sudio-step-highlight' : 'border-0 border-b-[0.0625rem] border-solid border-sudio-border' }}">
-  <span class="text-[1.1875rem] leading-[1.625rem] font-medium lg:text-[1.75rem] lg:leading-10 lg:tracking-[-0.049rem]">{{ number|e }}</span>
-  <div class="flex min-w-0 flex-1 flex-col gap-0.5 border-0 border-solid pl-3 wrap-anywhere text-[1.0625rem] leading-[1.4375rem] md:leading-6 lg:pl-9 lg:text-[1.375rem] lg:leading-7 lg:tracking-[-0.015125rem] {{ featured ? 'border-l-[0.1875rem] border-sudio-accent' : 'border-l-[0.09375rem] border-sudio-border' }}">
-    <h3 class="m-0 text-[1.375rem] leading-7 font-semibold lg:text-sudio-heading-2 lg:leading-(--text-sudio-heading-2--line-height) {{ featured ? 'font-bold lg:font-bold' : '' }}">{{ title|e }}</h3>
-    <p class="m-0">{{ description|e }}</p>
+<div class="flex items-start gap-3 p-3 md:p-4 lg:gap-8 lg:pt-sudio-13 lg:pb-sudio-15 lg:pl-7 {{ featured ? 'sudio-step-highlight' : 'border-0 border-b-sudio-line border-solid border-sudio-border' }}">
+  <span class="shrink-0 text-sudio-strong">{{ number|e }}</span>
+  <div class="flex min-w-0 flex-1 flex-col gap-1 border-0 border-solid pl-3 wrap-anywhere lg:gap-0.5 lg:pl-9 {{ featured ? 'border-l-sudio-emphasis border-sudio-accent' : 'border-l-sudio-divider border-sudio-border' }}">
+    <h3 class="m-0 text-sudio-h3 text-sudio-offer-heading">{{ title|e }}</h3>
+    <p class="m-0 text-sudio-body">{{ description|e }}</p>
     {% if note|default('') %}
-      <p class="m-0 font-bold">{{ note|e }}</p>
+      <p class="m-0 text-sudio-strong">{{ note|e }}</p>
     {% endif %}
   </div>
 </div>

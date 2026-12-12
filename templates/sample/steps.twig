@@ -1,10 +1,10 @@
-<div class="flex max-w-[48.72rem] flex-col gap-3">
+<div class="flex max-w-sudio-faq-list flex-col gap-3">
   {% for highlight in [false, true] %}
     {% include 'Components/OfferStep/index.twig' with sample.steps[0]|merge({number: '01', highlight: highlight}) only %}
   {% endfor %}
 </div>
-<div class="flex max-w-[48.72rem] flex-col gap-3">
-  <p class="m-0 text-sudio-feedback text-sudio-text-muted">Przykład / Kolejność na ekranie Oferty</p>
+<div class="flex max-w-sudio-faq-list flex-col gap-3">
+  <p class="m-0 text-sudio-label text-sudio-text-muted">Przykład / Kolejność na ekranie Oferty</p>
   <div>
     {% for step in sample.steps %}
       {% include 'Components/OfferStep/index.twig' with step|merge({number: '%02d'|format(loop.index)}) only %}

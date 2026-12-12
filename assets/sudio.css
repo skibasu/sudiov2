@@ -10,6 +10,8 @@
 @source "./scripts";
 @source "./main.ts";
 
+@custom-variant aria-current (&[aria-current='page']);
+
 @layer base {
   *,
   *::before,
@@ -42,32 +44,38 @@
   }
 
   :focus-visible {
-    @apply outline-solid outline-[0.125rem] outline-sudio-text outline-offset-[0.1875rem];
+    @apply outline-solid outline-sudio-focus outline-sudio-text outline-offset-sudio-focus;
+  }
+
+  summary::-webkit-details-marker {
+    @apply hidden;
   }
 }
 
 @layer components {
   .sudio-step-highlight {
-    @apply bg-size-[100%_100%] bg-no-repeat;
+    @apply bg-no-repeat;
 
     background-image: url('./images/ui/offer.svg');
+    background-size: 100% 100%;
   }
 
   .skip-link {
-    @apply absolute start-4 top-0 z-10 -translate-y-[110%] bg-sudio-surface px-4 py-3 focus:translate-none;
+    @apply absolute start-4 top-0 z-10 -translate-y-full bg-sudio-surface px-4 py-3 focus:translate-none;
   }
 }
 
 @utility sudio-service-card {
-  @apply bg-size-[100%_100%] bg-no-repeat;
+  @apply bg-no-repeat;
 
   background-image: url('./images/ui/card.svg');
+  background-size: 100% 100%;
 }
 
 @utility sudio-container {
-  @apply box-border w-full px-[1.25rem] md:px-[2.5rem] 2xl:px-[3.75rem] 3xl:px-[5.625rem] 4xl:px-[7.5rem];
+  @apply box-border w-full px-sudio-gutter;
 }
 
 @utility sudio-section {
-  @apply sudio-container py-[1.25rem] md:py-[1.875rem] lg:py-[2.5rem];
+  @apply sudio-container py-sudio-section;
 }

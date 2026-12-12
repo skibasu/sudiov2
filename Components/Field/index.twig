@@ -1,10 +1,22 @@
 {% set multiline = type == 'textarea' %}
+{% set heights = multiline ? {
+  sm: 'sudio-size-small min-h-sudio-textarea-sm',
+  md: 'sudio-size-small min-h-sudio-textarea-md',
+  lg: 'sudio-size-default min-h-sudio-textarea-lg',
+  auto: 'min-h-sudio-textarea-sm md:min-h-sudio-textarea-md lg:min-h-sudio-textarea-lg'
+} : {
+  sm: 'sudio-size-small h-sudio-field-sm',
+  lg: 'sudio-size-default h-sudio-field-lg',
+  auto: 'h-sudio-field-sm lg:h-sudio-field-lg'
+} %}
+{% set padding = {sm: 'px-4', md: 'px-4', lg: 'px-6', auto: 'px-4 lg:px-6'} %}
+{% set variant = size|default('auto') in heights|keys ? size|default('auto') : 'auto' %}
 {% set invalid = error|default('') is not empty or state|default('') in ['error', 'message'] %}
 {% set variants = {
-  default: 'border-[0.0625rem] border-sudio-border bg-sudio-surface hover:bg-sudio-hover focus:border-[0.125rem] focus:border-sudio-accent focus:bg-sudio-surface',
-  hover: 'border-[0.0625rem] border-sudio-border bg-sudio-hover',
-  focus: 'border-[0.125rem] border-sudio-accent bg-sudio-surface',
-  error: 'border-[0.125rem] border-sudio-error-border bg-sudio-error-bg'
+  default: 'border-sudio-line border-sudio-border bg-sudio-surface hover:bg-sudio-hover focus:border-sudio-focus focus:border-sudio-accent focus:bg-sudio-surface',
+  hover: 'border-sudio-line border-sudio-border bg-sudio-hover',
+  focus: 'border-sudio-focus border-sudio-accent bg-sudio-surface',
+  error: 'border-sudio-focus border-sudio-error-border bg-sudio-error-bg'
 } %}
 {% set style = variants[invalid ? 'error' : state|default('default')] %}
 {% set attributes %}
@@ -14,7 +26,7 @@
   {% if invalid %}aria-invalid="true"{% endif %}
   {% if error|default('') %}aria-describedby="{{ id|e('html_attr') }}-error"{% endif %}
   {% if required|default(false) %}required{% endif %}
-  class="w-full min-w-0 rounded-sudio-16 border-solid px-4 text-[1.0625rem] leading-6 font-medium lg:px-6 lg:text-sudio-field lg:leading-(--text-sudio-field--line-height) text-sudio-text placeholder:text-sudio-text-muted placeholder:opacity-100 {{ style }} {{ multiline ? 'min-h-28 resize-y py-4 md:min-h-34 lg:min-h-[9.0625rem]' : 'h-13 lg:h-[3.6875rem]' }}"
+  class="w-full min-w-0 rounded-sudio-16 border-solid text-sudio-body text-sudio-text placeholder:text-sudio-text-muted placeholder:opacity-100 {{ padding[variant] }} {{ heights[variant] }} {{ style }} {{ multiline ? 'resize-y py-4' : '' }}"
 {% endset %}
 <div class="flex flex-col gap-2">
   <label for="{{ id|e('html_attr') }}" class="sr-only">{{ label|e }}</label>
@@ -24,6 +36,6 @@
     <input type="{{ type|default('text')|e('html_attr') }}" value="{{ value|default('')|e('html_attr') }}" {{ attributes|raw }}>
   {% endif %}
   {% if error|default('') %}
-    <span id="{{ id|e('html_attr') }}-error" class="text-sudio-feedback text-sudio-error-text">{{ error|e }}</span>
+    <span id="{{ id|e('html_attr') }}-error" class="text-sudio-label text-sudio-error-text">{{ error|e }}</span>
   {% endif %}
 </div>

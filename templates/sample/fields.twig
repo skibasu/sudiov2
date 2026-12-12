@@ -1,8 +1,8 @@
 <div class="flex flex-wrap gap-10">
   {% for type, field in sample.fields %}
-    <div class="flex w-[30rem] max-w-full flex-col gap-3">
-      <h3 class="m-0 text-sudio-lead">{{ field.title|e }} / Pięć stanów</h3>
-      <p class="m-0 text-sudio-feedback text-sudio-text-muted">Default → Hover → Focus → Error → Error message</p>
+    <div class="flex w-120 max-w-full flex-col gap-3">
+      <h3 class="m-0 text-sudio-subtitle">{{ field.title|e }} / Pięć stanów</h3>
+      <p class="m-0 text-sudio-label text-sudio-text-muted">Default → Hover → Focus → Error → Error message</p>
       <div class="flex flex-col gap-4">
         {% for state in ['default', 'hover', 'focus', 'error', 'message'] %}
           {% include 'Components/Field/index.twig' with {

@@ -1,4 +1,4 @@
-<a class="block rounded-[0.25rem] px-3 py-2 text-sudio-navigation no-underline hover:bg-sudio-hover active:bg-sudio-active aria-[current=page]:bg-sudio-active {{ hover|default(false) ? 'bg-sudio-hover' : '' }}"
+<a class="block rounded-sudio-4 px-3 py-2 text-sudio-navigation no-underline hover:bg-sudio-hover active:bg-sudio-active aria-current:bg-sudio-active {{ hover|default(false) ? 'bg-sudio-hover' : '' }}"
    href="{{ item.link|e('esc_url') }}"
    {% if current|default(false) %}aria-current="page"{% endif %}
    {% if item.is_external|default(false) or item.is_target_blank|default(false) %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.title|e }}</a>
