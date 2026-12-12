@@ -12,7 +12,8 @@ function getACFGroup(): array
             ...Fields\heading(),
             Fields\action(),
             Fields\action('secondaryButton', 'Secondary Button'),
-            Fields\image(),
+            Fields\image('image', 'Mobile and Tablet Image'),
+            Fields\image('desktopImage', 'Desktop Image'),
             Fields\rows('services', 'Services', 'Add Service', [
                 Fields\field('label', 'Service Name', 'textarea', ['rows' => 2]),
                 Fields\field('icon', 'Icon', 'select', [

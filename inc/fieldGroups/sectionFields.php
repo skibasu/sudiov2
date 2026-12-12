@@ -17,9 +17,9 @@ function heading(): array
     ];
 }
 
-function image(): array
+function image(string $name = 'image', string $label = 'Image'): array
 {
-    return field('image', 'Image', 'image', [
+    return field($name, $label, 'image', [
         'return_format' => 'array',
         'preview_size' => 'medium',
         'instructions' => 'Set the alt text in the Media Library.',

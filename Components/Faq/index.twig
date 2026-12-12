@@ -1,3 +1,9 @@
-<div class="max-w-sudio-faq-list">
-  {% include 'Components/FaqList/index.twig' with {questions: questions} only %}
+<div class="sudio-columns">
+  <div>
+    {% include 'templates/_heading.twig' with {title: title, subtitle: subtitle, button: button} only %}
+  </div>
+  <div class="sudio-list">
+    {% include 'Components/FaqList/index.twig' with {questions: questions} only %}
+  </div>
+  {% include 'templates/_image.twig' with {image: image, class: 'sudio-faq-art', sizes: '(min-width: 67.5rem) 42vw, 31rem'} only %}
 </div>

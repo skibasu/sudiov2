@@ -1,0 +1,84 @@
+@layer components {
+  .sudio-split-heading {
+    @apply flex;
+
+    @variant lg {
+      @apply grid min-h-20 items-center;
+
+      grid-template-columns: minmax(0, 1fr) var(--spacing-sudio-project-heading);
+
+      p {
+        @apply flex min-h-20 items-center border-0 border-l-sudio-focus border-solid border-sudio-project-rule pl-5;
+      }
+    }
+  }
+
+  .sudio-project {
+    @apply mt-6 grid items-start gap-4 md:mt-10 md:gap-5 lg:-mb-10 lg:gap-y-4;
+
+    @variant md {
+      grid-template-columns: minmax(0, 1fr) auto;
+
+      & > :first-child {
+        @apply col-span-full;
+      }
+    }
+
+    @variant lg {
+      grid-template-columns: var(--spacing-sudio-project-card) 1fr var(
+          --spacing-sudio-project-preview
+        );
+      grid-template-rows: auto auto 1fr;
+
+      & > :first-child {
+        @apply col-span-1;
+      }
+
+      & + & {
+        @apply mt-20;
+      }
+    }
+  }
+
+  .sudio-preview {
+    @apply md:col-span-full lg:col-span-1 lg:col-start-3 lg:row-span-3 lg:row-start-1 lg:py-17;
+  }
+
+  .sudio-controls {
+    @apply flex items-center justify-between py-8.5 md:col-start-2 md:row-start-3 md:gap-3 md:pt-10 md:pb-0 lg:row-span-3 lg:row-start-1 lg:flex-col lg:self-center lg:gap-2 lg:p-0;
+  }
+
+  .sudio-description {
+    @apply md:col-start-1 md:row-start-3 lg:row-start-2 lg:max-w-111;
+  }
+
+  .sudio-arrow {
+    background-image: url('./images/ui/project-back.svg');
+
+    @variant lg {
+      background-image: url('./images/ui/project-up.svg');
+    }
+  }
+
+  .sudio-track {
+    @apply relative min-h-54 justify-evenly gap-4;
+
+    &::before {
+      @apply absolute inset-y-0 -z-10 w-sudio-rule bg-sudio-slider-track;
+
+      content: '';
+    }
+
+    span {
+      @apply size-4 bg-sudio-slider-muted;
+    }
+
+    .sudio-current-dot {
+      @apply border-sudio-emphasis border-sudio-slider-ring bg-sudio-slider-ink size-6;
+    }
+  }
+
+  .sudio-project-desk {
+    @apply mx-auto mt-4 w-full max-w-87.5 md:col-span-full md:mt-5 md:max-w-105 lg:col-span-1 lg:col-start-1 lg:row-start-3 lg:mt-6 lg:-mb-7 lg:-ml-8 lg:max-w-111;
+  }
+}

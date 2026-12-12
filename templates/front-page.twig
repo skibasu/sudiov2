@@ -1,35 +1,20 @@
 {% extends 'templates/_document.twig' %}
 
-{% block content %}
-  {% for component in pageComponents %}
-    {% set layout = component.acf_fc_layout %}
-    <section id="{{ sections[layout].anchor|e('html_attr') }}" class="sudio-section wrap-anywhere">
-      <div class="mx-auto flex max-w-sudio-sample-content flex-col gap-6">
-        {% if layout == 'home' %}
-          <h1 class="m-0 whitespace-pre-line text-sudio-h1">{{ component.title|e }}</h1>
-        {% else %}
-          <h2 class="m-0 text-sudio-h1">{{ component.title|e }}</h2>
-        {% endif %}
-        {% if component.subtitle %}
-          <p class="m-0 max-w-sudio-reading {{ layout == 'home' ? 'text-sudio-body' : 'text-sudio-subtitle' }}">{{ component.subtitle|e }}</p>
-        {% endif %}
-        {% if component.button.label or component.secondaryButton.label %}
-          <div class="flex flex-wrap items-center gap-6">
-            {% if component.button.label and component.button.target %}
-              {% include 'Components/Button/index.twig' with {label: component.button.label, href: '#' ~ component.button.target} only %}
-            {% endif %}
-            {% if component.secondaryButton.label and component.secondaryButton.target %}
-              <a class="text-sudio-label" href="#{{ component.secondaryButton.target|e('html_attr') }}">{{ component.secondaryButton.label|e }}</a>
-            {% endif %}
+{% block layout %}
+  <main id="mainContent" aria-label="{{ theme.labels.mainContentAriaLabel|e }}">
+    {% if function('post_password_required') %}
+      {{ function('get_the_password_form') }}
+    {% else %}
+      {% for component in pageComponents %}
+        {% set section = sections[component.acf_fc_layout] %}
+        <section id="{{ section.anchor|e('html_attr') }}" class="sudio-screen wrap-anywhere">
+          <div class="sudio-section {{ component.acf_fc_layout == 'home' ? 'pt-0' : '' }}">
+            <div class="sudio-frame">
+              {{ renderComponent(component, {}, false) }}
+            </div>
           </div>
-        {% endif %}
-        {% if component.image %}
-          <img class="max-w-full self-start" src="{{ component.image.src|e('esc_url') }}" alt="{{ component.image.alt|e }}">
-        {% endif %}
-        {{ renderComponent(component, {}, false) }}
-      </div>
-    </section>
-  {% endfor %}
+        </section>
+      {% endfor %}
+    {% endif %}
+  </main>
 {% endblock %}
-
-{% block footer %}{% endblock %}

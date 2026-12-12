@@ -45,6 +45,22 @@ add_action('Flynt/afterRegisterComponents', function (): void {
         'location' => [[$pages, $front]],
     ]);
 
+    ACFComposer::registerFieldGroup([
+        'name' => 'sudioSeo',
+        'title' => 'Search Appearance',
+        'fields' => [
+            Fields\field('seoTitle', 'SEO Title', 'text', [
+                'default_value' => 'Sudio – projektowanie stron i sklepów internetowych we Wrocławiu',
+            ]),
+            Fields\field('seoDescription', 'Meta Description', 'textarea', [
+                'rows' => 3,
+                'default_value' => 'Projektuję i tworzę strony internetowe, sklepy i landing page. '
+                    . 'Zobacz realizacje Sudio i zamów demo swojej strony przed podjęciem decyzji.',
+            ]),
+        ],
+        'location' => [[$pages, $front]],
+    ]);
+
     $front['operator'] = '!=';
     ACFComposer::registerFieldGroup([
         'name' => 'pageComponents',

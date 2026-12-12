@@ -1,27 +1,47 @@
+{% include 'templates/_heading.twig' with {title: title, subtitle: subtitle, split: true} only %}
 {% for project in projects %}
-  <article class="flex max-w-sudio-reading flex-col gap-3">
-    <h3 class="m-0 text-sudio-h2">
-      {% if project.url %}
-        <a href="{{ project.url|e('esc_url') }}">{{ project.title|e }}</a>
-      {% else %}
-        {{ project.title|e }}
+  {% set counter = '%02d / %02d'|format(loop.index, loop.length) %}
+  <article class="sudio-project">
+    <div>
+      <p class="m-0 mb-2 hidden text-sudio-strong lg:block">{{ counter|e }}</p>
+      <h3 class="m-0 text-sudio-h2 text-sudio-project-title">
+        {% if project.url %}
+          <a class="no-underline hover:underline" href="{{ project.url|e('esc_url') }}">{{ project.title|e }}</a>
+        {% else %}
+          {{ project.title|e }}
+        {% endif %}
+      </h3>
+      {% if project.category %}
+        <p class="m-0 mt-1 text-sudio-label text-sudio-project-category">{{ project.category|e }}</p>
       {% endif %}
-    </h3>
-    {% if project.category %}
-      <p class="m-0 text-sudio-label text-sudio-text-muted">{{ project.category|e }}</p>
-    {% endif %}
+    </div>
     {% if project.image %}
-      <img class="self-start" src="{{ project.image.src|e('esc_url') }}" alt="{{ project.image.alt|e }}">
-    {% endif %}
-    {% if project.description %}
-      <p class="m-0 text-sudio-body">{{ project.description|e }}</p>
-    {% endif %}
-    {% if project.tags %}
-      <div class="flex flex-wrap gap-3">
-        {% for tag in project.tags %}
-          {% include 'Components/ProjectTag/index.twig' with tag only %}
-        {% endfor %}
+      <div class="sudio-preview">
+        {% include 'templates/_image.twig' with {image: project.image, class: 'w-full rounded-sudio-16 lg:rounded-none', sizes: '(min-width: 67.5rem) 48vw, 100vw'} only %}
       </div>
+    {% endif %}
+    <div class="sudio-controls">
+      {% include 'Components/Projects/_arrow.twig' with {next: false} only %}
+      <span class="rounded-sudio-999 bg-sudio-active px-3 py-1 text-sudio-label lg:hidden">{{ counter|e }}</span>
+      <div class="hidden lg:block">
+        {% include 'Components/SliderIndicator/index.twig' with {position: loop.index, count: loop.length, gallery: true} only %}
+      </div>
+      {% include 'Components/Projects/_arrow.twig' with {next: true} only %}
+    </div>
+    <div class="sudio-description">
+      {% if project.description %}
+        <p class="m-0 text-sudio-body text-sudio-project-text">{{ project.description|e }}</p>
+      {% endif %}
+      {% if project.tags %}
+        <div class="mt-3 flex flex-wrap gap-2 lg:mt-6 lg:gap-3">
+          {% for tag in project.tags %}
+            {% include 'Components/ProjectTag/index.twig' with tag only %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+    {% if loop.last %}
+      {% include 'templates/_image.twig' with {image: deskImage, class: 'sudio-project-desk', sizes: '(min-width: 67.5rem) 31vw, 26rem'} only %}
     {% endif %}
   </article>
 {% endfor %}

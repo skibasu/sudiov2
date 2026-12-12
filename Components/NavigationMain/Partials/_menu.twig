@@ -1,4 +1,4 @@
-<ul class="m-0 flex min-w-0 list-none flex-wrap items-center gap-x-6 gap-y-2 p-0">
+<ul class="m-0 flex min-w-0 list-none flex-wrap items-center gap-x-6 gap-y-2 p-0 {{ hero|default(false) ? 'max-lg:sr-only max-lg:focus-within:not-sr-only lg:w-sudio-menu lg:justify-between' : '' }}">
   {% for item in items %}
     <li>
       {% include 'Components/NavigationMain/Partials/_link.twig' with {

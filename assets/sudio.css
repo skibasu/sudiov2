@@ -2,6 +2,8 @@
 
 @import 'tailwindcss/theme.css' layer(theme);
 @import './sudio-theme.css';
+@import './screens.css';
+@import './projects.css';
 @import 'tailwindcss/utilities.css' layer(utilities) source(none);
 
 @source "../Components";

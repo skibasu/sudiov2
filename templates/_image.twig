@@ -1,0 +1,8 @@
+{% if image %}
+  {{ function('wp_get_attachment_image', image.id, 'full', false, {
+    class: class|default('w-full'),
+    sizes: sizes|default('100vw'),
+    loading: hero|default(false) ? 'eager' : 'lazy',
+    fetchpriority: hero|default(false) ? 'high' : 'auto'
+  }) }}
+{% endif %}

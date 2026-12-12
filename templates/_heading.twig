@@ -1,0 +1,11 @@
+<div class="flex-col gap-2 md:gap-3 lg:gap-5 {{ split|default(false) ? 'sudio-split-heading' : 'flex' }}">
+  <h2 class="m-0 text-sudio-h1">{{ title|e }}</h2>
+  {% if subtitle %}
+    <p class="m-0 text-sudio-subtitle">{{ subtitle|e }}</p>
+  {% endif %}
+</div>
+{% if button.label and button.target %}
+  <div class="mt-4 flex *:w-full md:mt-6 md:*:w-52 lg:mt-4 lg:*:w-auto">
+    {% include 'Components/Button/index.twig' with {label: button.label, href: '#' ~ button.target} only %}
+  </div>
+{% endif %}
