@@ -7,6 +7,7 @@
   --breakpoint-2xl: 120rem;
   --breakpoint-3xl: 160rem;
   --breakpoint-4xl: 240rem;
+  --spacing: 0.25rem;
   --font-sudio: 'Rethink Sans', sans-serif;
   --color-sudio-text: #0b1e2d;
   --color-sudio-text-muted: #48576a;
@@ -26,65 +27,202 @@
   --color-sudio-error-border: #c94f4f;
   --color-sudio-error-text: #9d2828;
   --color-sudio-error-bg: rgb(201 79 79 / 12%);
-  --text-sudio-display: 4.875rem;
-  --text-sudio-display--line-height: 5.375rem;
-  --text-sudio-display--letter-spacing: -0.1365rem;
-  --text-sudio-display--font-weight: 500;
-  --text-sudio-heading-1: 4rem;
-  --text-sudio-heading-1--line-height: 4.5rem;
-  --text-sudio-heading-1--letter-spacing: -0.08rem;
-  --text-sudio-heading-1--font-weight: 500;
-  --text-sudio-heading-2: 2.25rem;
-  --text-sudio-heading-2--line-height: 2.5625rem;
-  --text-sudio-heading-2--letter-spacing: -0.063rem;
-  --text-sudio-heading-2--font-weight: 600;
-  --text-sudio-card-sm: 1.5rem;
-  --text-sudio-card-sm--line-height: 1.5625rem;
-  --text-sudio-card-sm--font-weight: 500;
-  --text-sudio-card: 1.75rem;
-  --text-sudio-card--line-height: 1.8125rem;
-  --text-sudio-card--letter-spacing: 0;
-  --text-sudio-card--font-weight: 500;
-  --text-sudio-lead: 1.5rem;
-  --text-sudio-lead--line-height: 2rem;
-  --text-sudio-lead--letter-spacing: -0.03rem;
-  --text-sudio-lead--font-weight: 500;
-  --text-sudio-body: 1.25rem;
-  --text-sudio-body--line-height: 1.8125rem;
-  --text-sudio-body--letter-spacing: 0;
-  --text-sudio-body--font-weight: 400;
-  --text-sudio-navigation: 1.25rem;
-  --text-sudio-navigation--line-height: 1.375rem;
-  --text-sudio-navigation--letter-spacing: 0.125rem;
-  --text-sudio-navigation--font-weight: 600;
-  --text-sudio-button-sm: 1rem;
-  --text-sudio-button-sm--line-height: 1rem;
-  --text-sudio-button-sm--letter-spacing: 0.08rem;
-  --text-sudio-button-sm--font-weight: 500;
-  --text-sudio-button: 1.125rem;
-  --text-sudio-button--line-height: 1.375rem;
-  --text-sudio-button--letter-spacing: 0.09rem;
-  --text-sudio-button--font-weight: 500;
-  --text-sudio-field: 1.3125rem;
-  --text-sudio-field--line-height: 1.75rem;
-  --text-sudio-field--letter-spacing: -0.013125rem;
-  --text-sudio-field--font-weight: 500;
-  --text-sudio-contact-label: 1rem;
-  --text-sudio-contact-label--line-height: 1.25rem;
-  --text-sudio-contact-label--letter-spacing: 0.24rem;
-  --text-sudio-contact-label--font-weight: 700;
-  --text-sudio-contact-value: 1.75rem;
-  --text-sudio-contact-value--line-height: 2.125rem;
-  --text-sudio-contact-value--letter-spacing: -0.035rem;
-  --text-sudio-contact-value--font-weight: 700;
-  --text-sudio-feedback: 1rem;
-  --text-sudio-feedback--line-height: 1.375rem;
-  --text-sudio-feedback--letter-spacing: 0;
-  --text-sudio-feedback--font-weight: 500;
+  --color-sudio-offer-heading: #101222;
+  --color-sudio-faq-answer: #243135;
+  --color-sudio-field-handle: #526177;
+  --color-sudio-faq-text: #0e1719;
+  --color-sudio-faq-accent: #b4f403;
+  --color-sudio-faq-divider: #dde1df;
+  --color-sudio-icon-ink: #17191b;
+  --color-sudio-icon-accent: #8bbc00;
+  --color-sudio-project-rule: #b8f40e;
+  --color-sudio-project-title: #101a21;
+  --color-sudio-project-muted: #686f74;
+  --color-sudio-project-category: #51575c;
+  --color-sudio-project-text: #24292d;
+  --color-sudio-tag-border: #d1d5d9;
+  --color-sudio-slider-muted: #9b9d9d;
+  --color-sudio-slider-ink: #15191c;
+  --color-sudio-slider-track: #c8c9cc;
+  --color-sudio-slider-ring: #c7fc00;
+  --color-sudio-offer-highlight: #f7fbea;
+  --color-sudio-docs-outline: #8a38f5;
+
+  /* The numeric Tailwind scale covers multiples of a quarter rem. */
+  --spacing-sudio-13: 0.8125rem;
+  --spacing-sudio-15: 0.9375rem;
+  --spacing-sudio-25: 1.5625rem;
+  --spacing-sudio-27: 1.6875rem;
+  --spacing-sudio-35: 2.1875rem;
+  --spacing-sudio-66: 4.125rem;
+  --spacing-sudio-header: 65rem;
+  --spacing-sudio-faq-heading: 3.875rem;
+  --spacing-sudio-faq-heading-mobile: 4.5rem;
+  --spacing-sudio-rule: 0.125rem;
+  --spacing-sudio-gutter: 1.25rem;
+  --spacing-sudio-section: 1.25rem;
+
+  /* Component dimensions */
+  --spacing-sudio-logo-mobile: 7.25rem;
+  --spacing-sudio-logo-desktop: 7.875rem;
+  --spacing-sudio-loader-mobile: 9.875rem;
+  --spacing-sudio-loader-desktop: 11.875rem;
+  --spacing-sudio-service-sm: 17rem;
+  --spacing-sudio-service-md: 20rem;
+  --spacing-sudio-service-height-sm: 6.9375rem;
+  --spacing-sudio-service-height-md: 8.125rem;
+  --spacing-sudio-service-height-mobile: 4.0625rem;
+  --spacing-sudio-icon-mobile: 3rem;
+  --spacing-sudio-icon-sm: 3.4rem;
+  --spacing-sudio-icon-md: 4rem;
+  --spacing-sudio-button-small: 3rem;
+  --spacing-sudio-button-default: 3.25rem;
+  --spacing-sudio-field-sm: 3.25rem;
+  --spacing-sudio-field-lg: 3.6875rem;
+  --spacing-sudio-textarea-sm: 7rem;
+  --spacing-sudio-textarea-md: 8.5rem;
+  --spacing-sudio-textarea-lg: 9.0625rem;
+  --spacing-sudio-faq-row: 3.9375rem;
+  --spacing-sudio-faq-row-mobile: 4.6875rem;
+  --spacing-sudio-faq-card: 52.5rem;
+  --spacing-sudio-faq-list: 48.75rem;
+  --spacing-sudio-contact-card: 20.375rem;
+  --spacing-sudio-project-card: 28.75rem;
+  --spacing-sudio-tag: 2rem;
+  --spacing-sudio-slider-dot: 0.75rem;
+  --spacing-sudio-slider-rail: 2.25rem;
+  --spacing-sudio-slider-height: 4.75rem;
+  --spacing-sudio-sample: 75rem;
+  --spacing-sudio-sample-content: 70rem;
+  --spacing-sudio-reading: 55rem;
+  --aspect-sudio-logo-mobile: 116 / 34;
+  --aspect-sudio-logo-desktop: 126 / 37;
+  --aspect-sudio-loader-mobile: 158 / 46;
+  --aspect-sudio-loader-desktop: 190 / 55;
+
+  /* Radii and strokes */
+  --radius-sudio-4: 0.25rem;
+  --radius-sudio-5: 0.3125rem;
+  --radius-sudio-11-25: 0.703125rem;
+  --radius-sudio-12-75: 0.796875rem;
+  --radius-sudio-24: 1.5rem;
+  --radius-sudio-999: 62.4375rem;
   --radius-sudio-10: 0.625rem;
   --radius-sudio-15: 0.9375rem;
   --radius-sudio-16: 1rem;
   --radius-sudio-20: 1.25rem;
+  --border-width-sudio-line: 0.0625rem;
+  --border-width-sudio-divider: 0.09375rem;
+  --border-width-sudio-focus: 0.125rem;
+  --border-width-sudio-emphasis: 0.1875rem;
+  --outline-width-sudio-focus: 0.125rem;
+  --outline-offset-sudio-focus: 0.1875rem;
+
+  /* Global type roles */
+  --text-sudio-h1: 2.5rem;
+  --text-sudio-h1--line-height: 2.75rem;
+  --text-sudio-h1--letter-spacing: -0.05rem;
+  --text-sudio-h1--font-weight: 500;
+  --text-sudio-h2: 1.625rem;
+  --text-sudio-h2--line-height: 2rem;
+  --text-sudio-h2--letter-spacing: -0.0325rem;
+  --text-sudio-h2--font-weight: 600;
+  --text-sudio-h3: 1.375rem;
+  --text-sudio-h3--line-height: 1.75rem;
+  --text-sudio-h3--letter-spacing: -0.01375rem;
+  --text-sudio-h3--font-weight: 600;
+  --text-sudio-subtitle: 1.0625rem;
+  --text-sudio-subtitle--line-height: 1.5rem;
+  --text-sudio-subtitle--letter-spacing: -0.010625rem;
+  --text-sudio-subtitle--font-weight: 500;
+  --text-sudio-body: 1.0625rem;
+  --text-sudio-body--line-height: 1.5rem;
+  --text-sudio-body--letter-spacing: 0;
+  --text-sudio-body--font-weight: 400;
+  --text-sudio-strong: var(--text-sudio-body);
+  --text-sudio-strong--line-height: var(--text-sudio-body--line-height);
+  --text-sudio-strong--letter-spacing: 0;
+  --text-sudio-strong--font-weight: 600;
+  --text-sudio-label: 1rem;
+  --text-sudio-label--line-height: 1.375rem;
+  --text-sudio-label--letter-spacing: 0;
+  --text-sudio-label--font-weight: 500;
+  --text-sudio-caption: 0.875rem;
+  --text-sudio-caption--line-height: 1.125rem;
+  --text-sudio-caption--letter-spacing: 0;
+  --text-sudio-caption--font-weight: 700;
+  --text-sudio-navigation: 1.25rem;
+  --text-sudio-navigation--line-height: 1.375rem;
+  --text-sudio-navigation--letter-spacing: 0.125rem;
+  --text-sudio-navigation--font-weight: 600;
+  --text-sudio-button: 1rem;
+  --text-sudio-button--line-height: 1rem;
+  --text-sudio-button--letter-spacing: 0.08rem;
+  --text-sudio-button--font-weight: 500;
+}
+
+/* Explicit component sizes on the sample board. */
+@utility sudio-size-small {
+  --text-sudio-h3: theme('--text-sudio-h3');
+  --text-sudio-h3--line-height: theme('--text-sudio-h3--line-height');
+  --text-sudio-h3--letter-spacing: theme('--text-sudio-h3--letter-spacing');
+  --text-sudio-body: theme('--text-sudio-body');
+  --text-sudio-body--line-height: theme('--text-sudio-body--line-height');
+  --text-sudio-button: theme('--text-sudio-button');
+  --text-sudio-button--line-height: theme('--text-sudio-button--line-height');
+  --text-sudio-button--letter-spacing: theme(
+    '--text-sudio-button--letter-spacing'
+  );
+}
+
+@utility sudio-size-default {
+  --text-sudio-h3: 1.75rem;
+  --text-sudio-h3--line-height: 2rem;
+  --text-sudio-h3--letter-spacing: -0.0175rem;
+  --text-sudio-body: 1.25rem;
+  --text-sudio-body--line-height: 1.75rem;
+  --text-sudio-button: 1.125rem;
+  --text-sudio-button--line-height: 1.375rem;
+  --text-sudio-button--letter-spacing: 0.09rem;
+}
+
+@layer base {
+  :root {
+    @variant md {
+      --spacing-sudio-gutter: 2.5rem;
+      --spacing-sudio-section: 1.875rem;
+      --text-sudio-h1: 4rem;
+      --text-sudio-h1--line-height: 4.5rem;
+      --text-sudio-h1--letter-spacing: -0.08rem;
+      --text-sudio-h2: 2.25rem;
+      --text-sudio-h2--line-height: 2.5625rem;
+      --text-sudio-h2--letter-spacing: -0.045rem;
+      --text-sudio-subtitle: 1.25rem;
+      --text-sudio-subtitle--line-height: 1.75rem;
+      --text-sudio-subtitle--letter-spacing: -0.0125rem;
+    }
+
+    @variant lg {
+      @apply sudio-size-default;
+
+      --spacing-sudio-section: 2.5rem;
+      --text-sudio-subtitle: 1.5rem;
+      --text-sudio-subtitle--line-height: 2rem;
+      --text-sudio-subtitle--letter-spacing: -0.015rem;
+    }
+
+    @variant 2xl {
+      --spacing-sudio-gutter: 3.75rem;
+    }
+
+    @variant 3xl {
+      --spacing-sudio-gutter: 5.625rem;
+    }
+
+    @variant 4xl {
+      --spacing-sudio-gutter: 7.5rem;
+    }
+  }
 }
 
 @font-face {

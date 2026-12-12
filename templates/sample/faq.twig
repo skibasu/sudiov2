@@ -1,9 +1,9 @@
-<h3 class="m-0 text-sudio-feedback text-sudio-text-muted">FAQCart / Pojedyncze pytanie</h3>
-<div class="max-w-[52.5rem]">
+<h3 class="m-0 text-sudio-label text-sudio-text-muted">FAQCart / Pojedyncze pytanie</h3>
+<div class="max-w-sudio-faq-card">
   {% include 'Components/FaqCard/index.twig' with sample.questions[0]|merge({number: '01', open: false}) only %}
 </div>
-<h3 class="m-0 text-sudio-feedback text-sudio-text-muted">FAQList / 11 pytań z ekranu FAQ</h3>
-<div class="max-w-[48.72rem]">
+<h3 class="m-0 text-sudio-label text-sudio-text-muted">FAQList / 11 pytań z ekranu FAQ</h3>
+<div class="max-w-sudio-faq-list">
   {% include 'Components/FaqList/index.twig' with {questions: sample.questions} only %}
 </div>
-<p class="m-0 text-sudio-feedback text-sudio-text-muted">Pierwsze pytanie jest otwarte. Pozostałe zachowują treść i stan z ekranu FAQ.</p>
+<p class="m-0 text-sudio-label text-sudio-text-muted">Pierwsze pytanie jest otwarte. Pozostałe zachowują treść i stan z ekranu FAQ.</p>

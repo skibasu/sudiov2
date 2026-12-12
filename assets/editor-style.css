@@ -1,5 +1,21 @@
+@layer theme, base, components, utilities;
+
 @import './sudio-theme.css';
 
-body {
-  @apply bg-sudio-canvas font-sudio text-sudio-body text-sudio-text;
+@layer base {
+  body {
+    @apply bg-sudio-canvas font-sudio text-sudio-body text-sudio-text;
+  }
+
+  h1 {
+    @apply text-sudio-h1;
+  }
+
+  h2 {
+    @apply text-sudio-h2;
+  }
+
+  h3 {
+    @apply text-sudio-h3;
+  }
 }

@@ -2,8 +2,8 @@
 
 {% block content %}
   <article class="sudio-section">
-    <div class="mx-auto max-w-[55rem]">
-      <h1 class="text-sudio-heading-1">{{ post.title|e }}</h1>
+    <div class="mx-auto max-w-sudio-reading">
+      <h1 class="text-sudio-h1">{{ post.title|e }}</h1>
       {% if post.thumbnail %}
         <img src="{{ post.thumbnail.src|e('esc_url') }}" alt="{{ post.thumbnail.alt|e }}">
       {% endif %}

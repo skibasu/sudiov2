@@ -3,7 +3,7 @@
 defined('ABSPATH') || exit;
 
 return [
-    'eyebrow' => 'SUDIO  /  02     BIBLIOTEKA',
+    'eyebrow' => 'SUDIO    /    01    KOMPONENTY',
     'title' => 'Komponenty',
     'description' => 'Komponenty Sudio do ponownego użycia, ze stanami i edytowalnymi właściwościami.',
     'groups' => [

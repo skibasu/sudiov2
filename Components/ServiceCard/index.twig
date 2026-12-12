@@ -1,32 +1,32 @@
 {% set sizes = {
   sm: {
-    card: 'sudio-service-card min-h-[6.9375rem] w-[17rem] px-3 py-4',
-    icon: 'size-10 @min-[15.5rem]:size-[3.375rem]',
-    line: 'mx-2 h-[4.25rem] @min-[15.5rem]:mx-4',
-    text: 'whitespace-pre-line text-[1.25rem] font-medium @min-[15.5rem]:text-sudio-card-sm'
+    card: 'sudio-service-card sudio-size-small min-h-sudio-service-height-sm w-sudio-service-sm gap-4 px-3 py-4',
+    icon: 'size-sudio-icon-sm',
+    line: 'h-17',
+    text: 'whitespace-pre-line text-sudio-h3'
   },
   md: {
-    card: 'sudio-service-card min-h-[8.125rem] w-80 p-4',
-    icon: 'size-12 @min-[18rem]:size-16',
-    line: 'mx-2 h-20 @min-[18rem]:mx-5',
-    text: 'whitespace-pre-line text-sudio-card-sm @min-[18rem]:text-sudio-card'
+    card: 'sudio-service-card sudio-size-default min-h-sudio-service-height-md w-sudio-service-md gap-5 px-4 py-5',
+    icon: 'size-sudio-icon-md',
+    line: 'h-20',
+    text: 'whitespace-pre-line text-sudio-h3'
   },
   auto: {
-    card: 'w-full min-h-[4.0625rem] gap-4 border-0 border-b-[0.0625rem] border-solid border-sudio-border py-2 md:sudio-service-card md:min-h-[6.9375rem] md:w-[17rem] md:border-0 md:px-3 md:py-4 lg:min-h-[8.125rem] lg:w-80 lg:gap-5 lg:px-4',
-    icon: 'size-12 md:size-[3.375rem] lg:size-16',
-    line: 'hidden md:block md:h-[4.25rem] lg:h-20',
-    text: 'text-sudio-button md:whitespace-pre-line md:text-sudio-card-sm lg:text-sudio-card'
+    card: 'w-full min-h-sudio-service-height-mobile gap-4 border-0 border-b-sudio-line border-solid border-sudio-border py-2 md:sudio-service-card md:min-h-sudio-service-height-sm md:w-sudio-service-sm md:border-0 md:px-3 md:py-4 lg:min-h-sudio-service-height-md lg:w-sudio-service-md lg:gap-5 lg:px-4 lg:py-5',
+    icon: 'size-sudio-icon-mobile md:size-sudio-icon-sm lg:size-sudio-icon-md',
+    line: 'hidden md:block md:h-17 lg:h-20',
+    text: 'text-sudio-strong md:whitespace-pre-line md:text-sudio-h3'
   }
 } %}
 {% set variant = sizes[size|default('auto')]|default(sizes.auto) %}
 
-<div class="@container flex max-w-full items-center {{ variant.card }}">
+<div class="flex max-w-full items-center {{ variant.card }}">
   {% if icon in ['website', 'shop', 'support', 'landing'] %}
-    <span aria-hidden="true" class="shrink-0 [&>svg]:size-full {{ variant.icon }}">
+    <span aria-hidden="true" class="shrink-0 *:size-full {{ variant.icon }}">
       {% set prefix = function('wp_unique_id', 'service-') ~ '-' %}
       {{ include('assets/images/icons/' ~ icon ~ '.svg', {}, false)|replace({'clip0_': prefix ~ 'clip0_'})|raw }}
     </span>
   {% endif %}
-  <span class="w-[0.125rem] shrink-0 bg-sudio-accent {{ variant.line }}" aria-hidden="true"></span>
+  <span class="w-sudio-rule shrink-0 bg-sudio-accent {{ variant.line }}" aria-hidden="true"></span>
   <span class="min-w-0 wrap-anywhere {{ variant.text }}">{{ label|e }}</span>
 </div>

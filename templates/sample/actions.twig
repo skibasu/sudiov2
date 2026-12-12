@@ -1,14 +1,16 @@
 <div class="flex flex-wrap gap-10">
   <div class="flex min-w-0 flex-col gap-3">
-    <h3 class="m-0 text-sudio-lead">Button / Default · Hover · Pressed</h3>
-    <div class="flex flex-wrap gap-4">
-      {% for state in ['default', 'hover', 'pressed'] %}
-        {% include 'Components/Button/index.twig' with {label: sample.button, state: state} only %}
-      {% endfor %}
-    </div>
+    <h3 class="m-0 text-sudio-subtitle">Button / Default i Small</h3>
+    {% for size in ['default', 'small'] %}
+      <div class="flex flex-wrap gap-4" role="group" aria-label="{{ size|capitalize }}">
+        {% for state in ['default', 'hover', 'pressed'] %}
+          {% include 'Components/Button/index.twig' with {label: sample.button, size: size, state: state} only %}
+        {% endfor %}
+      </div>
+    {% endfor %}
   </div>
   <div class="flex min-w-0 flex-col gap-3">
-    <h3 class="m-0 text-sudio-lead">Slider navigation / 1 · 2 · 3</h3>
+    <h3 class="m-0 text-sudio-subtitle">Slider navigation / 1 · 2 · 3</h3>
     <div class="flex flex-wrap gap-4">
       {% for position in 1..3 %}
         {% include 'Components/SliderIndicator/index.twig' with {position: position} only %}

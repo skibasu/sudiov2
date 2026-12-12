@@ -2,18 +2,18 @@
 
 {% block layout %}
   <main id="mainContent" class="sudio-section wrap-anywhere">
-    <div class="mx-auto flex max-w-[70rem] flex-col gap-8">
+    <div class="mx-auto flex max-w-sudio-sample-content flex-col gap-8">
       <header class="flex flex-col gap-2">
-        <p class="m-0 whitespace-pre-wrap text-sudio-contact-label">{{ sample.eyebrow|e }}</p>
-        <h1 class="m-0 text-sudio-heading-2 md:text-sudio-heading-1">{{ sample.title|e }}</h1>
+        <p class="m-0 whitespace-pre-wrap text-sudio-caption">{{ sample.eyebrow|e }}</p>
+        <h1 class="m-0 text-sudio-h1">{{ sample.title|e }}</h1>
         <p class="m-0 text-sudio-text-muted">{{ sample.description|e }}</p>
       </header>
 
       {% for name, group in sample.groups %}
         <section class="flex flex-col gap-6 rounded-sudio-20 bg-sudio-surface p-4 md:p-6">
           <header class="flex flex-col gap-1">
-            <h2 class="m-0 text-sudio-heading-2">{{ group.title|e }}</h2>
-            <p class="m-0 text-sudio-feedback text-sudio-text-muted">{{ group.description|e }}</p>
+            <h2 class="m-0 text-sudio-h2">{{ group.title|e }}</h2>
+            <p class="m-0 text-sudio-label text-sudio-text-muted">{{ group.description|e }}</p>
           </header>
           {% include 'templates/sample/' ~ name ~ '.twig' with {sample: sample, site: site} only %}
         </section>
