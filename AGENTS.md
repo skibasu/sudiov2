@@ -15,6 +15,8 @@ Pracujemy w motywie WordPress `flynt`. Zakres ekranów, źródła i kolejność 
 - Główny kontener ma zawsze `width: 100%`. Używaj `sudio-section` na zewnętrznym elemencie sekcji treści. Nagłówek i stopka mogą użyć `sudio-container`, który zapewnia te same boczne odstępy. Nakładaj padding tylko raz. Limit szerokości kolumny tekstu umieszczaj wewnątrz sekcji.
 - Padding zapisuj w `rem`. Używaj projektowych breakpointów `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl` i `4xl` zgodnie z tabelą w [spec.md](spec.md#kontener-i-breakpointy).
 
+- Pracuj mobile first. Baza to telefon, `md:` od `46.5rem` to tablet, `lg:` od `67.5rem` to desktop skalowany względem `90rem`. Wszystkie trzy zestawy ramek są w [spec.md](spec.md#ramki-do-porównań).
+- Mapuj warianty `size` z Figmy na kompletne klasy Tailwinda. Używaj wariantów `hover:`, `focus-visible:`, `active:` i `aria-*` dla stanów. Pozwól ustawić stały wariant w przykładach na `/sample/`.
 - Używaj klas Tailwinda bezpośrednio w Twig. Pisz pełne nazwy klas, również przy mapowaniu wariantów ACF.
 - Kolory, kroje, style tekstowe i promienie Sudio pochodzą z `@theme` w `assets/sudio-theme.css`. Ten plik obsługuje frontend i edytor. Używaj nazw semantycznych, np. `text-sudio-lead`, `bg-sudio-hover` i `rounded-sudio-15`.
 - Arkusz `assets/sudio.css` definiuje kolejność warstw. Przeznacz `@layer base` na podstawy dokumentu, `@layer components` na wspólne wzorce, a `@utility` na nazwane narzędzia takie jak `sudio-container`. Do składania istniejących klas stosuj `@apply`. Prosty układ zapisuj bezpośrednio w szablonie.
