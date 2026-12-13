@@ -26,6 +26,7 @@ Kolejność w tabeli odpowiada prezentacji projektu. Menu i kolejność sekcji w
 ### Ustalenia dla etapu 3
 
 - W HTML z serwera nagłówek z logo i nawigacją występuje raz w Home, w normalnym przepływie strony. Jego ruch po uruchomieniu etapu 4 opisuje [sekcja o animacjach](#animacje-i-slider). Na telefonie i tablecie widać logo, a linki menu są dostępne po przejściu do nich klawiaturą.
+- W Home poniżej `46.5rem` laptop wypełnia szerokość między bocznymi paddingami sekcji. Puste pole Mobile Image korzysta z `sudio-laptop-m.webp` (960 × 585). Telefon, tablet i desktop mają osobne ustawienia perspektywy dla animacji ekranu. Po zmianie kadru należy dopasować cztery narożniki wyświetlacza.
 - Home korzysta na wszystkich ekranach z jednego pola Title z tekstem „Dobrze zaprojektowane. Solidnie zbudowane.”. Na wąskim telefonie dopasowujemy rozmiar, aby zachować całe wyrazy.
 - Realizacje pokazują projekty w kolejności z ACF. Licznik i liczba punktów wynikają z liczby wierszy. Przy jednym projekcie pokazujemy `01 / 01`. Strzałki pozostają nieaktywne do etapu 5.
 - Kontakt obejmuje wyłącznie HTML i CSS. Pola mają edytowalne etykiety i podpowiedzi. Przycisk pozostaje nieaktywny. Wysyłka, walidacja i komunikaty po wysłaniu czekają na osobny etap.
@@ -102,7 +103,7 @@ Panel obsługuje jeden użytkownik z rolą Administrator. Edytuje treść i usta
 
 | Miejsce edycji w panelu | Przykładowe pola |
 | --- | --- |
-| Home | Title, Subtitle, Button, Secondary Button, Mobile and Tablet Image, Desktop Image, Services. |
+| Home | Title, Subtitle, Button, Secondary Button, Mobile Image, Tablet Image, Desktop Image, Services. |
 | Projects | Title, Subtitle, Desk Image, Projects (Project Name, Description, Image, Project URL). |
 | Offer | Title, Subtitle, Image, Project Steps (Step Title, Description, Highlight Step). |
 | FAQ | Title, Subtitle, Button, Image, Questions and Answers (Question, Answer, Open by Default). |

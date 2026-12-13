@@ -64,6 +64,7 @@
 
   /* Screen dimensions */
   --spacing-sudio-frame: 85rem;
+  --spacing-sudio-home-nav: 3.125rem;
   --spacing-sudio-tablet-screen: 70.8125rem;
   --spacing-sudio-tablet-faq: 98.75rem;
   --spacing-sudio-menu: 36.5625rem;
@@ -206,6 +207,7 @@
     @variant md {
       --spacing-sudio-gutter: 2.5rem;
       --spacing-sudio-section: 1.875rem;
+      --spacing-sudio-home-nav: 4.625rem;
       --text-sudio-h1: 4rem;
       --text-sudio-h1--line-height: 4.5rem;
       --text-sudio-h1--letter-spacing: -0.08rem;
@@ -221,6 +223,7 @@
       @apply sudio-size-default;
 
       --spacing-sudio-section: 2.5rem;
+      --spacing-sudio-home-nav: var(--spacing-sudio-66);
       --text-sudio-subtitle: 1.5rem;
       --text-sudio-subtitle--line-height: 2rem;
       --text-sudio-subtitle--letter-spacing: -0.015rem;

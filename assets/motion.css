@@ -1,7 +1,6 @@
 @layer components {
   .sudio-loader,
   .sudio-curtain,
-  .sudio-header-rail,
   .sudio-backdrops {
     @apply pointer-events-none fixed inset-0 hidden;
   }
@@ -52,13 +51,9 @@
   }
 
   .sudio-header-rail {
-    @apply bottom-auto z-20;
+    @apply sudio-container fixed inset-x-0 top-0 z-20;
 
     container-type: inline-size;
-
-    header {
-      @apply pointer-events-auto;
-    }
 
     &.is-floating {
       background: color-mix(
@@ -95,7 +90,6 @@
   }
 
   flynt-component[name='PageMotion'][data-active] {
-    .sudio-header-rail,
     .sudio-backdrops {
       @apply block;
     }
@@ -156,6 +150,10 @@
       &:focus {
         @apply outline-none;
       }
+    }
+
+    #home .sudio-frame {
+      @apply pt-sudio-home-nav;
     }
 
     .sudio-hero-art {
