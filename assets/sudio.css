@@ -4,6 +4,7 @@
 @import './sudio-theme.css';
 @import './screens.css';
 @import './projects.css';
+@import './motion.css';
 @import 'tailwindcss/utilities.css' layer(utilities) source(none);
 
 @source "../Components";
@@ -63,7 +64,7 @@
   }
 
   .skip-link {
-    @apply absolute start-4 top-0 z-10 -translate-y-full bg-sudio-surface px-4 py-3 focus:translate-none;
+    @apply absolute start-4 top-0 z-50 -translate-y-full bg-sudio-surface px-4 py-3 focus:translate-none;
   }
 }
 

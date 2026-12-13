@@ -1,13 +1,16 @@
 {% extends 'templates/_document.twig' %}
 
 {% block layout %}
-  <main id="mainContent" aria-label="{{ theme.labels.mainContentAriaLabel|e }}">
+  {% if not function('post_password_required') %}
+    {% include 'Components/PageMotion/index.twig' with {environment: function('wp_get_environment_type')} only %}
+  {% endif %}
+  <main id="mainContent" class="sudio-page" aria-label="{{ theme.labels.mainContentAriaLabel|e }}">
     {% if function('post_password_required') %}
       {{ function('get_the_password_form') }}
     {% else %}
       {% for component in pageComponents %}
         {% set section = sections[component.acf_fc_layout] %}
-        <section id="{{ section.anchor|e('html_attr') }}" class="sudio-screen wrap-anywhere">
+        <section id="{{ section.anchor|e('html_attr') }}" class="sudio-screen wrap-anywhere" data-scene="{{ component.acf_fc_layout|e('html_attr') }}" tabindex="-1">
           <div class="sudio-section {{ component.acf_fc_layout == 'home' ? 'pt-0' : '' }}">
             <div class="sudio-frame">
               {{ renderComponent(component, {}, false) }}

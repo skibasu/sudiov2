@@ -1,0 +1,25 @@
+<svg width="402" height="966" viewBox="0 0 402 1932" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<rect id="Przej&#197;&#155;cie &#194;&#183; szk&#197;&#130;o" x="239" y="772" width="312" height="388" fill="url(#paint8_radial_0_1)"/>
+<path id="Przej&#197;&#155;cie &#194;&#183; morela" d="M423 852C341 878 293 949 263 1077L287 1083C318 990 359 951 425 927L423 852Z" fill="url(#paint9_linear_0_1)"/>
+<path id="Przej&#197;&#155;cie &#194;&#183; obrys" d="M422 841C334 874 279 949 255 1059" stroke-width="0.85" stroke-linecap="round" stroke="url(#paint10_linear_0_1)"/>
+</g>
+<defs>
+<radialGradient id="paint8_radial_0_1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(395 966) scale(156 194)">
+<stop stop-color="#E1ECF0" stop-opacity="0.68"/>
+<stop offset="0.52" stop-color="#E1ECF0" stop-opacity="0.2856"/>
+<stop offset="1" stop-color="#E1ECF0" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="paint9_linear_0_1" x1="319.7" y1="1036.8" x2="452.82" y2="927.347" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFAD64" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#FFAD64" stop-opacity="0.27"/>
+<stop offset="0.78" stop-color="#FFAD64" stop-opacity="0.44"/>
+<stop offset="1" stop-color="#FF893C" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint10_linear_0_1" x1="293.41" y1="1037.2" x2="449.728" y2="902.483" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F3904A" stop-opacity="0"/>
+<stop offset="0.53" stop-color="#F3904A" stop-opacity="0.45"/>
+<stop offset="1" stop-color="#FF893C" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>
