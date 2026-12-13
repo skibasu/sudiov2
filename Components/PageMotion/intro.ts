@@ -25,7 +25,7 @@ export function intro(
     const to = logo.getBoundingClientRect()
     const hero = select(section, '.sudio-hero')
     const title = select(hero, 'h1')
-    const art = hero.querySelector('picture')
+    const art = hero.querySelector<HTMLElement>('.sudio-hero-art')
     const copy = [...hero.querySelectorAll<HTMLElement>(':scope > div > *')]
     const cards = [
       ...section.querySelectorAll<HTMLElement>('.sudio-services > div')

@@ -32,7 +32,6 @@ export function scenes(host: HTMLElement, sections: HTMLElement[]) {
   function measure() {
     const resized = width !== innerWidth || viewport !== innerHeight
     const previous = anchored
-    header.measure()
     width = innerWidth
     unit = rem()
     viewport = innerHeight

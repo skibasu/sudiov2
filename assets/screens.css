@@ -136,7 +136,8 @@
     }
   }
 
-  .sudio-frame {
+  .sudio-frame,
+  .sudio-header-rail > flynt-component {
     @apply relative isolate flow-root;
 
     /* Scale the content after applying the outer gutters. */
@@ -150,7 +151,7 @@
   }
 
   .sudio-hero-nav {
-    @apply pt-4 md:pt-8 md:pb-2 lg:min-h-sudio-66 lg:py-3;
+    @apply min-h-sudio-home-nav pt-4 md:pt-8 md:pb-2 lg:py-3;
   }
 
   .sudio-hero {
@@ -179,7 +180,84 @@
   }
 
   .sudio-hero-art {
-    @apply mt-3.5 block w-full max-w-84 md:col-start-2 md:row-start-2 md:mt-0 md:max-w-none lg:pointer-events-none lg:absolute lg:-top-sudio-13 lg:-right-10 lg:-z-10 lg:w-sudio-hero-art;
+    @apply relative mt-3.5 block w-full md:col-start-2 md:row-start-2 md:mt-0 lg:pointer-events-none lg:absolute lg:-top-sudio-13 lg:-right-10 lg:-z-10 lg:w-sudio-hero-art;
+
+    container-type: inline-size;
+  }
+
+  .sudio-laptop-screen {
+    @apply pointer-events-none absolute hidden origin-top-left overflow-hidden bg-sudio-surface;
+
+    /* Each projection maps the slide to the four inner corners of the bezel.
+       The perspective distance equals the slide width, including desktop zoom. */
+    width: var(--display-width);
+    transform: perspective(var(--display-width))
+      matrix3d(var(--screen-x), 0, var(--screen-y), 0, 0, 0, 1, 0, 0, 0, 0, 1);
+
+    @variant max-md {
+      &[data-mobile='960x585'] {
+        @apply grid;
+
+        --display-width: 60cqw;
+        --screen-x: 0.725795, -0.073923, 0.190242;
+        --screen-y: -0.24872, 0.977872, 0.042106;
+
+        top: 14.4612%;
+        left: 43.4684%;
+      }
+    }
+
+    @variant md {
+      @variant max-lg {
+        &[data-compact='1763x892'] {
+          @apply grid;
+
+          --display-width: 40cqw;
+          --screen-x: 0.74897, -0.07548, 0.17945;
+          --screen-y: -0.3032, 0.94752, 0.02488;
+
+          top: 17.367%;
+          left: 53.23%;
+        }
+      }
+    }
+
+    @variant lg {
+      &[data-wide='2880x1435'] {
+        @apply grid;
+
+        --display-width: 28cqw;
+        --screen-x: 0.73429, -0.07409, 0.18005;
+        --screen-y: -0.2974, 0.92828, 0.02518;
+
+        top: 21.979%;
+        left: 67.767%;
+      }
+    }
+
+    /* Sweep clockwise from the bottom edge around the lower right corner. */
+    .sudio-laptop-arc {
+      mask-image: conic-gradient(
+        from 270deg at 100% 100%,
+        black calc(var(--arc-angle) - 14deg),
+        transparent var(--arc-angle)
+      );
+    }
+
+    /* Keep the display glass stationary as the artwork changes. */
+    &::after {
+      @apply pointer-events-none absolute inset-0;
+
+      content: '';
+      background: linear-gradient(
+        115deg,
+        rgb(29 24 43 / 10%),
+        rgb(42 35 54 / 6%) 64%,
+        rgb(255 255 255 / 5%) 64%,
+        rgb(32 28 44 / 6%)
+      );
+      box-shadow: inset 0 0 0.375rem rgb(0 0 0 / 15%);
+    }
   }
 
   .sudio-services {

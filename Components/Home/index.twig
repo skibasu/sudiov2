@@ -4,12 +4,7 @@
 <div class="sudio-hero">
   <h1 class="m-0 text-balance text-sudio-h1 lg:whitespace-pre-line">{{ title|e }}</h1>
   {% if image or desktopImage %}
-    <picture class="sudio-hero-art">
-      {% if desktopImage %}
-        <source media="(min-width: 67.5rem)" srcset="{{ function('wp_get_attachment_image_srcset', desktopImage.id, 'full')|default(desktopImage.src)|e }}" sizes="100vw">
-      {% endif %}
-      {% include 'templates/_image.twig' with {image: image ?: desktopImage, hero: true, sizes: '(min-width: 46.5rem) 50vw, 100vw'} only %}
-    </picture>
+    {% include 'Components/Home/_laptop.twig' %}
   {% endif %}
   <div class="flex flex-col gap-6 lg:gap-7">
     {% if subtitle %}

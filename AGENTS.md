@@ -14,6 +14,7 @@ Pracujemy w motywie WordPress `flynt`. Zakres ekranów, źródła i kolejność 
 ## Tailwind CSS 4 i Sass
 
 - Główny kontener ma zawsze `width: 100%`. Używaj `sudio-section` na zewnętrznym elemencie sekcji treści. Nagłówek i stopka mogą użyć `sudio-container`, który zapewnia te same boczne odstępy. Nakładaj padding tylko raz. Limit szerokości kolumny tekstu umieszczaj wewnątrz sekcji.
+- Do centrowania treści i rezerwowania miejsca w układzie używaj CSS Grid, Flexbox i odstępów z motywu. Nie wstawiaj pustych elementów ani nie ustawiaj ich wysokości skryptem w celu pozycjonowania treści.
 - Padding zapisuj w `rem`. Używaj projektowych breakpointów `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl` i `4xl` zgodnie z tabelą w [spec.md](spec.md#kontener-i-breakpointy).
 - Pracuj mobile first. Baza to telefon, `md:` od `46.5rem` to tablet, `lg:` od `67.5rem` to desktop skalowany względem `90rem`. Wszystkie trzy zestawy ramek są w [spec.md](spec.md#ramki-do-porównań).
 - Mapuj warianty `size` z Figmy na kompletne klasy Tailwinda. Używaj wariantów `hover:`, `focus-visible:`, `active:` i `aria-*` dla stanów. Pozwól ustawić stały wariant w przykładach na `/sample/`.

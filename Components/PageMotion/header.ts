@@ -1,27 +1,20 @@
 import { gsap, select, timing, rem } from './motion'
 
 export function mountHeader(host: HTMLElement, home: HTMLElement) {
-  const rail = select(host, '.sudio-header-rail')
   const header = select(home, 'header')
-  const slot = document.createElement('div')
-  header.replaceWith(slot)
-  select(rail, '.sudio-frame').append(header)
+  const frame = header.parentElement!
+  header.classList.add('sudio-header-rail')
+  host.append(header)
   const links = [...header.querySelectorAll<HTMLAnchorElement>('li a')]
   const logo = select(header, 'nav > a')
   let unit = rem()
-  const measure = () => {
-    unit = rem()
-    slot.style.height = header.offsetHeight / unit + 'rem'
-  }
-  measure()
-  const observer = new ResizeObserver(measure)
-  observer.observe(header)
-  const move = gsap.quickSetter(rail, 'y', 'rem')
+  const move = gsap.quickSetter(header, 'y', 'rem')
   let mode: 'home' | 'fixed' | 'leaving' = 'home'
   let active = ''
   let tween: gsap.core.Tween | undefined
 
   function update(id: string, remaining: number, immediate: boolean) {
+    if (immediate) unit = rem()
     if (active !== id) {
       active = id
       links.forEach((link) => {
@@ -34,11 +27,11 @@ export function mountHeader(host: HTMLElement, home: HTMLElement) {
       if (mode !== 'fixed' || immediate) {
         tween?.kill()
         mode = 'fixed'
-        rail.classList.add('is-floating')
-        if (immediate) gsap.set(rail, { yPercent: 0, y: 0 })
+        header.classList.add('is-floating')
+        if (immediate) gsap.set(header, { yPercent: 0, y: 0 })
         else
           tween = gsap.fromTo(
-            rail,
+            header,
             { yPercent: -115, y: 0 },
             { yPercent: 0, ease: 'power3.out', duration: timing.headerIn }
           )
@@ -48,21 +41,21 @@ export function mountHeader(host: HTMLElement, home: HTMLElement) {
         tween?.kill()
         tween = undefined
         mode = 'home'
-        rail.classList.remove('is-floating')
-        gsap.set(rail, { yPercent: 0 })
+        header.classList.remove('is-floating')
+        gsap.set(header, { yPercent: 0 })
       }
       move(-Math.max(0, scrollY) / unit)
     } else if (mode === 'fixed' && remaining >= innerHeight * 0.2) {
       tween?.kill()
       mode = 'leaving'
-      tween = gsap.to(rail, {
+      tween = gsap.to(header, {
         yPercent: -115,
         duration: timing.headerOut,
         ease: 'power3.out',
         onComplete: () => {
           mode = 'home'
-          rail.classList.remove('is-floating')
-          gsap.set(rail, { yPercent: 0, y: -Math.max(0, scrollY) })
+          header.classList.remove('is-floating')
+          gsap.set(header, { yPercent: 0, y: -Math.max(0, scrollY) })
         }
       })
     }
@@ -72,14 +65,12 @@ export function mountHeader(host: HTMLElement, home: HTMLElement) {
     links,
     logo,
     update,
-    measure,
     destroy() {
-      observer.disconnect()
       tween?.kill()
-      rail.classList.remove('is-floating')
-      gsap.set(rail, { clearProps: 'transform' })
+      header.classList.remove('sudio-header-rail', 'is-floating')
+      gsap.set(header, { clearProps: 'transform' })
       links.forEach((link) => link.removeAttribute('aria-current'))
-      slot.replaceWith(header)
+      frame.prepend(header)
     }
   }
 }
