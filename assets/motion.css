@@ -1,0 +1,217 @@
+@layer components {
+  .sudio-loader,
+  .sudio-curtain,
+  .sudio-header-rail,
+  .sudio-backdrops {
+    @apply pointer-events-none fixed inset-0 hidden;
+  }
+
+  .sudio-loader {
+    @apply z-50 place-items-center;
+  }
+
+  .sudio-loader mask path {
+    fill: none;
+    stroke: white;
+    stroke-width: 13;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+  }
+
+  .sudio-loader-mark {
+    @apply w-sudio-loader-mobile *:w-full lg:w-sudio-loader-desktop;
+
+    path:first-child {
+      mask: url('#sudio-green');
+    }
+
+    path:nth-child(2) {
+      mask: url('#sudio-ink');
+    }
+  }
+
+  .sudio-lens {
+    backdrop-filter: brightness(1.035) saturate(1.08);
+
+    @supports (backdrop-filter: url('#sudio-lens')) {
+      backdrop-filter: url('#sudio-lens') brightness(1.035) saturate(1.08);
+    }
+  }
+
+  .sudio-curtain {
+    @apply z-30 overflow-hidden bg-sudio-surface;
+
+    &:not([hidden]) {
+      @apply block;
+    }
+
+    canvas,
+    .sudio-lens {
+      @apply absolute inset-0 size-full;
+    }
+  }
+
+  .sudio-header-rail {
+    @apply bottom-auto z-20;
+
+    container-type: inline-size;
+
+    header {
+      @apply pointer-events-auto;
+    }
+
+    &.is-floating {
+      background: color-mix(
+        in srgb,
+        var(--color-sudio-surface) 85%,
+        transparent
+      );
+      backdrop-filter: blur(1rem);
+    }
+
+    &:has(:focus-visible) {
+      transform: none !important;
+
+      @apply bg-sudio-surface;
+    }
+
+    a[aria-current='location'] {
+      @apply bg-sudio-active;
+    }
+  }
+
+  flynt-component[name='PageMotion'][data-pending] {
+    .sudio-loader {
+      @apply grid;
+    }
+
+    .sudio-curtain {
+      @apply block;
+    }
+  }
+
+  .sudio-backdrops {
+    @apply z-0 overflow-hidden bg-sudio-surface;
+  }
+
+  flynt-component[name='PageMotion'][data-active] {
+    .sudio-header-rail,
+    .sudio-backdrops {
+      @apply block;
+    }
+
+    &.is-arriving .sudio-header-rail {
+      @apply z-40;
+    }
+  }
+
+  .sudio-backdrop {
+    @apply absolute inset-0 overflow-clip bg-sudio-surface;
+
+    img {
+      @apply absolute left-0 w-full lg:min-h-full;
+
+      bottom: calc(-1 * var(--overflow, 0rem));
+    }
+
+    &[data-art='home'] img {
+      @apply top-0 bottom-auto;
+    }
+
+    .sudio-depth-light {
+      translate: 0 calc(-2rem * var(--depth));
+    }
+
+    .sudio-depth-arcs {
+      translate: 0 calc(-9rem * var(--depth));
+      scale: calc(1 + 0.055 * abs(var(--depth)));
+    }
+
+    .sudio-depth-details {
+      translate: 0 calc(-4rem * var(--depth));
+    }
+  }
+
+  flynt-component[name='PageMotion'][data-active] + main {
+    @apply z-0 bg-transparent;
+
+    .sudio-screen {
+      min-height: max(100svh, var(--scene-min, 0rem));
+      background: transparent;
+
+      & > .sudio-section {
+        @apply lg:self-center;
+      }
+
+      @variant md {
+        @variant max-lg {
+          --scene-min: var(--spacing-sudio-tablet-screen);
+
+          &#faq {
+            --scene-min: var(--spacing-sudio-tablet-faq);
+          }
+        }
+      }
+
+      &:focus {
+        @apply outline-none;
+      }
+    }
+
+    .sudio-hero-art {
+      @variant lg {
+        mask-image: linear-gradient(black 93%, transparent);
+      }
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .sudio-header-rail li a,
+    flynt-component[name='PageMotion'][data-active] + main a.bg-sudio-action {
+      @apply relative isolate overflow-hidden;
+
+      &::after {
+        @apply pointer-events-none absolute inset-0 -z-10;
+
+        content: '';
+        transition: transform 0.68s cubic-bezier(0.22, 0.68, 0.25, 1);
+        transform: translateX(-120%);
+        background: linear-gradient(
+          110deg,
+          transparent 25%,
+          rgb(255 255 255 / 28%),
+          transparent 75%
+        );
+      }
+
+      &:hover::after {
+        transform: translateX(120%);
+      }
+    }
+
+    .sudio-services > div {
+      transition: translate 0.55s cubic-bezier(0.19, 1, 0.22, 1);
+
+      &:hover {
+        translate: 0 -0.375rem;
+      }
+    }
+
+    .sudio-preview img {
+      transition: scale 0.9s cubic-bezier(0.19, 1, 0.22, 1);
+
+      &:hover {
+        scale: 1.015;
+      }
+    }
+  }
+}
+
+@layer utilities {
+  html:has(
+    flynt-component[name='PageMotion']:is([data-entering], [data-switching])
+  ) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+}

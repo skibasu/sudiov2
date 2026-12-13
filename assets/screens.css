@@ -1,8 +1,22 @@
 @layer components {
+  .sudio-page {
+    @apply relative isolate overflow-clip bg-sudio-surface;
+  }
+
   .sudio-screen {
-    @apply grid grid-cols-1 overflow-clip bg-sudio-surface bg-bottom bg-no-repeat md:min-h-sudio-tablet-screen lg:min-h-0;
+    @apply relative grid grid-cols-1 bg-bottom bg-no-repeat md:min-h-sudio-tablet-screen lg:min-h-0;
 
     background-size: 100% auto;
+
+    /* The lower half of this transparent SVG extends into the next scene. */
+    &::after {
+      @apply pointer-events-none absolute inset-x-0 top-0 -z-10 -bottom-full bg-no-repeat;
+
+      content: '';
+      background-image: var(--continuation);
+      background-size: 100% 100%;
+      translate: 0 var(--continuation-shift, 0);
+    }
 
     @variant lg {
       &::before {
@@ -19,70 +33,105 @@
     }
   }
 
-  #home.sudio-screen {
+  :where(#home).sudio-screen {
     @apply bg-top;
+
+    --continuation: url('./images/backgrounds/continuations/home-mobile.svg');
 
     background-image: url('./images/backgrounds/home-mobile.svg');
 
     @variant md {
+      --continuation: url('./images/backgrounds/continuations/home-tablet.svg');
+
       background-image: url('./images/backgrounds/home-tablet.svg');
     }
 
     @variant lg {
+      --continuation: url('./images/backgrounds/continuations/home-desktop.svg');
+
       background-image: url('./images/backgrounds/home-desktop.svg');
+
+      /* Keep the beginning of the ribbon behind the desktop tabletop. */
+      &::after {
+        translate: 0 calc(-1 * var(--continuation-shift, 0rem));
+      }
     }
   }
 
-  #realizacje.sudio-screen {
+  :where(#realizacje).sudio-screen {
+    --continuation: url('./images/backgrounds/continuations/projects-mobile.svg');
+
     background-image: url('./images/backgrounds/projects-mobile.svg');
 
     @variant md {
+      --continuation: url('./images/backgrounds/continuations/projects-tablet.svg');
+
       background-image: url('./images/backgrounds/projects-tablet.svg');
     }
 
     @variant lg {
+      --continuation: url('./images/backgrounds/continuations/projects-desktop.svg');
+
       background-image: url('./images/backgrounds/projects-desktop.svg');
     }
   }
 
-  #oferta.sudio-screen {
+  :where(#oferta).sudio-screen {
+    --continuation: url('./images/backgrounds/continuations/offer-mobile.svg');
+
     background-image: url('./images/backgrounds/offer-mobile.svg');
 
     @variant md {
+      --continuation: url('./images/backgrounds/continuations/offer-tablet.svg');
+
       background-image: url('./images/backgrounds/offer-tablet.svg');
     }
 
     @variant lg {
+      --continuation: url('./images/backgrounds/continuations/offer-desktop.svg');
+
       background-image: url('./images/backgrounds/offer-desktop.svg');
     }
   }
 
-  #faq.sudio-screen {
+  :where(#faq).sudio-screen {
     @apply md:min-h-sudio-tablet-faq lg:min-h-0;
 
     &::before {
       @apply lg:aspect-sudio-faq;
     }
 
+    --continuation: url('./images/backgrounds/continuations/faq-mobile.svg');
+
     background-image: url('./images/backgrounds/faq-mobile.svg');
 
     @variant md {
+      --continuation: url('./images/backgrounds/continuations/faq-tablet.svg');
+
       background-image: url('./images/backgrounds/faq-tablet.svg');
     }
 
     @variant lg {
+      --continuation: url('./images/backgrounds/continuations/faq-desktop.svg');
+
       background-image: url('./images/backgrounds/faq-desktop.svg');
     }
   }
 
-  #kontakt.sudio-screen {
+  :where(#kontakt).sudio-screen {
+    --continuation: url('./images/backgrounds/continuations/contact-mobile.svg');
+
     background-image: url('./images/backgrounds/contact-mobile.svg');
 
     @variant md {
+      --continuation: url('./images/backgrounds/continuations/contact-tablet.svg');
+
       background-image: url('./images/backgrounds/contact-tablet.svg');
     }
 
     @variant lg {
+      --continuation: url('./images/backgrounds/continuations/contact-desktop.svg');
+
       background-image: url('./images/backgrounds/contact-desktop.svg');
     }
   }

@@ -1,0 +1,44 @@
+<flynt-component name="PageMotion" data-environment="{{ environment|e('html_attr') }}">
+  {# Activate the cover before the first paint. Leave the page usable if the module fails. #}
+  <script>
+    (() => {
+      const host = document.currentScript.parentElement
+      const navigation = performance.getEntriesByType('navigation')[0]
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigation?.type === 'back_forward') {
+        host.dataset.skipIntro = ''
+        return
+      }
+      let first = true
+      try { first = !localStorage.getItem('sudio:visited') } catch {}
+      if (first || host.dataset.environment !== 'production' || navigation?.transferSize > 0) {
+        host.dataset.pending = ''
+        setTimeout(() => {
+          if (host.hasAttribute('data-active')) return
+          host.dataset.skipIntro = ''
+          host.removeAttribute('data-pending')
+        }, 10000)
+      }
+    })()
+  </script>
+  <div class="sudio-backdrops" aria-hidden="true"></div>
+  <div class="sudio-header-rail sudio-container"><div class="sudio-frame"></div></div>
+  <div class="sudio-curtain" hidden aria-hidden="true"></div>
+  <div class="sudio-loader" aria-hidden="true">
+    <svg width="0" height="0" class="absolute" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <mask id="sudio-green" maskUnits="userSpaceOnUse" x="-4" y="-4" width="36" height="32">
+          <path opacity="0" stroke-dashoffset="1" d="M4 20L25 3" pathLength="1"/>
+        </mask>
+        <mask id="sudio-ink" maskUnits="userSpaceOnUse" x="-4" y="12" width="36" height="36">
+          <path opacity="0" stroke-dashoffset="1" d="M2 39L23 22" pathLength="1"/>
+        </mask>
+        <filter id="sudio-lens">
+          <feOffset dx="0" dy="-3"/>
+        </filter>
+      </defs>
+    </svg>
+    <div class="sudio-loader-mark">
+      {{ include('assets/images/logo.svg', {}, false)|replace({'id="Vector"': 'aria-hidden="true"'})|raw }}
+    </div>
+  </div>
+</flynt-component>

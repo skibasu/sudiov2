@@ -1,0 +1,32 @@
+<svg width="744" height="1133" viewBox="0 0 744 2266" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<rect id="Porcelana" x="-465" y="737" width="1140" height="594" fill="url(#paint7_radial_0_1)"/>
+<rect id="Morelowe &#197;&#155;wiat&#197;&#130;o" x="-32" y="809" width="644" height="428" fill="url(#paint8_radial_0_1)"/>
+<path id="Rytm &#194;&#183; przy projekcie" d="M-24 907C210 869 492 920 625 1277L578 1294C445 1012 199 962 -24 999V907Z" fill="url(#paint9_linear_0_1)"/>
+<path id="Kontur &#194;&#183; przy projekcie" d="M-24 893C227 851 516 921 640 1277" stroke-width="1.1" stroke-linecap="round" stroke="url(#paint10_linear_0_1)"/>
+</g>
+<defs>
+<radialGradient id="paint7_radial_0_1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(105 1034) scale(570 297)">
+<stop stop-color="#DBE8EE" stop-opacity="0.79"/>
+<stop offset="0.52" stop-color="#DBE8EE" stop-opacity="0.3318"/>
+<stop offset="1" stop-color="#DBE8EE" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint8_radial_0_1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(290 1023) scale(322 214)">
+<stop stop-color="#FFD8AE" stop-opacity="0.6"/>
+<stop offset="0.52" stop-color="#FFD8AE" stop-opacity="0.252"/>
+<stop offset="1" stop-color="#FFD8AE" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="paint9_linear_0_1" x1="-17.51" y1="924.222" x2="354.409" y2="1362.66" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF893C" stop-opacity="0.93"/>
+<stop offset="0.26" stop-color="#FFAD64" stop-opacity="0.95"/>
+<stop offset="0.56" stop-color="#F7C470" stop-opacity="0.91"/>
+<stop offset="0.78" stop-color="#C4E67E" stop-opacity="0.73"/>
+<stop offset="0.98" stop-color="#C4E67E" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint10_linear_0_1" x1="2.56" y1="882.139" x2="326.429" y2="1364.87" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F3904A" stop-opacity="0.57"/>
+<stop offset="0.54" stop-color="#F3904A" stop-opacity="0.4"/>
+<stop offset="1" stop-color="#F3904A" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

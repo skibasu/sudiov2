@@ -1,0 +1,27 @@
+<svg width="744" height="1133" viewBox="0 0 744 2266" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<rect id="Po&#197;&#155;wiata na styku" x="324" y="841" width="662" height="590" fill="url(#paint9_radial_0_1)"/>
+<path id="Przej&#197;&#155;cie &#194;&#183; morela" d="M779 942C641 984 485 1080 460 1318L504 1321C561 1126 682 1053 780 1035L779 942Z" fill="url(#paint10_linear_0_1)"/>
+<path id="Przej&#197;&#155;cie &#194;&#183; kontur" d="M772 930C620 976 472 1085 444 1318" stroke-linecap="round" stroke="url(#paint11_linear_0_1)"/>
+</g>
+<defs>
+<radialGradient id="paint9_radial_0_1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(655 1136) scale(331 295)">
+<stop stop-color="#E0EBF0" stop-opacity="0.72"/>
+<stop offset="0.52" stop-color="#E0EBF0" stop-opacity="0.3024"/>
+<stop offset="1" stop-color="#E0EBF0" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="paint10_linear_0_1" x1="498.4" y1="1260.36" x2="812.149" y2="1014.15" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFAD64" stop-opacity="0"/>
+<stop offset="0.36" stop-color="#F7C470" stop-opacity="0.2"/>
+<stop offset="0.64" stop-color="#FFAD64" stop-opacity="0.54"/>
+<stop offset="0.87" stop-color="#FF893C" stop-opacity="0.65"/>
+<stop offset="1" stop-color="#FF893C" stop-opacity="0.74"/>
+</linearGradient>
+<linearGradient id="paint11_linear_0_1" x1="473.52" y1="1255.92" x2="797.973" y2="1003.97" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F3904A" stop-opacity="0"/>
+<stop offset="0.38" stop-color="#F3904A" stop-opacity="0.35"/>
+<stop offset="0.75" stop-color="#FF893C" stop-opacity="0.54"/>
+<stop offset="1" stop-color="#FF893C" stop-opacity="0.51"/>
+</linearGradient>
+</defs>
+</svg>
