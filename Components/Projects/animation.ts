@@ -4,6 +4,7 @@ import type { EmblaCarouselType } from 'embla-carousel'
 export function projectMotion(
   api: EmblaCarouselType,
   projects: HTMLElement[],
+  devices: HTMLElement[],
   reduced: MediaQueryList
 ) {
   const images = api.slideNodes().map((slide) => slide.querySelector('img'))
@@ -35,11 +36,18 @@ export function projectMotion(
     const current = api.selectedScrollSnap()
     const previous = api.previousScrollSnap()
     timeline?.kill()
+    // Keep the outgoing screens opaque underneath the incoming set.
+    const fade = animate && !reduced.matches && previous !== current
+    gsap.set(devices, {
+      opacity: (index) =>
+        Number(index === current || (fade && index === previous)),
+      zIndex: (index) => Number(index === current)
+    })
     copy.forEach((parts, index) => {
       projects[index].inert = index !== current
       gsap.set(parts, { autoAlpha: index === current ? 1 : 0, yPercent: 0 })
     })
-    if (!animate || reduced.matches || previous === current) return
+    if (!fade) return
 
     const delta = current - previous
     const direction =
@@ -48,6 +56,12 @@ export function projectMotion(
         : Math.sign(delta)
     timeline = gsap
       .timeline({ defaults: { ease: 'power3.out' } })
+      .from(
+        devices[current],
+        { opacity: 0, duration: 0.3, ease: 'sine.inOut' },
+        0
+      )
+      .set(devices[previous], { opacity: 0 }, 0.3)
       .fromTo(
         copy[previous],
         { autoAlpha: 1 },
@@ -55,7 +69,8 @@ export function projectMotion(
           autoAlpha: 0,
           yPercent: -direction * 10,
           duration: 0.22
-        }
+        },
+        0
       )
       .from(
         copy[current],
@@ -77,6 +92,7 @@ export function projectMotion(
 
   function destroy() {
     timeline?.kill()
+    gsap.set(devices, { clearProps: 'opacity,zIndex' })
     images.forEach((image) => image?.style.removeProperty('--slide-offset'))
     projects.forEach((project) => (project.inert = false))
     gsap.set(copy.flat(), { clearProps: 'opacity,visibility,transform' })

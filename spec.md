@@ -26,7 +26,7 @@ Kolejność w tabeli odpowiada prezentacji projektu. Menu i kolejność sekcji w
 ### Ustalenia dla etapu 3
 
 - W HTML z serwera nagłówek z logo i nawigacją występuje raz w Home, w normalnym przepływie strony. Jego ruch po uruchomieniu etapu 4 opisuje [sekcja o animacjach](#animacje-i-slider). Na telefonie i tablecie widać logo, a linki menu są dostępne po przejściu do nich klawiaturą.
-- W Home poniżej `46.5rem` laptop wypełnia szerokość między bocznymi paddingami sekcji. Puste pole Mobile Image korzysta z `sudio-laptop-m.webp` (960 × 585). Telefon, tablet i desktop mają osobne ustawienia perspektywy dla animacji ekranu. Po zmianie kadru należy dopasować cztery narożniki wyświetlacza.
+- W Home poniżej `46.5rem` laptop wypełnia szerokość między bocznymi paddingami sekcji. Grafiki Home (`home-mobile.webp`, `home-tablet.webp`, `home-desktop.webp`) i stolik Realizacji (`projects.webp`) są stałymi plikami w `assets/bgr/`. Nie mają pól w ACF i nie podlegają importowi do biblioteki mediów. Telefon, tablet i desktop mają osobne ustawienia perspektywy dla animacji ekranu. Po zmianie kadru należy dopasować cztery narożniki wyświetlacza.
 - Home korzysta na wszystkich ekranach z jednego pola Title z tekstem „Dobrze zaprojektowane. Solidnie zbudowane.”. Na wąskim telefonie dopasowujemy rozmiar, aby zachować całe wyrazy.
 - Realizacje pokazują projekty w kolejności z ACF. Licznik i liczba punktów wynikają z liczby wierszy. Przy jednym projekcie pokazujemy `01 / 01`. Przy jednym projekcie ukrywamy sterowanie.
 - Kontakt obejmuje wyłącznie HTML i CSS. Pola mają edytowalne etykiety i podpowiedzi. Przycisk pozostaje nieaktywny. Wysyłka, walidacja i komunikaty po wysłaniu czekają na osobny etap.
@@ -103,8 +103,8 @@ Panel obsługuje jeden użytkownik z rolą Administrator. Edytuje treść i usta
 
 | Miejsce edycji w panelu | Przykładowe pola |
 | --- | --- |
-| Home | Title, Subtitle, Button, Secondary Button, Mobile Image, Tablet Image, Desktop Image, Services. |
-| Projects | Title, Subtitle, Desk Image, Projects (Project Name, Category, Description, Image, Project URL, Scope of Work). |
+| Home | Title, Subtitle, Button, Secondary Button, Services. |
+| Projects | Title, Subtitle, Projects (Project Name, Category, Description, Main Image, Laptop Screenshot, Tablet Screenshot, Mobile Screenshot, Project URL, Scope of Work). |
 | Offer | Title, Subtitle, Image, Project Steps (Step Title, Description, Highlight Step). |
 | FAQ | Title, Subtitle, Button, Image, Questions and Answers (Question, Answer, Open by Default). |
 | Contact | Title, Subtitle, Image, Contact Details Heading, Form (Label, Placeholder, Button Label, Success Message, Error Message). |
@@ -159,7 +159,11 @@ Wzorcem ruchu jest [Embla Parallax](https://codesandbox.io/p/sandbox/ndsz7d?file
 
 GSAP animuje nazwę, kategorię, opis i zakres prac. Licznik i aktywny punkt odpowiadają wybranemu projektowi. Stolik i tło sekcji pozostają na miejscu. Odstęp między slajdami wynosi `1.125rem`, a promień narożników każdego kadru `1rem`. Przy co najmniej trzech projektach desktop pokazuje fragmenty sąsiednich slajdów, które łagodnie zanikają przy górnej i dolnej krawędzi. Wyśrodkowany kadr pozostaje w pełni widoczny. Telefon i tablet pokazują pojedynczy kadr.
 
-Przy ograniczonym ruchu wyłączamy paralaksę i animacje tekstu. Bez JavaScriptu serwer udostępnia pełną listę projektów z linkami. Slider Realizacji jest niezależny od animacji ekranu laptopa w Home.
+Każdy projekt ma cztery niezależne pola obrazów WebP. Main Image zasila duży slider. Na ekranach stolika wyświetlamy osobne zrzuty Laptop Screenshot (1280 × 686), Tablet Screenshot (768 × 1040) i Mobile Screenshot (390 × 808). To zalecane rozmiary. Jeśli brakuje zrzutu, odpowiednie urządzenie pokazuje obraz główny. Perspektywę i refleksy na ekranach ustawiamy tak jak w Hero. Zmiana aktywnego projektu w Embli uruchamia jednoczesne przenikanie trzech miniatur przez `0,3 s`. Przy ograniczonym ruchu zmiana jest natychmiastowa.
+
+Aktywny slajd jest kolorowy, a pozostałe są czarno-białe. Po zmianie aktywnego projektu nowy slajd odzyskuje kolor, a poprzedni równocześnie go traci. Przejście trwa `0,3 s`.
+
+Przy ograniczonym ruchu wyłączamy paralaksę i animacje tekstu, a kolor zmieniamy natychmiast. Bez JavaScriptu serwer udostępnia pełną listę projektów z linkami. Slider Realizacji jest niezależny od animacji ekranu laptopa w Home.
 
 ## Wdrożenie i weryfikacja
 

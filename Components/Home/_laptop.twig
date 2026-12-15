@@ -1,20 +1,11 @@
-{% set compact = image ?: desktopImage %}
-{% set wide = desktopImage ?: image %}
 <flynt-component name="Home" class="sudio-hero-art">
   <picture class="block">
-    <source media="(width < 46.5rem)" srcset="{{ mobileImage.src|e('esc_url') }}"
-      width="{{ mobileImage.width|e }}" height="{{ mobileImage.height|e }}">
-    {% if desktopImage %}
-      <source media="(min-width: 67.5rem)" srcset="{{ function('wp_get_attachment_image_srcset', desktopImage.id, 'full')|default(desktopImage.src)|e }}" sizes="100vw">
-    {% endif %}
-    {% include 'templates/_image.twig' with {image: compact, hero: true, sizes: '(min-width: 46.5rem) 50vw, 100vw'} only %}
+    <source media="(width < 46.5rem)" srcset="{{ artwork.mobile|e('esc_url') }}" width="960" height="585">
+    <source media="(min-width: 67.5rem)" srcset="{{ artwork.desktop|e('esc_url') }}" width="2880" height="1435">
+    <img class="w-full" src="{{ artwork.tablet|e('esc_url') }}" width="1763" height="892" alt="" fetchpriority="high">
   </picture>
   {% if slides %}
-    <div class="sudio-laptop-screen" aria-hidden="true"
-      data-mobile="{{ mobileImage.width|e }}x{{ mobileImage.height|e }}"
-      data-compact="{{ compact.width|e }}x{{ compact.height|e }}"
-      data-wide="{{ wide.width|e }}x{{ wide.height|e }}"
-      data-slides="{{ slides|json_encode|e }}">
+    <div class="sudio-display sudio-laptop-screen" aria-hidden="true" data-slides="{{ slides|json_encode|e }}">
       <img class="w-full" src="{{ slides[0]|e('esc_url') }}" width="1920" height="1200" alt="">
     </div>
   {% endif %}

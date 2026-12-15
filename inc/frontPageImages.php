@@ -44,20 +44,21 @@ add_action('admin_notices', function (): void {
 
 function frontPageImages(array $rows): array
 {
-    $images = [
-        'home' => ['sudioHome_image', HOME_KEY . '_image'],
-        'home-desktop' => ['sudioHome_desktopImage', HOME_KEY . '_desktopImage'],
-    ];
+    $images = [];
     foreach ($rows as $index => $row) {
         $layout = $row['acf_fc_layout'];
         $name = "pageComponents_{$index}_";
         $key = SECTIONS_KEY . "_{$layout}_";
         if ($layout === 'projects') {
-            $images['project-desk'] = [$name . 'deskImage', $key . 'deskImage'];
             foreach ($row['projects'] ?: [] as $position => $project) {
                 $slug = PROJECT_IMAGES[$project['title']] ?? null;
                 if ($slug) {
-                    $images[$slug] = [$name . "projects_{$position}_image", $key . 'projects_image'];
+                    $prefix = $name . "projects_{$position}_";
+                    $images[$slug] = [$prefix . 'image', $key . 'projects_image'];
+                    foreach (['laptop', 'tablet', 'mobile'] as $device) {
+                        $field = $device . 'Image';
+                        $images["{$slug}-{$device}"] = [$prefix . $field, $key . 'projects_' . $field];
+                    }
                 }
             }
         } else {

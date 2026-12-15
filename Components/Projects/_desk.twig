@@ -1,0 +1,26 @@
+{% set screens = {
+  laptop: {field: 'laptopImage', size: 'medium_large', sizes: '(min-width: 67.5rem) 11vw, 9rem'},
+  tablet: {field: 'tabletImage', size: 'medium', sizes: '(min-width: 67.5rem) 4vw, 3.25rem'},
+  mobile: {field: 'mobileImage', size: 'medium', sizes: '(min-width: 67.5rem) 2vw, 1.625rem'}
+} %}
+<div class="sudio-project-desk" aria-hidden="true">
+  <img class="w-full" src="{{ desk|e('esc_url') }}" width="1050" height="591" alt="" loading="lazy" decoding="async">
+  {% for project in projects %}
+    <div class="absolute inset-0 {{ loop.first ? '' : 'opacity-0' }}" data-device-set>
+      {% for device, screen in screens %}
+        {% set screenshot = project[screen.field] ?: project.image %}
+        <div class="sudio-display sudio-device" data-device="{{ device }}">
+          {% if screenshot %}
+            {{ function('wp_get_attachment_image', screenshot.id, screen.size, false, {
+              class: 'size-full object-cover object-top',
+              sizes: screen.sizes,
+              alt: '',
+              loading: 'lazy',
+              decoding: 'async'
+            }) }}
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+</div>

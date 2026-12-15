@@ -6,13 +6,11 @@ use Flynt\FrontPage\Fields;
 use Flynt\Utils\Asset;
 
 add_filter('Flynt/addComponentData?name=Home', function (array $data): array {
-    if (empty($data['mobileImage'])) {
-        $data['mobileImage'] = [
-            'src' => Asset::requireUrl('assets/images/screens/sudio-laptop-m.webp'),
-            'width' => 960,
-            'height' => 585,
-        ];
-    }
+    $data['artwork'] = [
+        'mobile' => Asset::requireUrl('assets/bgr/home-mobile.webp'),
+        'tablet' => Asset::requireUrl('assets/bgr/home-tablet.webp'),
+        'desktop' => Asset::requireUrl('assets/bgr/home-desktop.webp'),
+    ];
     $data['slides'] = [];
     foreach (glob(__DIR__ . '/slides/*.svg') as $file) {
         $data['slides'][] = Asset::requireUrl('Components/Home/slides/' . basename($file));
@@ -28,11 +26,6 @@ function getACFGroup(): array
             ...Fields\heading(),
             Fields\action(),
             Fields\action('secondaryButton', 'Secondary Button'),
-            array_replace(Fields\image('mobileImage', 'Mobile Image'), [
-                'instructions' => 'Leave empty to use the animated Sudio laptop. Other photos need their own screen alignment.',
-            ]),
-            Fields\image('image', 'Tablet Image'),
-            Fields\image('desktopImage', 'Desktop Image'),
             Fields\rows('services', 'Services', 'Add Service', [
                 Fields\field('label', 'Service Name', 'textarea', ['rows' => 2]),
                 Fields\field('icon', 'Icon', 'select', [

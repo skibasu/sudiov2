@@ -36,6 +36,6 @@
     {% else %}
       <span class="mx-auto block w-fit rounded-sudio-999 bg-sudio-active px-3 py-1 text-sudio-label lg:hidden">01 / 01</span>
     {% endif %}
-    {% include 'templates/_image.twig' with {image: deskImage, class: 'sudio-project-desk', sizes: '(min-width: 67.5rem) 31vw, 26rem'} only %}
+    {% include 'Components/Projects/_desk.twig' with {desk: desk, projects: projects} only %}
   </flynt-component>
 {% endif %}

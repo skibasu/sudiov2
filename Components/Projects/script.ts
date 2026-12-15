@@ -41,7 +41,10 @@ export default function init(gallery: HTMLElement) {
       '(prefers-reduced-motion: reduce)': { duration: 0, dragFree: false }
     }
   })
-  const motion = projectMotion(api, projects, reduced)
+  const devices = Array.from(
+    gallery.querySelectorAll<HTMLElement>('[data-device-set]')
+  )
+  const motion = projectMotion(api, projects, devices, reduced)
 
   function update() {
     const index = api.selectedScrollSnap()

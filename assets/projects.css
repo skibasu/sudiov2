@@ -73,18 +73,23 @@
     }
 
     img {
-      @apply pointer-events-none;
+      @apply pointer-events-none grayscale-0 motion-safe:duration-300 motion-safe:ease-in-out;
 
       --travel: 32%;
       --shift: calc(var(--slide-offset, 0) * var(--travel));
 
       transform: translateY(var(--shift));
+      transition-property: filter;
 
       /* Clip the moving image itself so the corners travel with its visible edges. */
       clip-path: inset(
         clamp(0%, calc(-1 * var(--shift)), var(--travel)) 0
           clamp(0%, var(--shift), var(--travel)) round var(--radius-sudio-16)
       );
+    }
+
+    .sudio-preview[aria-hidden='true'] img {
+      @apply grayscale;
     }
 
     @variant lg {
@@ -162,6 +167,62 @@
   }
 
   .sudio-project-desk {
-    @apply mx-auto mt-4 w-full max-w-87.5 md:col-span-full md:mt-5 md:max-w-105 lg:col-span-1 lg:col-start-1 lg:row-start-3 lg:mt-6 lg:-mb-7 lg:-ml-8 lg:max-w-111;
+    @apply pointer-events-none relative isolate mx-auto mt-4 w-full max-w-87.5 md:col-span-full md:mt-5 md:max-w-105 lg:col-span-1 lg:col-start-1 lg:row-start-3 lg:mt-6 lg:-mb-7 lg:-ml-8 lg:max-w-111;
+
+    container-type: inline-size;
+
+    /* Soften the original screen reflection without blurring the central support. */
+    &::before {
+      @apply absolute backdrop-blur-xs;
+
+      content: '';
+      inset: 68% 31.5% 22%;
+      mask-image:
+        radial-gradient(23% 60% at 23% 50%, black 70%, transparent),
+        radial-gradient(23% 60% at 77% 50%, black 70%, transparent);
+    }
+  }
+
+  /* Calibrated to the inner edges of the three displays in projects.webp. */
+  .sudio-device {
+    @apply bg-sudio-slider-ink;
+
+    -webkit-box-reflect: below var(--reflection-gap)
+      linear-gradient(transparent 78%, rgb(0 0 0 / 15%) 96%, transparent);
+
+    &[data-device='laptop'] {
+      --display-width: 34.0952cqw;
+      --screen-x: 1.003438, 0.0014, -0.002597;
+      --screen-y: 0, 1.006757, -0.001568;
+      --reflection-gap: 46%;
+
+      top: 21.3198%;
+      left: 32.8095%;
+      aspect-ratio: 1280 / 686;
+    }
+
+    &[data-device='tablet'] {
+      --display-width: 12.1905cqw;
+      --screen-x: 0.981415, 0.030479, 0.02468;
+      --screen-y: -0.069493, 0.991428, -0.002793;
+      --reflection-gap: 15%;
+
+      top: 29.6108%;
+      left: 72.8571%;
+      aspect-ratio: 768 / 1040;
+      border-radius: 4% / 3%;
+    }
+
+    &[data-device='mobile'] {
+      --display-width: 6.0952cqw;
+      --screen-x: 0.991468, -0.041114, -0.012025;
+      --screen-y: 0.073925, 0.979694, 0.004774;
+      --reflection-gap: 24%;
+
+      top: 37.225%;
+      left: 20.5238%;
+      aspect-ratio: 390 / 808;
+      border-radius: 8% / 4%;
+    }
   }
 }
