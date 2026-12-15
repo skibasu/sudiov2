@@ -28,7 +28,7 @@ Kolejność w tabeli odpowiada prezentacji projektu. Menu i kolejność sekcji w
 - W HTML z serwera nagłówek z logo i nawigacją występuje raz w Home, w normalnym przepływie strony. Jego ruch po uruchomieniu etapu 4 opisuje [sekcja o animacjach](#animacje-i-slider). Na telefonie i tablecie widać logo, a linki menu są dostępne po przejściu do nich klawiaturą.
 - W Home poniżej `46.5rem` laptop wypełnia szerokość między bocznymi paddingami sekcji. Puste pole Mobile Image korzysta z `sudio-laptop-m.webp` (960 × 585). Telefon, tablet i desktop mają osobne ustawienia perspektywy dla animacji ekranu. Po zmianie kadru należy dopasować cztery narożniki wyświetlacza.
 - Home korzysta na wszystkich ekranach z jednego pola Title z tekstem „Dobrze zaprojektowane. Solidnie zbudowane.”. Na wąskim telefonie dopasowujemy rozmiar, aby zachować całe wyrazy.
-- Realizacje pokazują projekty w kolejności z ACF. Licznik i liczba punktów wynikają z liczby wierszy. Przy jednym projekcie pokazujemy `01 / 01`. Strzałki pozostają nieaktywne do etapu 5.
+- Realizacje pokazują projekty w kolejności z ACF. Licznik i liczba punktów wynikają z liczby wierszy. Przy jednym projekcie pokazujemy `01 / 01`. Przy jednym projekcie ukrywamy sterowanie.
 - Kontakt obejmuje wyłącznie HTML i CSS. Pola mają edytowalne etykiety i podpowiedzi. Przycisk pozostaje nieaktywny. Wysyłka, walidacja i komunikaty po wysłaniu czekają na osobny etap.
 
 ## Fundament dostępny w motywie
@@ -97,14 +97,14 @@ Home, Realizacje, Oferta, FAQ i Kontakt są sekcjami jednej strony WordPress. Me
 
 Pola ACF definiujemy w PHP w motywie. Na nowej instalacji administrator wybiera w kokpicie „Set Up Sudio”. Motyw ustawia stronę główną, uzupełnia dane początkowe z `config/front-page.php` i tworzy menu, jeśli lokalizacja menu głównego jest wolna. Odbiorcę formularza administrator wpisuje osobno w General Settings → Contact.
 
-Po konfiguracji strony w kokpicie WordPress wybieramy jednorazowo „Import Sudio Images”. Motyw kopiuje grafiki WebP z `assets/images/screens/` do biblioteki mediów i uzupełnia puste pola ilustracji. Podgląd Studio Wood Yo przypisujemy tylko wtedy, gdy jest to pierwszy projekt. Kolejne edycje, również usunięcie obrazu, pozostają w gestii administratora. Tła dekoracyjne pochodzą z `assets/images/backgrounds/` i są dobierane przez CSS.
+Po konfiguracji strony w kokpicie WordPress wybieramy jednorazowo „Import Sudio Images”. Motyw kopiuje grafiki WebP z `assets/images/screens/` do biblioteki mediów i uzupełnia puste pola ilustracji. Podglądy Studio Wood Yo, Ace of Wheels i BioEnergetyki dopasowujemy po nazwach projektów niezależnie od kolejności wierszy. Kolejne edycje, również usunięcie obrazu, pozostają w gestii administratora. Tła dekoracyjne pochodzą z `assets/images/backgrounds/` i są dobierane przez CSS.
 
 Panel obsługuje jeden użytkownik z rolą Administrator. Edytuje treść i ustawienia kontaktowe. Każda z pięciu sekcji występuje dokładnie raz. Home ma stałą pierwszą pozycję. Administrator może zmieniać kolejność czterech pozostałych sekcji w ACF Flexible Content. Kolejność linków ustala osobno w menu WordPress. Przesunięcie FAQ przed Ofertę zmienia kolejność przewijania i przejść między sekcjami, a linki zachowują kolejność zapisaną w menu. Bezpośrednie wejście przez kotwicę, np. `/#kontakt`, kończy się w odpowiedniej sekcji także po zmianie jej pozycji.
 
 | Miejsce edycji w panelu | Przykładowe pola |
 | --- | --- |
 | Home | Title, Subtitle, Button, Secondary Button, Mobile Image, Tablet Image, Desktop Image, Services. |
-| Projects | Title, Subtitle, Desk Image, Projects (Project Name, Description, Image, Project URL). |
+| Projects | Title, Subtitle, Desk Image, Projects (Project Name, Category, Description, Image, Project URL, Scope of Work). |
 | Offer | Title, Subtitle, Image, Project Steps (Step Title, Description, Highlight Step). |
 | FAQ | Title, Subtitle, Button, Image, Questions and Answers (Question, Answer, Open by Default). |
 | Contact | Title, Subtitle, Image, Contact Details Heading, Form (Label, Placeholder, Button Label, Success Message, Error Message). |
@@ -151,7 +151,15 @@ Nagłówek wyjeżdża razem z Home. Wraca od góry, gdy do końca Home zostaje 8
 
 Kliknięcie linku w menu lub logo uruchamia falę, pod którą ustawiamy docelową sekcję. Linki CTA przewijają stronę z paralaksą tła. Przy zwykłym przewijaniu nie odtwarzamy fali. Shader WebGL działa tylko podczas przejścia. Przy braku WebGL działa eliptyczna maska CSS. Bez JS i przy ograniczonym ruchu zostają pierwotny nagłówek, statyczne tła i zwykłe kotwice.
 
-Slider Realizacji ma być autorski. W katalogu prezentujemy jego zaprojektowane kontrolki. Technologię i szczegóły interakcji ustalimy po ukończeniu UI/UX.
+### Slider Realizacji
+
+Embla Carousel 8.6 steruje pionową pętlą bez automatycznej zmiany slajdów. Zmiana projektu następuje po użyciu strzałek, wybraniu punktu na desktopie lub przeciągnięciu obrazu w pionie. Na kontrolkach działają też klawisze strzałek, Home i End. Kółko myszy oraz przewijanie gładzikiem zawsze przewijają stronę. Na ekranach dotykowych pionowy gest na obrazie zmienia projekt, a poza nim przewija stronę.
+
+Wzorcem ruchu jest [Embla Parallax](https://codesandbox.io/p/sandbox/ndsz7d?file=%2Findex.html) z osią zmienioną na pionową. Przy włączonym ruchu stosujemy `dragFree`. Obraz przesuwa się w masce wyłącznie w osi Y, przeciwnie do ruchu ramki. Przesunięcie wynosi 32% wysokości obrazu na jedną pozycję slajdu i zmienia się liniowo z postępem Embli. Skala obrazu pozostaje stała podczas przeciągania, przejść i najechania kursorem.
+
+GSAP animuje nazwę, kategorię, opis i zakres prac. Licznik i aktywny punkt odpowiadają wybranemu projektowi. Stolik i tło sekcji pozostają na miejscu. Odstęp między slajdami wynosi `1.125rem`, a promień narożników każdego kadru `1rem`. Przy co najmniej trzech projektach desktop pokazuje fragmenty sąsiednich slajdów, które łagodnie zanikają przy górnej i dolnej krawędzi. Wyśrodkowany kadr pozostaje w pełni widoczny. Telefon i tablet pokazują pojedynczy kadr.
+
+Przy ograniczonym ruchu wyłączamy paralaksę i animacje tekstu. Bez JavaScriptu serwer udostępnia pełną listę projektów z linkami. Slider Realizacji jest niezależny od animacji ekranu laptopa w Home.
 
 ## Wdrożenie i weryfikacja
 

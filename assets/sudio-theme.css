@@ -72,7 +72,10 @@
   --spacing-sudio-hero-art: 92.375rem;
   --spacing-sudio-project-heading: 43.5rem;
   --spacing-sudio-project-preview: 43rem;
+  --spacing-sudio-slide-gap: 1.125rem;
   --spacing-sudio-contact-form: 53.25rem;
+  --aspect-sudio-project: 688 / 338;
+  --aspect-sudio-gallery: 688 / 474;
   --aspect-sudio-screen: 1440 / 716;
   --aspect-sudio-faq: 1440 / 1022;
 

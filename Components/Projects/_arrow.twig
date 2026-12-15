@@ -1,2 +1,2 @@
-<button type="button" disabled aria-label="{{ next ? 'Następny projekt' : 'Poprzedni projekt' }}"
-        class="sudio-arrow size-12 shrink-0 border-0 bg-transparent bg-contain bg-no-repeat p-0 lg:size-13.5 {{ next ? 'rotate-180' : '' }}"></button>
+<button type="button" data-direction="{{ next ? 'next' : 'previous' }}" aria-label="{{ next ? 'Następny projekt' : 'Poprzedni projekt' }}"
+        class="sudio-arrow size-12 shrink-0 cursor-pointer rounded-full border-0 bg-transparent bg-contain bg-no-repeat p-0 hover:bg-sudio-hover active:bg-sudio-active lg:size-13.5 {{ next ? 'rotate-180' : '' }}"></button>

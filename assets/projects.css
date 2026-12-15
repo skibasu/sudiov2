@@ -13,15 +13,11 @@
     }
   }
 
-  .sudio-project {
-    @apply mt-6 grid items-start gap-4 md:mt-10 md:gap-5 lg:-mb-10 lg:gap-y-4;
+  .sudio-gallery {
+    @apply mt-6 grid min-w-0 items-start gap-4 md:mt-10 md:gap-5 lg:-mb-10 lg:gap-y-4;
 
     @variant md {
       grid-template-columns: minmax(0, 1fr) auto;
-
-      & > :first-child {
-        @apply col-span-full;
-      }
     }
 
     @variant lg {
@@ -29,27 +25,112 @@
           --spacing-sudio-project-preview
         );
       grid-template-rows: auto auto 1fr;
+    }
+  }
 
-      & > :first-child {
-        @apply col-span-1;
-      }
+  .sudio-project {
+    @apply contents;
+  }
 
-      & + & {
-        @apply mt-20;
+  .sudio-project-heading {
+    @apply col-span-full lg:col-span-1 lg:col-start-1;
+  }
+
+  .sudio-preview,
+  .sudio-viewport {
+    @apply col-span-full w-full overflow-hidden rounded-sudio-16 aspect-sudio-project lg:col-span-1 lg:col-start-3 lg:row-span-3 lg:row-start-1 lg:self-center;
+  }
+
+  .sudio-preview {
+    @apply grid place-items-center bg-sudio-canvas;
+
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .sudio-gallery:not([data-carousel]):has(article + article) {
+    @apply block;
+
+    .sudio-project {
+      @apply mb-10 grid gap-4;
+    }
+
+    .sudio-project > * {
+      @apply col-auto row-auto;
+    }
+  }
+
+  .sudio-viewport {
+    @apply relative row-start-2 cursor-grab select-none active:cursor-grabbing lg:row-start-1;
+
+    touch-action: pan-x pinch-zoom;
+
+    & > div {
+      @apply absolute inset-0 flex flex-col;
+    }
+
+    .sudio-preview {
+      @apply relative mb-sudio-slide-gap grid h-full flex-none overflow-visible bg-transparent;
+    }
+
+    img {
+      @apply pointer-events-none;
+
+      --travel: 32%;
+      --shift: calc(var(--slide-offset, 0) * var(--travel));
+
+      transform: translateY(var(--shift));
+
+      /* Clip the moving image itself so the corners travel with its visible edges. */
+      clip-path: inset(
+        clamp(0%, calc(-1 * var(--shift)), var(--travel)) 0
+          clamp(0%, var(--shift), var(--travel)) round var(--radius-sudio-16)
+      );
+    }
+
+    @variant lg {
+      &[data-peek] {
+        @apply aspect-sudio-gallery rounded-none;
+
+        mask-image: linear-gradient(
+          transparent,
+          rgb(0 0 0 / 4%) 3%,
+          rgb(0 0 0 / 20%) 7%,
+          rgb(0 0 0 / 48%) 10.5%,
+          black 14%,
+          black 86%,
+          rgb(0 0 0 / 48%) 89.5%,
+          rgb(0 0 0 / 20%) 93%,
+          rgb(0 0 0 / 4%) 97%,
+          transparent
+        );
+
+        .sudio-preview {
+          height: calc(100% * 338 / 474);
+        }
       }
     }
   }
 
-  .sudio-preview {
-    @apply md:col-span-full lg:col-span-1 lg:col-start-3 lg:row-span-3 lg:row-start-1 lg:py-17;
-  }
-
   .sudio-controls {
-    @apply flex items-center justify-between py-8.5 md:col-start-2 md:row-start-3 md:gap-3 md:pt-10 md:pb-0 lg:row-span-3 lg:row-start-1 lg:flex-col lg:self-center lg:gap-2 lg:p-0;
+    @apply col-start-1 row-start-3 hidden items-center justify-between py-8.5 md:col-start-2 md:gap-3 md:pt-10 md:pb-0 lg:row-span-3 lg:row-start-1 lg:flex-col lg:self-center lg:gap-2 lg:p-0;
   }
 
   .sudio-description {
-    @apply md:col-start-1 md:row-start-3 lg:row-start-2 lg:max-w-111;
+    @apply lg:col-start-1 lg:row-start-2 lg:max-w-111;
+  }
+
+  .sudio-gallery[data-carousel] {
+    .sudio-project-heading {
+      @apply row-start-1;
+    }
+
+    .sudio-description {
+      @apply col-start-1 row-start-4 md:row-start-3 lg:row-start-2;
+    }
+
+    .sudio-controls {
+      @apply flex;
+    }
   }
 
   .sudio-arrow {
@@ -61,7 +142,7 @@
   }
 
   .sudio-track {
-    @apply relative min-h-54 justify-evenly gap-4;
+    @apply relative isolate min-h-54 flex-col items-center justify-evenly;
 
     &::before {
       @apply absolute inset-y-0 -z-10 w-sudio-rule bg-sudio-slider-track;
@@ -69,12 +150,14 @@
       content: '';
     }
 
-    span {
-      @apply size-4 bg-sudio-slider-muted;
+    button::before {
+      @apply size-4 rounded-full bg-sudio-slider-muted motion-safe:transition-all motion-safe:duration-300;
+
+      content: '';
     }
 
-    .sudio-current-dot {
-      @apply border-sudio-emphasis border-sudio-slider-ring bg-sudio-slider-ink size-6;
+    [aria-pressed='true']::before {
+      @apply size-6 border-sudio-emphasis border-solid border-sudio-slider-ring bg-sudio-slider-ink;
     }
   }
 

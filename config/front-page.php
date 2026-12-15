@@ -30,8 +30,23 @@ return [
             'projects' => [
                 [
                     'title' => 'Studio Wood Yo',
+                    'url' => 'https://px661515.pxcloud.pl/api/swy/',
                     'category' => 'Strona produktowa • Web Design',
                     'description' => 'Nowoczesna strona dla studia stolarskiego tworzącego dla muzyków.',
+                    'tags' => [['label' => 'UI/UX Design'], ['label' => 'Development'], ['label' => 'Responsive']],
+                ],
+                [
+                    'title' => 'Ace of Wheels',
+                    'url' => 'https://px661515.pxcloud.pl/',
+                    'category' => 'Strona usługowa • Web Design',
+                    'description' => 'Strona serwisu rowerowego w Amsterdamie z cennikiem napraw i galerią warsztatu.',
+                    'tags' => [['label' => 'UI/UX Design'], ['label' => 'Development'], ['label' => 'Responsive']],
+                ],
+                [
+                    'title' => 'BioEnergetyka',
+                    'url' => 'https://bioenergetyka.eu/',
+                    'category' => 'Strona firmowa • Web Design',
+                    'description' => 'Strona prezentująca rozwiązania z zakresu automatyki przemysłowej i elektroenergetyki.',
                     'tags' => [['label' => 'UI/UX Design'], ['label' => 'Development'], ['label' => 'Responsive']],
                 ],
             ],
