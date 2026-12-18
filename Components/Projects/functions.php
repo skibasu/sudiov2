@@ -32,10 +32,8 @@ function getACFLayout(): array
             screenshot('laptopImage', 'Laptop Screenshot', '1280 × 686'),
             screenshot('tabletImage', 'Tablet Screenshot', '768 × 1040'),
             screenshot('mobileImage', 'Mobile Screenshot', '390 × 808'),
-            Fields\field('url', 'Project URL', 'url'),
-            Fields\rows('tags', 'Scope of Work', 'Add Tag', [
-                Fields\field('label', 'Label'),
-            ]),
+            Fields\field('buttonLabel', 'Button Label', 'text', ['wrapper' => ['width' => 50]]),
+            Fields\field('url', 'Button URL', 'url', ['wrapper' => ['width' => 50]]),
         ]),
     ]);
 }

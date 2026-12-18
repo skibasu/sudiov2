@@ -11,7 +11,7 @@
       {% for component in pageComponents %}
         {% set section = sections[component.acf_fc_layout] %}
         <section id="{{ section.anchor|e('html_attr') }}" class="sudio-screen wrap-anywhere" data-scene="{{ component.acf_fc_layout|e('html_attr') }}" tabindex="-1">
-          <div class="sudio-section {{ component.acf_fc_layout == 'home' ? 'pt-0' : '' }}">
+          <div class="sudio-section {{ component.acf_fc_layout == 'home' ? 'pt-0' : 'pt-16 md:pt-24 lg:pt-28' }} {{ loop.last ? '' : 'pb-0' }}">
             <div class="sudio-frame">
               {{ renderComponent(component, {}, false) }}
             </div>

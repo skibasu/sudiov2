@@ -5,10 +5,13 @@ export function projectMotion(
   api: EmblaCarouselType,
   projects: HTMLElement[],
   devices: HTMLElement[],
+  digits: HTMLElement[],
   reduced: MediaQueryList
 ) {
   const images = api.slideNodes().map((slide) => slide.querySelector('img'))
-  const copy = projects.map((project) => Array.from(project.children))
+  const copy = projects.map(
+    (project) => project.querySelector<HTMLElement>('.sudio-project-copy')!
+  )
   let timeline: gsap.core.Timeline | undefined
 
   function parallax() {
@@ -45,17 +48,31 @@ export function projectMotion(
     })
     copy.forEach((parts, index) => {
       projects[index].inert = index !== current
-      gsap.set(parts, { autoAlpha: index === current ? 1 : 0, yPercent: 0 })
+      gsap.set(parts, { autoAlpha: index === current ? 1 : 0 })
+    })
+    const number = (index: number) =>
+      String(index + 1).padStart(digits.length, '0')
+    const before = number(previous)
+    const after = number(current)
+    const rolling: Element[] = []
+    digits.forEach((digit, index) => {
+      const [incoming, outgoing] = digit.children
+      const changed = fade && before[index] !== after[index]
+      incoming.textContent = after[index]
+      outgoing.textContent = changed ? before[index] : ''
+      gsap.set(incoming, { yPercent: changed ? -100 : 0 })
+      gsap.set(outgoing, { yPercent: 0 })
+      if (changed) rolling.push(incoming, outgoing)
     })
     if (!fade) return
 
-    const delta = current - previous
-    const direction =
-      Math.abs(delta) > projects.length / 2
-        ? -Math.sign(delta)
-        : Math.sign(delta)
     timeline = gsap
       .timeline({ defaults: { ease: 'power3.out' } })
+      .to(
+        rolling,
+        { yPercent: '+=100', duration: 0.48, ease: 'power2.inOut' },
+        0
+      )
       .from(
         devices[current],
         { opacity: 0, duration: 0.3, ease: 'sine.inOut' },
@@ -65,23 +82,10 @@ export function projectMotion(
       .fromTo(
         copy[previous],
         { autoAlpha: 1 },
-        {
-          autoAlpha: 0,
-          yPercent: -direction * 10,
-          duration: 0.22
-        },
+        { autoAlpha: 0, duration: 0.22 },
         0
       )
-      .from(
-        copy[current],
-        {
-          autoAlpha: 0,
-          yPercent: direction * 14,
-          duration: 0.58,
-          stagger: 0.08
-        },
-        0.16
-      )
+      .from(copy[current], { autoAlpha: 0, duration: 0.42 }, 0.2)
   }
 
   function reset() {
@@ -92,10 +96,16 @@ export function projectMotion(
 
   function destroy() {
     timeline?.kill()
+    digits.forEach((digit, index) => {
+      const [incoming, outgoing] = digit.children
+      incoming.textContent = index === digits.length - 1 ? '1' : '0'
+      outgoing.textContent = ''
+      gsap.set([incoming, outgoing], { clearProps: 'transform' })
+    })
     gsap.set(devices, { clearProps: 'opacity,zIndex' })
     images.forEach((image) => image?.style.removeProperty('--slide-offset'))
     projects.forEach((project) => (project.inert = false))
-    gsap.set(copy.flat(), { clearProps: 'opacity,visibility,transform' })
+    gsap.set(copy, { clearProps: 'opacity,visibility' })
   }
 
   api.on('scroll', parallax).on('slideFocus', parallax).on('reInit', reset)

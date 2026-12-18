@@ -1,20 +1,28 @@
 {% include 'templates/_heading.twig' with {title: title, subtitle: subtitle, split: true} only %}
 {% if projects %}
   <flynt-component name="Projects" class="sudio-gallery" role="region" aria-label="{{ title|e('html_attr') }}">
+    <p class="sudio-counter m-0 flex gap-2 tracking-[0.125rem] overflow-hidden text-sudio-label text-sudio-project-category tabular-nums" aria-hidden="true">
+      <span class="flex">
+        {% for digit in 1..max(2, projects|length|length) %}
+          <span class="grid" data-digit>
+            <span class="col-start-1 row-start-1">{{ loop.last ? '1' : '0' }}</span>
+            <span class="col-start-1 row-start-1"></span>
+          </span>
+        {% endfor %}
+      </span>
+      <span>/</span>
+      <span>{{ '%02d'|format(projects|length) }}</span>
+    </p>
     {% for project in projects %}
       <article class="sudio-project">
-        <div class="sudio-project-heading">
-          <p class="m-0 mb-2 hidden text-sudio-strong tabular-nums lg:block">{{ '%02d / %02d'|format(loop.index, loop.length) }}</p>
+        <div class="sudio-project-copy">
           <h3 class="m-0 text-sudio-h2 text-sudio-project-title">
-            {% if project.url %}
-              <a class="no-underline hover:underline" href="{{ project.url|e('esc_url') }}">{{ project.title|e }}</a>
-            {% else %}
-              {{ project.title|e }}
-            {% endif %}
+            {{ project.title|e }}
           </h3>
           {% if project.category %}
             <p class="m-0 mt-1 text-sudio-label text-sudio-project-category">{{ project.category|e }}</p>
           {% endif %}
+          {% include 'Components/Projects/_description.twig' with {project: project} only %}
         </div>
         <div class="sudio-preview">
           {% if project.image %}
@@ -23,18 +31,16 @@
             <span class="text-sudio-h2">{{ project.title|e }}</span>
           {% endif %}
         </div>
-        {% include 'Components/Projects/_description.twig' with {project: project} only %}
       </article>
     {% endfor %}
     {% if projects|length > 1 %}
-      <div class="sudio-controls" role="group" aria-label="Wybór realizacji">
-        {% include 'Components/Projects/_arrow.twig' with {next: false} only %}
-        <span data-counter class="rounded-sudio-999 bg-sudio-active px-3 py-1 text-sudio-label tabular-nums lg:hidden">{{ '01 / %02d'|format(projects|length) }}</span>
-        {% include 'Components/SliderIndicator/index.twig' with {position: 1, count: projects|length, gallery: true} only %}
-        {% include 'Components/Projects/_arrow.twig' with {next: true} only %}
+      <div class="sudio-slider">
+        <div class="sudio-controls" role="group" aria-label="Wybór realizacji">
+          {% include 'Components/Projects/_arrow.twig' with {next: false} only %}
+          {% include 'Components/SliderIndicator/index.twig' with {position: 1, count: projects|length, gallery: true} only %}
+          {% include 'Components/Projects/_arrow.twig' with {next: true} only %}
+        </div>
       </div>
-    {% else %}
-      <span class="mx-auto block w-fit rounded-sudio-999 bg-sudio-active px-3 py-1 text-sudio-label lg:hidden">01 / 01</span>
     {% endif %}
     {% include 'Components/Projects/_desk.twig' with {desk: desk, projects: projects} only %}
   </flynt-component>

@@ -1,5 +1,4 @@
 import EmblaCarousel from 'embla-carousel'
-import { gsap } from 'gsap'
 import { projectMotion } from './animation'
 
 export default function init(gallery: HTMLElement) {
@@ -14,7 +13,6 @@ export default function init(gallery: HTMLElement) {
   )
   const viewport = document.createElement('div')
   viewport.className = 'sudio-viewport'
-  viewport.toggleAttribute('data-peek', projects.length > 2)
   const track = document.createElement('div')
   track.append(...slides)
   viewport.append(track)
@@ -24,7 +22,6 @@ export default function init(gallery: HTMLElement) {
   const dots = Array.from(
     controls.querySelectorAll<HTMLButtonElement>('.sudio-track button')
   )
-  const counter = controls.querySelector<HTMLElement>('[data-counter]')!
   const status = document.createElement('span')
   status.className = 'sr-only'
   status.setAttribute('role', 'status')
@@ -36,15 +33,17 @@ export default function init(gallery: HTMLElement) {
     axis: 'y',
     align: 'center',
     loop: true,
-    dragFree: true,
     breakpoints: {
-      '(prefers-reduced-motion: reduce)': { duration: 0, dragFree: false }
+      '(prefers-reduced-motion: reduce)': { duration: 0 }
     }
   })
   const devices = Array.from(
     gallery.querySelectorAll<HTMLElement>('[data-device-set]')
   )
-  const motion = projectMotion(api, projects, devices, reduced)
+  const digits = Array.from(
+    gallery.querySelectorAll<HTMLElement>('[data-digit]')
+  )
+  const motion = projectMotion(api, projects, devices, digits, reduced)
 
   function update() {
     const index = api.selectedScrollSnap()
@@ -55,8 +54,6 @@ export default function init(gallery: HTMLElement) {
       slide.setAttribute('aria-hidden', String(i !== index))
     )
     const title = projects[index].querySelector('h3')!.textContent!.trim()
-    const number = (value: number) => String(value).padStart(2, '0')
-    counter.textContent = `${number(index + 1)} / ${number(projects.length)}`
     status.textContent = `${title}, ${index + 1} z ${projects.length}`
   }
 
@@ -64,18 +61,6 @@ export default function init(gallery: HTMLElement) {
     .on('select', () => {
       update()
       motion.show(true)
-      if (!reduced.matches && counter.offsetWidth) {
-        gsap.fromTo(
-          counter,
-          { opacity: 0.4, yPercent: 12 },
-          {
-            opacity: 1,
-            yPercent: 0,
-            duration: 0.35,
-            overwrite: true
-          }
-        )
-      }
     })
     .on('reInit', update)
   update()
@@ -119,8 +104,6 @@ export default function init(gallery: HTMLElement) {
 
   return () => {
     events.abort()
-    gsap.killTweensOf(counter)
-    gsap.set(counter, { clearProps: 'opacity,transform' })
     motion.destroy()
     api.destroy()
     status.remove()

@@ -29,7 +29,9 @@ Kolejność w tabeli odpowiada prezentacji projektu. Menu i kolejność sekcji w
 - W Home poniżej `46.5rem` laptop wypełnia szerokość między bocznymi paddingami sekcji. Grafiki Home (`home-mobile.webp`, `home-tablet.webp`, `home-desktop.webp`) i stolik Realizacji (`projects.webp`) są stałymi plikami w `assets/bgr/`. Nie mają pól w ACF i nie podlegają importowi do biblioteki mediów. Telefon, tablet i desktop mają osobne ustawienia perspektywy dla animacji ekranu. Po zmianie kadru należy dopasować cztery narożniki wyświetlacza.
 - Home korzysta na wszystkich ekranach z jednego pola Title z tekstem „Dobrze zaprojektowane. Solidnie zbudowane.”. Na wąskim telefonie dopasowujemy rozmiar, aby zachować całe wyrazy.
 - Realizacje pokazują projekty w kolejności z ACF. Licznik i liczba punktów wynikają z liczby wierszy. Przy jednym projekcie pokazujemy `01 / 01`. Przy jednym projekcie ukrywamy sterowanie.
-- Kontakt obejmuje wyłącznie HTML i CSS. Pola mają edytowalne etykiety i podpowiedzi. Przycisk pozostaje nieaktywny. Wysyłka, walidacja i komunikaty po wysłaniu czekają na osobny etap.
+- Odstęp między sekcjami wynosi `4rem` na telefonie, `6rem` na tablecie i `7rem` na desktopie.
+- Przyciski po najechaniu zachowują kolor tła. Przesuwa się po nich refleks światła.
+- W sekcji Kontakt numer telefonu i ikona tworzą jeden link `tel:`. Pola mają edytowalne etykiety i podpowiedzi. Przycisk pozostaje nieaktywny. Wysyłka, walidacja i komunikaty po wysłaniu czekają na osobny etap.
 
 ## Fundament dostępny w motywie
 
@@ -104,7 +106,7 @@ Panel obsługuje jeden użytkownik z rolą Administrator. Edytuje treść i usta
 | Miejsce edycji w panelu | Przykładowe pola |
 | --- | --- |
 | Home | Title, Subtitle, Button, Secondary Button, Services. |
-| Projects | Title, Subtitle, Projects (Project Name, Category, Description, Main Image, Laptop Screenshot, Tablet Screenshot, Mobile Screenshot, Project URL, Scope of Work). |
+| Projects | Title, Subtitle, Projects (Project Name, Category, Description, Main Image, Laptop Screenshot, Tablet Screenshot, Mobile Screenshot, Button Label, Button URL). |
 | Offer | Title, Subtitle, Image, Project Steps (Step Title, Description, Highlight Step). |
 | FAQ | Title, Subtitle, Button, Image, Questions and Answers (Question, Answer, Open by Default). |
 | Contact | Title, Subtitle, Image, Contact Details Heading, Form (Label, Placeholder, Button Label, Success Message, Error Message). |
@@ -153,11 +155,11 @@ Kliknięcie linku w menu lub logo uruchamia falę, pod którą ustawiamy docelow
 
 ### Slider Realizacji
 
-Embla Carousel 8.6 steruje pionową pętlą bez automatycznej zmiany slajdów. Zmiana projektu następuje po użyciu strzałek, wybraniu punktu na desktopie lub przeciągnięciu obrazu w pionie. Na kontrolkach działają też klawisze strzałek, Home i End. Kółko myszy oraz przewijanie gładzikiem zawsze przewijają stronę. Na ekranach dotykowych pionowy gest na obrazie zmienia projekt, a poza nim przewija stronę.
+Embla Carousel 8.6 steruje pionową pętlą bez automatycznej zmiany slajdów. Zmiana projektu następuje po użyciu strzałek, wybraniu punktu lub przeciągnięciu obrazu w pionie. Na kontrolkach działają też klawisze strzałek, Home i End. Kółko myszy oraz przewijanie gładzikiem zawsze przewijają stronę. Na ekranach dotykowych pionowy gest na obrazie zmienia projekt, a poza nim przewija stronę.
 
-Wzorcem ruchu jest [Embla Parallax](https://codesandbox.io/p/sandbox/ndsz7d?file=%2Findex.html) z osią zmienioną na pionową. Przy włączonym ruchu stosujemy `dragFree`. Obraz przesuwa się w masce wyłącznie w osi Y, przeciwnie do ruchu ramki. Przesunięcie wynosi 32% wysokości obrazu na jedną pozycję slajdu i zmienia się liniowo z postępem Embli. Skala obrazu pozostaje stała podczas przeciągania, przejść i najechania kursorem.
+Wzorcem ruchu jest [Embla Parallax](https://codesandbox.io/p/sandbox/ndsz7d?file=%2Findex.html) z osią zmienioną na pionową. Po zakończeniu przeciągania slider wyrównuje kadr do wybranego projektu. Obraz przesuwa się w masce wyłącznie w osi Y, przeciwnie do ruchu ramki. Przesunięcie wynosi 32% wysokości obrazu na jedną pozycję slajdu i zmienia się liniowo z postępem Embli. Skala obrazu pozostaje stała podczas przeciągania, przejść i najechania kursorem.
 
-GSAP animuje nazwę, kategorię, opis i zakres prac. Licznik i aktywny punkt odpowiadają wybranemu projektowi. Stolik i tło sekcji pozostają na miejscu. Odstęp między slajdami wynosi `1.125rem`, a promień narożników każdego kadru `1rem`. Przy co najmniej trzech projektach desktop pokazuje fragmenty sąsiednich slajdów, które łagodnie zanikają przy górnej i dolnej krawędzi. Wyśrodkowany kadr pozostaje w pełni widoczny. Telefon i tablet pokazują pojedynczy kadr.
+Nazwa, kategoria, opis i przycisk projektu zanikają i pojawiają się bez zmiany położenia. Na telefonie i tablecie cały blok znajduje się nad kadrem, na desktopie po jego lewej stronie. Wspólna komórka siatki przyjmuje wysokość najwyższego bloku. Zmieniające się cyfry licznika przesuwają się z góry na dół. Licznik i aktywny punkt odpowiadają wybranemu projektowi. Stolik jest widoczny tylko w układzie dwukolumnowym. Stolik i tło sekcji pozostają na miejscu. Odstęp między slajdami wynosi `1.125rem`, a promień narożników każdego kadru `1rem`. Na wszystkich szerokościach widoczny jest jeden pełny kadr bez wygaszania krawędzi. Pod nim znajduje się poziomy rząd strzałek i punktów. Licznik jest nad tytułem projektu.
 
 Każdy projekt ma cztery niezależne pola obrazów WebP. Main Image zasila duży slider. Na ekranach stolika wyświetlamy osobne zrzuty Laptop Screenshot (1280 × 686), Tablet Screenshot (768 × 1040) i Mobile Screenshot (390 × 808). To zalecane rozmiary. Jeśli brakuje zrzutu, odpowiednie urządzenie pokazuje obraz główny. Perspektywę i refleksy na ekranach ustawiamy tak jak w Hero. Zmiana aktywnego projektu w Embli uruchamia jednoczesne przenikanie trzech miniatur przez `0,3 s`. Przy ograniczonym ruchu zmiana jest natychmiastowa.
 

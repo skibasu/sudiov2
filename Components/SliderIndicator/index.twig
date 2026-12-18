@@ -1,9 +1,9 @@
 {% set total = count|default(3) %}
 {% if gallery|default(false) %}
-  <div class="sudio-track hidden lg:flex">
+  <div class="sudio-track flex min-w-0 flex-wrap justify-center">
     {% for index in 1..total %}
       <button type="button" aria-label="Pokaż projekt {{ index|e }} z {{ total|e }}" aria-pressed="{{ index == position ? 'true' : 'false' }}"
-              class="grid size-sudio-slider-rail cursor-pointer place-items-center rounded-full border-0 bg-transparent p-0 hover:bg-sudio-hover"></button>
+              class="grid h-11 w-9 cursor-pointer place-items-center rounded-full border-0 bg-transparent p-0"></button>
     {% endfor %}
   </div>
 {% else %}

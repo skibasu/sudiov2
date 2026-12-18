@@ -1,2 +1,6 @@
 <button type="button" data-direction="{{ next ? 'next' : 'previous' }}" aria-label="{{ next ? 'Następny projekt' : 'Poprzedni projekt' }}"
-        class="sudio-arrow size-12 shrink-0 cursor-pointer rounded-full border-0 bg-transparent bg-contain bg-no-repeat p-0 hover:bg-sudio-hover active:bg-sudio-active lg:size-13.5 {{ next ? 'rotate-180' : '' }}"></button>
+        class="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border-[0.0625rem] border-solid border-sudio-slider-ink bg-sudio-surface p-0 text-sudio-slider-ink hover:bg-sudio-accent active:bg-sudio-slider-ink active:text-sudio-on-action motion-safe:transition-colors">
+  <svg aria-hidden="true" class="size-5 {{ next ? 'rotate-180' : '' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 12H4m7-7-7 7 7 7"/>
+  </svg>
+</button>
