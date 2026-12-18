@@ -8,30 +8,31 @@ export function projectMotion(
   digits: HTMLElement[],
   reduced: MediaQueryList
 ) {
-  const images = api.slideNodes().map((slide) => slide.querySelector('img'))
-  const copy = projects.map(
-    (project) => project.querySelector<HTMLElement>('.sudio-project-copy')!
-  )
+  const slides = api.slideNodes()
   let timeline: gsap.core.Timeline | undefined
 
   function parallax() {
     if (reduced.matches) return
-    const { options, slideLooper } = api.internalEngine()
-    const progress = api.scrollProgress()
-    const snaps = api.scrollSnapList()
+    const { options, slideLooper, scrollSnaps, offsetLocation } =
+      api.internalEngine()
+    const step = scrollSnaps[0] - scrollSnaps[1]
 
-    images.forEach((image, index) => {
-      if (!image) return
+    slides.forEach((slide, index) => {
       // Account for the slide Embla moved across the loop boundary.
       const loopPoint = options.loop
         ? slideLooper.loopPoints.find((point) => point.index === index)
         : undefined
-      const distance =
-        snaps[index] - progress + Math.sign(loopPoint?.target() ?? 0)
-      image.style.setProperty(
-        '--slide-offset',
-        String(-distance * snaps.length)
-      )
+      const position = offsetLocation.get() + (loopPoint?.target() ?? 0)
+      const offset = String((scrollSnaps[index] - position) / step)
+      slide.style.setProperty('--slide-offset', offset)
+      projects[index].style.setProperty('--slide-offset', offset)
+    })
+  }
+
+  function clearOffsets() {
+    slides.forEach((slide, index) => {
+      slide.style.removeProperty('--slide-offset')
+      projects[index].style.removeProperty('--slide-offset')
     })
   }
 
@@ -46,9 +47,8 @@ export function projectMotion(
         Number(index === current || (fade && index === previous)),
       zIndex: (index) => Number(index === current)
     })
-    copy.forEach((parts, index) => {
-      projects[index].inert = index !== current
-      gsap.set(parts, { autoAlpha: index === current ? 1 : 0 })
+    projects.forEach((project, index) => {
+      project.inert = index !== current
     })
     const number = (index: number) =>
       String(index + 1).padStart(digits.length, '0')
@@ -60,7 +60,7 @@ export function projectMotion(
       const changed = fade && before[index] !== after[index]
       incoming.textContent = after[index]
       outgoing.textContent = changed ? before[index] : ''
-      gsap.set(incoming, { yPercent: changed ? -100 : 0 })
+      gsap.set(incoming, { yPercent: changed ? 100 : 0 })
       gsap.set(outgoing, { yPercent: 0 })
       if (changed) rolling.push(incoming, outgoing)
     })
@@ -68,28 +68,17 @@ export function projectMotion(
 
     timeline = gsap
       .timeline({ defaults: { ease: 'power3.out' } })
-      .to(
-        rolling,
-        { yPercent: '+=100', duration: 0.48, ease: 'power2.inOut' },
-        0
-      )
+      .to(rolling, { yPercent: '-=100', duration: 0.65, ease: 'sine.inOut' }, 0)
       .from(
         devices[current],
         { opacity: 0, duration: 0.3, ease: 'sine.inOut' },
         0
       )
       .set(devices[previous], { opacity: 0 }, 0.3)
-      .fromTo(
-        copy[previous],
-        { autoAlpha: 1 },
-        { autoAlpha: 0, duration: 0.22 },
-        0
-      )
-      .from(copy[current], { autoAlpha: 0, duration: 0.42 }, 0.2)
   }
 
   function reset() {
-    images.forEach((image) => image?.style.removeProperty('--slide-offset'))
+    clearOffsets()
     show(false)
     parallax()
   }
@@ -103,9 +92,8 @@ export function projectMotion(
       gsap.set([incoming, outgoing], { clearProps: 'transform' })
     })
     gsap.set(devices, { clearProps: 'opacity,zIndex' })
-    images.forEach((image) => image?.style.removeProperty('--slide-offset'))
+    clearOffsets()
     projects.forEach((project) => (project.inert = false))
-    gsap.set(copy, { clearProps: 'opacity,visibility' })
   }
 
   api.on('scroll', parallax).on('slideFocus', parallax).on('reInit', reset)

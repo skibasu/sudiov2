@@ -50,6 +50,46 @@
     grid-template-rows: minmax(0, 1fr);
   }
 
+  .sudio-viewport img,
+  .sudio-gallery[data-carousel] .sudio-project-copy {
+    --travel: 32%;
+    --shift: calc(var(--slide-offset, 0) * var(--travel));
+
+    transform: translateY(calc(var(--track, 0%) + var(--shift)));
+    clip-path: inset(
+      clamp(0%, calc(-1 * var(--shift)), var(--travel)) 0
+        clamp(0%, var(--shift), var(--travel)) round var(--corner, 0)
+    );
+  }
+
+  .sudio-gallery[data-carousel] .sudio-project-copy:focus-within {
+    clip-path: none;
+  }
+
+  .sudio-gallery[data-carousel] .sudio-project {
+    @apply col-start-1 row-start-2 grid min-w-0 self-stretch overflow-clip;
+
+    &[inert] {
+      @apply pointer-events-none motion-reduce:invisible;
+    }
+
+    .sudio-project-copy {
+      @apply row-start-1;
+
+      /* Tie the fade to the track so it reverses with a drag. */
+      --visibility: clamp(0, 1 - abs(var(--slide-offset, 0)), 1);
+
+      opacity: calc(
+        var(--visibility) * var(--visibility) * (3 - 2 * var(--visibility))
+      );
+
+      /* Mirror the image track using the tallest project's height. */
+      --track: calc(
+        -1 * var(--slide-offset, 0) * (100% + var(--spacing-sudio-slide-gap))
+      );
+    }
+  }
+
   .sudio-gallery:not([data-carousel]):has(article + article) {
     @apply block;
 
@@ -64,6 +104,10 @@
     .sudio-project > * {
       @apply col-auto row-auto;
     }
+  }
+
+  .sudio-gallery[data-carousel] .sudio-project:focus-within {
+    overflow-clip-margin: 0.375rem;
   }
 
   .sudio-viewport {
@@ -82,17 +126,9 @@
     img {
       @apply pointer-events-none grayscale-0 motion-safe:duration-300 motion-safe:ease-in-out;
 
-      --travel: 32%;
-      --shift: calc(var(--slide-offset, 0) * var(--travel));
+      --corner: var(--radius-sudio-16);
 
-      transform: translateY(var(--shift));
       transition-property: filter;
-
-      /* Clip the moving image itself so the corners travel with its visible edges. */
-      clip-path: inset(
-        clamp(0%, calc(-1 * var(--shift)), var(--travel)) 0
-          clamp(0%, var(--shift), var(--travel)) round var(--radius-sudio-16)
-      );
     }
 
     .sudio-preview[aria-hidden='true'] img {
