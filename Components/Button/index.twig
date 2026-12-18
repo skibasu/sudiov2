@@ -4,12 +4,12 @@
   auto: 'min-h-sudio-button-small px-4 py-4 lg:min-h-sudio-button-default lg:px-6 lg:py-3'
 } %}
 {% set states = {
-  default: 'bg-sudio-action hover:bg-sudio-action-hover active:bg-sudio-action-pressed',
-  hover: 'bg-sudio-action-hover active:bg-sudio-action-pressed',
+  default: 'bg-sudio-action active:bg-sudio-action-pressed',
+  hover: 'bg-sudio-action is-hover active:bg-sudio-action-pressed',
   pressed: 'bg-sudio-action-pressed'
 } %}
 {% set variant = sizes[size|default('auto')]|default(sizes.auto) %}
-{% set classes = 'inline-flex max-w-full cursor-pointer disabled:cursor-default items-center justify-center rounded-sudio-10 border-0 text-sudio-button text-sudio-on-action no-underline ' ~ variant ~ ' ' ~ states[state|default('default')] %}
+{% set classes = 'sudio-button inline-flex max-w-full cursor-pointer disabled:cursor-default items-center justify-center rounded-sudio-10 border-0 text-sudio-button text-sudio-on-action no-underline ' ~ variant ~ ' ' ~ states[state|default('default')] %}
 {% if href|default('') %}
   <a class="{{ classes }}" href="{{ href|e('esc_url') }}">{{ label|e }}</a>
 {% else %}

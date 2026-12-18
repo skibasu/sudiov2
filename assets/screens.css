@@ -4,7 +4,7 @@
   }
 
   .sudio-screen {
-    @apply relative grid grid-cols-1 bg-bottom bg-no-repeat md:min-h-sudio-tablet-screen lg:min-h-0;
+    @apply relative grid grid-cols-1 bg-bottom bg-no-repeat;
 
     background-size: 100% auto;
 
@@ -18,19 +18,18 @@
       translate: 0 var(--continuation-shift, 0);
     }
 
-    @variant lg {
-      &::before {
-        @apply pointer-events-none col-start-1 row-start-1 w-full aspect-sudio-screen;
-
-        content: '';
-      }
-    }
-
     & > .sudio-section {
       @apply col-start-1 row-start-1 min-w-0;
 
       container-type: inline-size;
     }
+  }
+
+  /* Blend the final background and its continuation into the white footer. */
+  .sudio-screen:last-child::before {
+    @apply pointer-events-none absolute inset-x-0 bottom-0 -z-1 h-20 bg-linear-to-b from-transparent to-sudio-surface;
+
+    content: '';
   }
 
   :where(#home).sudio-screen {
@@ -95,12 +94,6 @@
   }
 
   :where(#faq).sudio-screen {
-    @apply md:min-h-sudio-tablet-faq lg:min-h-0;
-
-    &::before {
-      @apply lg:aspect-sudio-faq;
-    }
-
     --continuation: url('./images/backgrounds/continuations/faq-mobile.svg');
 
     background-image: url('./images/backgrounds/faq-mobile.svg');
@@ -146,10 +139,6 @@
     }
   }
 
-  .sudio-screen:not(#home) .sudio-frame {
-    @apply pt-13.5 md:pt-29 lg:pt-17.25;
-  }
-
   .sudio-hero-nav {
     @apply min-h-sudio-home-nav pt-4 md:pt-8 md:pb-2 lg:py-3;
   }
@@ -185,64 +174,14 @@
     container-type: inline-size;
   }
 
-  .sudio-laptop-screen {
-    @apply pointer-events-none absolute hidden origin-top-left overflow-hidden bg-sudio-surface;
+  .sudio-display {
+    @apply pointer-events-none absolute origin-top-left overflow-hidden;
 
     /* Each projection maps the slide to the four inner corners of the bezel.
        The perspective distance equals the slide width, including desktop zoom. */
     width: var(--display-width);
     transform: perspective(var(--display-width))
       matrix3d(var(--screen-x), 0, var(--screen-y), 0, 0, 0, 1, 0, 0, 0, 0, 1);
-
-    @variant max-md {
-      &[data-mobile='960x585'] {
-        @apply grid;
-
-        --display-width: 60cqw;
-        --screen-x: 0.725795, -0.073923, 0.190242;
-        --screen-y: -0.24872, 0.977872, 0.042106;
-
-        top: 14.4612%;
-        left: 43.4684%;
-      }
-    }
-
-    @variant md {
-      @variant max-lg {
-        &[data-compact='1763x892'] {
-          @apply grid;
-
-          --display-width: 40cqw;
-          --screen-x: 0.74897, -0.07548, 0.17945;
-          --screen-y: -0.3032, 0.94752, 0.02488;
-
-          top: 17.367%;
-          left: 53.23%;
-        }
-      }
-    }
-
-    @variant lg {
-      &[data-wide='2880x1435'] {
-        @apply grid;
-
-        --display-width: 28cqw;
-        --screen-x: 0.73429, -0.07409, 0.18005;
-        --screen-y: -0.2974, 0.92828, 0.02518;
-
-        top: 21.979%;
-        left: 67.767%;
-      }
-    }
-
-    /* Sweep clockwise from the bottom edge around the lower right corner. */
-    .sudio-laptop-arc {
-      mask-image: conic-gradient(
-        from 270deg at 100% 100%,
-        black calc(var(--arc-angle) - 14deg),
-        transparent var(--arc-angle)
-      );
-    }
 
     /* Keep the display glass stationary as the artwork changes. */
     &::after {
@@ -260,12 +199,50 @@
     }
   }
 
+  .sudio-laptop-screen {
+    @apply grid bg-sudio-surface;
+
+    --display-width: 60cqw;
+    --screen-x: 0.725795, -0.073923, 0.190242;
+    --screen-y: -0.24872, 0.977872, 0.042106;
+
+    top: 14.4612%;
+    left: 43.4684%;
+
+    @variant md {
+      --display-width: 40cqw;
+      --screen-x: 0.74897, -0.07548, 0.17945;
+      --screen-y: -0.3032, 0.94752, 0.02488;
+
+      top: 17.367%;
+      left: 53.23%;
+    }
+
+    @variant lg {
+      --display-width: 28cqw;
+      --screen-x: 0.73429, -0.07409, 0.18005;
+      --screen-y: -0.2974, 0.92828, 0.02518;
+
+      top: 21.979%;
+      left: 67.767%;
+    }
+
+    /* Sweep clockwise from the bottom edge around the lower right corner. */
+    .sudio-laptop-arc {
+      mask-image: conic-gradient(
+        from 270deg at 100% 100%,
+        black calc(var(--arc-angle) - 14deg),
+        transparent var(--arc-angle)
+      );
+    }
+  }
+
   .sudio-services {
-    @apply mt-16 mb-10 grid md:mt-32 md:mb-0 md:grid-cols-2 md:gap-x-4 md:gap-y-4 lg:mt-28 lg:-mb-2.5 lg:flex lg:flex-wrap lg:justify-between;
+    @apply mt-16 grid md:mt-32 md:grid-cols-2 md:gap-x-4 md:gap-y-4 lg:mt-28 lg:flex lg:flex-wrap lg:justify-between;
   }
 
   .sudio-columns {
-    @apply grid items-start gap-6 md:gap-10 lg:-mt-5.25 lg:gap-x-4 lg:gap-y-11;
+    @apply grid items-start gap-6 md:gap-10 lg:gap-x-4 lg:gap-y-11;
 
     @variant lg {
       grid-template-columns: minmax(0, 1fr) var(--spacing-sudio-faq-list);
@@ -291,7 +268,7 @@
   }
 
   .sudio-contact {
-    @apply grid items-start gap-6 md:gap-x-8 md:gap-y-10 lg:-mb-4 lg:gap-y-5;
+    @apply grid items-start gap-6 md:gap-x-8 md:gap-y-10 lg:gap-y-5;
 
     @variant md {
       grid-template-columns: minmax(0, 1fr) minmax(16rem, 38%);
@@ -340,6 +317,6 @@
   }
 
   .sudio-phone {
-    @apply mx-auto mt-3 w-full max-w-59 md:mt-4 md:max-w-63 lg:absolute lg:top-89.75 lg:-right-3 lg:mt-0 lg:max-w-122;
+    @apply mx-auto mt-3 w-full max-w-59 md:mt-4 md:max-w-63 lg:mr-0 lg:-ml-8 lg:mt-0 lg:w-122 lg:max-w-none;
   }
 }

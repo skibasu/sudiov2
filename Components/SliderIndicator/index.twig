@@ -1,11 +1,16 @@
 {% set total = count|default(3) %}
-<span class="flex w-sudio-slider-rail flex-col items-center {{ gallery|default(false) ? 'sudio-track' : 'min-h-sudio-slider-height gap-3 py-2' }}"
-      role="img" aria-label="Pozycja {{ position|e }} z {{ total|e }}">
-  {% for index in 1..total %}
-    {% if gallery|default(false) %}
-      <span class="rounded-full {{ index == position ? 'sudio-current-dot border-solid' : '' }}"></span>
-    {% else %}
+{% if gallery|default(false) %}
+  <div class="sudio-track flex min-w-0 flex-wrap justify-center">
+    {% for index in 1..total %}
+      <button type="button" aria-label="Pokaż projekt {{ index|e }} z {{ total|e }}" aria-pressed="{{ index == position ? 'true' : 'false' }}"
+              class="grid h-11 w-9 cursor-pointer place-items-center rounded-full border-0 bg-transparent p-0"></button>
+    {% endfor %}
+  </div>
+{% else %}
+  <span class="flex min-h-sudio-slider-height w-sudio-slider-rail flex-col items-center gap-3 py-2"
+        role="img" aria-label="Pozycja {{ position|e }} z {{ total|e }}">
+    {% for index in 1..total %}
       <span class="size-sudio-slider-dot rounded-full {{ index == position ? 'border-sudio-focus border-solid border-sudio-text bg-sudio-accent' : 'bg-sudio-text-muted' }}"></span>
-    {% endif %}
-  {% endfor %}
-</span>
+    {% endfor %}
+  </span>
+{% endif %}

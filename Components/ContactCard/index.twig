@@ -1,11 +1,16 @@
-<div class="flex w-sudio-contact-card max-w-full items-center gap-4 lg:gap-5">
+{% set classes = 'flex w-sudio-contact-card max-w-full items-center gap-4 lg:gap-5' %}
+{% if href|default('') %}
+  <a href="{{ href|e('esc_url') }}" class="{{ classes }} no-underline hover:underline">
+{% else %}
+  <div class="{{ classes }}">
+{% endif %}
   {% if icon in ['email', 'phone', 'location'] %}
     <span aria-hidden="true" class="size-sudio-icon-md shrink-0">
       {% include 'assets/images/icons/' ~ icon ~ '.svg' only %}
     </span>
   {% endif %}
-  <div class="flex min-w-0 flex-1 flex-col gap-1 wrap-anywhere">
+  <span class="flex min-w-0 flex-1 flex-col gap-1 wrap-anywhere">
     <span class="text-sudio-caption">{{ label|e }}</span>
     <span class="text-sudio-h3">{{ value|e }}</span>
-  </div>
-</div>
+  </span>
+{% if href|default('') %}</a>{% else %}</div>{% endif %}

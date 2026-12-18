@@ -13,72 +13,204 @@
     }
   }
 
-  .sudio-project {
-    @apply mt-6 grid items-start gap-4 md:mt-10 md:gap-5 lg:-mb-10 lg:gap-y-4;
+  .sudio-gallery {
+    @apply mt-6 grid min-w-0 items-start gap-x-5 gap-y-2 md:mt-10;
 
-    @variant md {
-      grid-template-columns: minmax(0, 1fr) auto;
-
-      & > :first-child {
-        @apply col-span-full;
-      }
-    }
+    grid-template-columns: minmax(0, 1fr);
 
     @variant lg {
       grid-template-columns: var(--spacing-sudio-project-card) 1fr var(
           --spacing-sudio-project-preview
         );
       grid-template-rows: auto auto 1fr;
-
-      & > :first-child {
-        @apply col-span-1;
-      }
-
-      & + & {
-        @apply mt-20;
-      }
     }
+  }
+
+  .sudio-project {
+    @apply contents;
+  }
+
+  .sudio-project-copy {
+    @apply col-start-1 row-start-2 min-w-0;
+  }
+
+  .sudio-preview,
+  .sudio-viewport {
+    @apply w-full overflow-hidden rounded-sudio-16 aspect-sudio-project;
+  }
+
+  :where(.sudio-project) > .sudio-preview,
+  .sudio-slider {
+    @apply col-span-full row-start-3 mt-2 min-w-0 md:mt-3 lg:col-span-1 lg:mt-0 lg:col-start-3 lg:row-span-3 lg:row-start-1 lg:self-center;
   }
 
   .sudio-preview {
-    @apply md:col-span-full lg:col-span-1 lg:col-start-3 lg:row-span-3 lg:row-start-1 lg:py-17;
+    @apply grid place-items-center bg-sudio-canvas;
+
+    grid-template-rows: minmax(0, 1fr);
   }
 
-  .sudio-controls {
-    @apply flex items-center justify-between py-8.5 md:col-start-2 md:row-start-3 md:gap-3 md:pt-10 md:pb-0 lg:row-span-3 lg:row-start-1 lg:flex-col lg:self-center lg:gap-2 lg:p-0;
+  .sudio-viewport img,
+  .sudio-gallery[data-carousel] .sudio-project-copy {
+    --travel: 32%;
+    --shift: calc(var(--slide-offset, 0) * var(--travel));
+
+    transform: translateY(calc(var(--track, 0%) + var(--shift)));
   }
 
-  .sudio-description {
-    @apply md:col-start-1 md:row-start-3 lg:row-start-2 lg:max-w-111;
+  .sudio-gallery[data-carousel] .sudio-project-copy:not(:focus-within) {
+    clip-path: inset(
+      clamp(0%, calc(-1 * var(--shift)), var(--travel)) 0
+        clamp(0%, var(--shift), var(--travel))
+    );
   }
 
-  .sudio-arrow {
-    background-image: url('./images/ui/project-back.svg');
+  .sudio-gallery[data-carousel] .sudio-project {
+    @apply col-start-1 row-start-2 grid min-w-0 self-stretch overflow-clip;
 
-    @variant lg {
-      background-image: url('./images/ui/project-up.svg');
+    &[inert] {
+      @apply pointer-events-none motion-reduce:invisible;
+    }
+
+    .sudio-project-copy {
+      @apply row-start-1;
+
+      /* Tie the fade to the track so it reverses with a drag. */
+      --visibility: clamp(0, 1 - abs(var(--slide-offset, 0)), 1);
+
+      opacity: calc(
+        var(--visibility) * var(--visibility) * (3 - 2 * var(--visibility))
+      );
+
+      /* Mirror the image track using the tallest project's height. */
+      --track: calc(
+        -1 * var(--slide-offset, 0) * (100% + var(--spacing-sudio-slide-gap))
+      );
     }
   }
 
-  .sudio-track {
-    @apply relative min-h-54 justify-evenly gap-4;
+  .sudio-gallery:not([data-carousel]):has(article + article) {
+    @apply block;
 
+    .sudio-counter {
+      @apply hidden;
+    }
+
+    .sudio-project {
+      @apply mb-10 grid gap-4;
+    }
+
+    .sudio-project > * {
+      @apply col-auto row-auto;
+    }
+  }
+
+  .sudio-gallery[data-carousel] .sudio-project:focus-within {
+    overflow-clip-margin: 0.375rem;
+  }
+
+  .sudio-viewport {
+    @apply relative cursor-grab select-none active:cursor-grabbing;
+
+    touch-action: pan-x pinch-zoom;
+
+    & > div {
+      @apply absolute inset-0 flex flex-col;
+    }
+
+    .sudio-preview {
+      @apply relative grid h-full flex-none rounded-none bg-transparent;
+    }
+
+    img {
+      @apply pointer-events-none grayscale-0 motion-safe:duration-300 motion-safe:ease-in-out;
+
+      transition-property: filter;
+    }
+
+    .sudio-preview[aria-hidden='true'] img {
+      @apply grayscale;
+    }
+  }
+
+  .sudio-slider {
+    @apply hidden gap-2 md:gap-3;
+  }
+
+  .sudio-controls {
+    @apply flex items-center justify-center gap-2 md:gap-4;
+  }
+
+  .sudio-description {
+    @apply mt-4 md:mt-5 lg:mt-4 lg:max-w-111;
+  }
+
+  .sudio-gallery[data-carousel] .sudio-slider {
+    @apply grid;
+  }
+
+  .sudio-track button {
     &::before {
-      @apply absolute inset-y-0 -z-10 w-sudio-rule bg-sudio-slider-track;
+      @apply h-1.5 w-1.5 rounded-full bg-sudio-project-category motion-safe:transition-all motion-safe:duration-300;
 
       content: '';
     }
 
-    span {
-      @apply size-4 bg-sudio-slider-muted;
+    &:hover::before {
+      @apply bg-sudio-slider-ink;
     }
 
-    .sudio-current-dot {
-      @apply border-sudio-emphasis border-sudio-slider-ring bg-sudio-slider-ink size-6;
+    &[aria-pressed='true']::before {
+      @apply w-6 bg-sudio-accent inset-ring-[0.0625rem] inset-ring-sudio-slider-ink;
     }
   }
 
   .sudio-project-desk {
-    @apply mx-auto mt-4 w-full max-w-87.5 md:col-span-full md:mt-5 md:max-w-105 lg:col-span-1 lg:col-start-1 lg:row-start-3 lg:mt-6 lg:-mb-7 lg:-ml-8 lg:max-w-111;
+    @apply pointer-events-none relative isolate col-start-1 row-start-3 mt-8 -ml-8 hidden w-full max-w-111 lg:block;
+
+    container-type: inline-size;
+  }
+
+  /* Calibrated to the inner edges of the three displays in projects.webp. */
+  .sudio-device {
+    @apply bg-sudio-slider-ink;
+
+    -webkit-box-reflect: below var(--reflection-gap)
+      linear-gradient(transparent 78%, rgb(0 0 0 / 15%) 96%, transparent);
+
+    &[data-device='laptop'] {
+      --display-width: 34.0952cqw;
+      --screen-x: 1.003438, 0.0014, -0.002597;
+      --screen-y: 0, 1.006757, -0.001568;
+      --reflection-gap: 46%;
+
+      top: 21.3198%;
+      left: 32.8095%;
+      aspect-ratio: 1280 / 686;
+    }
+
+    &[data-device='tablet'] {
+      --display-width: 12.1905cqw;
+      --screen-x: 0.981415, 0.030479, 0.02468;
+      --screen-y: -0.069493, 0.991428, -0.002793;
+      --reflection-gap: 15%;
+
+      top: 29.6108%;
+      left: 72.8571%;
+      aspect-ratio: 768 / 1040;
+      border-radius: 4% / 3%;
+    }
+
+    &[data-device='mobile'] {
+      --display-width: 6.0952cqw;
+      --screen-x: 0.991468, -0.041114, -0.012025;
+      --screen-y: 0.073925, 0.979694, 0.004774;
+      --reflection-gap: 24%;
+
+      top: 37.225%;
+      left: 20.5238%;
+      aspect-ratio: 390 / 808;
+      border-radius: 8% / 4%;
+    }
   }
 }

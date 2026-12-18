@@ -3,9 +3,7 @@
 </header>
 <div class="sudio-hero">
   <h1 class="m-0 text-balance text-sudio-h1 lg:whitespace-pre-line">{{ title|e }}</h1>
-  {% if image or desktopImage %}
-    {% include 'Components/Home/_laptop.twig' %}
-  {% endif %}
+  {% include 'Components/Home/_laptop.twig' %}
   <div class="flex flex-col gap-6 lg:gap-7">
     {% if subtitle %}
       <p class="m-0 text-sudio-body">{{ subtitle|e }}</p>

@@ -1,0 +1,12 @@
+{% if project.description or (project.buttonLabel and project.url) %}
+  <div class="sudio-description">
+    {% if project.description %}
+      <p class="m-0 text-sudio-body text-sudio-project-text">{{ project.description|e }}</p>
+    {% endif %}
+    {% if project.buttonLabel and project.url %}
+      <div class="mt-5 lg:mt-6">
+        {% include 'Components/Button/index.twig' with {label: project.buttonLabel, href: project.url} only %}
+      </div>
+    {% endif %}
+  </div>
+{% endif %}

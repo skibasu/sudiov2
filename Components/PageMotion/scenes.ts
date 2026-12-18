@@ -35,9 +35,19 @@ export function scenes(host: HTMLElement, sections: HTMLElement[]) {
     width = innerWidth
     unit = rem()
     viewport = innerHeight
-    bounds = sections.map((section) => {
+    // The desktop header scales with the artwork, but section spacing stays fixed.
+    const clearance = header.element.getBoundingClientRect().height + unit
+    bounds = sections.map((section, index) => {
       const rect = section.getBoundingClientRect()
-      return { top: rect.top + scrollY, height: rect.height }
+      const frame = section.querySelector('.sudio-frame')!
+      const gap = frame.getBoundingClientRect().top - rect.top
+      const margin = index ? Math.max(0, clearance - gap) : 0
+      section.style.scrollMarginTop = margin / unit + 'rem'
+      return { top: rect.top + scrollY - margin, height: rect.height }
+    })
+    bounds.forEach((bound, index) => {
+      const next = bounds[index + 1]
+      if (next) bound.height = next.top - bound.top
     })
     backgrounds.panels.forEach((panel) =>
       panel.style.removeProperty('--overflow')
@@ -56,9 +66,11 @@ export function scenes(host: HTMLElement, sections: HTMLElement[]) {
     }
     let active = 0
     bounds.forEach(({ top, height }, index) => {
-      // Anchor scrolling rounds to whole coordinates while CSS zoom leaves fractional edges.
-      const entered = clamp((y + viewport - Math.round(top)) / viewport)
-      const exited = clamp((y + viewport - Math.round(top + height)) / viewport)
+      // Short sections crossfade over their own height so each anchor shows its artwork.
+      const entry = Math.min(viewport, bounds[index - 1]?.height ?? viewport)
+      const exit = Math.min(viewport, height)
+      const entered = clamp(1 + (y - Math.round(top)) / entry)
+      const exited = clamp(1 + (y - Math.round(top + height)) / exit)
       const travel = exited - (1 - entered)
       if (entered >= 0.5) active = index
       // A shared curve stays intact as the two local backgrounds fade.
@@ -125,9 +137,10 @@ export function scenes(host: HTMLElement, sections: HTMLElement[]) {
       lenis.destroy()
       header.destroy()
       backgrounds.destroy()
-      sections.forEach((section) =>
+      sections.forEach((section) => {
         section.style.removeProperty('--continuation-shift')
-      )
+        section.style.removeProperty('scroll-margin-top')
+      })
     }
   }
 }

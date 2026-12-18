@@ -1,47 +1,47 @@
 {% include 'templates/_heading.twig' with {title: title, subtitle: subtitle, split: true} only %}
-{% for project in projects %}
-  {% set counter = '%02d / %02d'|format(loop.index, loop.length) %}
-  <article class="sudio-project">
-    <div>
-      <p class="m-0 mb-2 hidden text-sudio-strong lg:block">{{ counter|e }}</p>
-      <h3 class="m-0 text-sudio-h2 text-sudio-project-title">
-        {% if project.url %}
-          <a class="no-underline hover:underline" href="{{ project.url|e('esc_url') }}">{{ project.title|e }}</a>
-        {% else %}
-          {{ project.title|e }}
-        {% endif %}
-      </h3>
-      {% if project.category %}
-        <p class="m-0 mt-1 text-sudio-label text-sudio-project-category">{{ project.category|e }}</p>
-      {% endif %}
-    </div>
-    {% if project.image %}
-      <div class="sudio-preview">
-        {% include 'templates/_image.twig' with {image: project.image, class: 'w-full rounded-sudio-16 lg:rounded-none', sizes: '(min-width: 67.5rem) 48vw, 100vw'} only %}
-      </div>
-    {% endif %}
-    <div class="sudio-controls">
-      {% include 'Components/Projects/_arrow.twig' with {next: false} only %}
-      <span class="rounded-sudio-999 bg-sudio-active px-3 py-1 text-sudio-label lg:hidden">{{ counter|e }}</span>
-      <div class="hidden lg:block">
-        {% include 'Components/SliderIndicator/index.twig' with {position: loop.index, count: loop.length, gallery: true} only %}
-      </div>
-      {% include 'Components/Projects/_arrow.twig' with {next: true} only %}
-    </div>
-    <div class="sudio-description">
-      {% if project.description %}
-        <p class="m-0 text-sudio-body text-sudio-project-text">{{ project.description|e }}</p>
-      {% endif %}
-      {% if project.tags %}
-        <div class="mt-3 flex flex-wrap gap-2 lg:mt-6 lg:gap-3">
-          {% for tag in project.tags %}
-            {% include 'Components/ProjectTag/index.twig' with tag only %}
-          {% endfor %}
+{% if projects %}
+  <flynt-component name="Projects" class="sudio-gallery" role="region" aria-label="{{ title|e('html_attr') }}">
+    <p class="sudio-counter m-0 flex gap-2 tracking-[0.125rem] overflow-hidden text-sudio-label text-sudio-project-category tabular-nums" aria-hidden="true">
+      <span class="flex">
+        {% for digit in 1..max(2, projects|length|length) %}
+          <span class="grid" data-digit>
+            <span class="col-start-1 row-start-1">{{ loop.last ? '1' : '0' }}</span>
+            <span class="col-start-1 row-start-1"></span>
+          </span>
+        {% endfor %}
+      </span>
+      <span>/</span>
+      <span>{{ '%02d'|format(projects|length) }}</span>
+    </p>
+    {% for project in projects %}
+      <article class="sudio-project">
+        <div class="sudio-project-copy">
+          <h3 class="m-0 text-sudio-h2 text-sudio-project-title">
+            {{ project.title|e }}
+          </h3>
+          {% if project.category %}
+            <p class="m-0 mt-1 text-sudio-label text-sudio-project-category">{{ project.category|e }}</p>
+          {% endif %}
+          {% include 'Components/Projects/_description.twig' with {project: project} only %}
         </div>
-      {% endif %}
-    </div>
-    {% if loop.last %}
-      {% include 'templates/_image.twig' with {image: deskImage, class: 'sudio-project-desk', sizes: '(min-width: 67.5rem) 31vw, 26rem'} only %}
+        <div class="sudio-preview">
+          {% if project.image %}
+            {% include 'templates/_image.twig' with {image: project.image, class: 'size-full object-cover object-top', sizes: '(min-width: 67.5rem) 48vw, 100vw'} only %}
+          {% else %}
+            <span class="text-sudio-h2">{{ project.title|e }}</span>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+    {% if projects|length > 1 %}
+      <div class="sudio-slider">
+        <div class="sudio-controls" role="group" aria-label="Wybór realizacji">
+          {% include 'Components/Projects/_arrow.twig' with {next: false} only %}
+          {% include 'Components/SliderIndicator/index.twig' with {position: 1, count: projects|length, gallery: true} only %}
+          {% include 'Components/Projects/_arrow.twig' with {next: true} only %}
+        </div>
+      </div>
     {% endif %}
-  </article>
-{% endfor %}
+    {% include 'Components/Projects/_desk.twig' with {desk: desk, projects: projects} only %}
+  </flynt-component>
+{% endif %}

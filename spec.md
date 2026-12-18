@@ -26,10 +26,12 @@ Kolejność w tabeli odpowiada prezentacji projektu. Menu i kolejność sekcji w
 ### Ustalenia dla etapu 3
 
 - W HTML z serwera nagłówek z logo i nawigacją występuje raz w Home, w normalnym przepływie strony. Jego ruch po uruchomieniu etapu 4 opisuje [sekcja o animacjach](#animacje-i-slider). Na telefonie i tablecie widać logo, a linki menu są dostępne po przejściu do nich klawiaturą.
-- W Home poniżej `46.5rem` laptop wypełnia szerokość między bocznymi paddingami sekcji. Puste pole Mobile Image korzysta z `sudio-laptop-m.webp` (960 × 585). Telefon, tablet i desktop mają osobne ustawienia perspektywy dla animacji ekranu. Po zmianie kadru należy dopasować cztery narożniki wyświetlacza.
+- W Home poniżej `46.5rem` laptop wypełnia szerokość między bocznymi paddingami sekcji. Grafiki Home (`home-mobile.webp`, `home-tablet.webp`, `home-desktop.webp`) i stolik Realizacji (`projects.webp`) są stałymi plikami w `assets/bgr/`. Nie mają pól w ACF i nie podlegają importowi do biblioteki mediów. Telefon, tablet i desktop mają osobne ustawienia perspektywy dla animacji ekranu. Po zmianie kadru należy dopasować cztery narożniki wyświetlacza.
 - Home korzysta na wszystkich ekranach z jednego pola Title z tekstem „Dobrze zaprojektowane. Solidnie zbudowane.”. Na wąskim telefonie dopasowujemy rozmiar, aby zachować całe wyrazy.
-- Realizacje pokazują projekty w kolejności z ACF. Licznik i liczba punktów wynikają z liczby wierszy. Przy jednym projekcie pokazujemy `01 / 01`. Strzałki pozostają nieaktywne do etapu 5.
-- Kontakt obejmuje wyłącznie HTML i CSS. Pola mają edytowalne etykiety i podpowiedzi. Przycisk pozostaje nieaktywny. Wysyłka, walidacja i komunikaty po wysłaniu czekają na osobny etap.
+- Realizacje pokazują projekty w kolejności z ACF. Licznik i liczba punktów wynikają z liczby wierszy. Przy jednym projekcie pokazujemy `01 / 01`. Przy jednym projekcie ukrywamy sterowanie.
+- Odstęp między sekcjami wynosi `4rem` na telefonie, `6rem` na tablecie i `7rem` na desktopie.
+- Przyciski po najechaniu zachowują kolor tła. Przesuwa się po nich refleks światła.
+- W sekcji Kontakt numer telefonu i ikona tworzą jeden link `tel:`. Pola mają edytowalne etykiety i podpowiedzi. Przycisk pozostaje nieaktywny. Wysyłka, walidacja i komunikaty po wysłaniu czekają na osobny etap.
 
 ## Fundament dostępny w motywie
 
@@ -97,14 +99,14 @@ Home, Realizacje, Oferta, FAQ i Kontakt są sekcjami jednej strony WordPress. Me
 
 Pola ACF definiujemy w PHP w motywie. Na nowej instalacji administrator wybiera w kokpicie „Set Up Sudio”. Motyw ustawia stronę główną, uzupełnia dane początkowe z `config/front-page.php` i tworzy menu, jeśli lokalizacja menu głównego jest wolna. Odbiorcę formularza administrator wpisuje osobno w General Settings → Contact.
 
-Po konfiguracji strony w kokpicie WordPress wybieramy jednorazowo „Import Sudio Images”. Motyw kopiuje grafiki WebP z `assets/images/screens/` do biblioteki mediów i uzupełnia puste pola ilustracji. Podgląd Studio Wood Yo przypisujemy tylko wtedy, gdy jest to pierwszy projekt. Kolejne edycje, również usunięcie obrazu, pozostają w gestii administratora. Tła dekoracyjne pochodzą z `assets/images/backgrounds/` i są dobierane przez CSS.
+Po konfiguracji strony w kokpicie WordPress wybieramy jednorazowo „Import Sudio Images”. Motyw kopiuje grafiki WebP z `assets/images/screens/` do biblioteki mediów i uzupełnia puste pola ilustracji. Podglądy Studio Wood Yo, Ace of Wheels i BioEnergetyki dopasowujemy po nazwach projektów niezależnie od kolejności wierszy. Kolejne edycje, również usunięcie obrazu, pozostają w gestii administratora. Tła dekoracyjne pochodzą z `assets/images/backgrounds/` i są dobierane przez CSS.
 
 Panel obsługuje jeden użytkownik z rolą Administrator. Edytuje treść i ustawienia kontaktowe. Każda z pięciu sekcji występuje dokładnie raz. Home ma stałą pierwszą pozycję. Administrator może zmieniać kolejność czterech pozostałych sekcji w ACF Flexible Content. Kolejność linków ustala osobno w menu WordPress. Przesunięcie FAQ przed Ofertę zmienia kolejność przewijania i przejść między sekcjami, a linki zachowują kolejność zapisaną w menu. Bezpośrednie wejście przez kotwicę, np. `/#kontakt`, kończy się w odpowiedniej sekcji także po zmianie jej pozycji.
 
 | Miejsce edycji w panelu | Przykładowe pola |
 | --- | --- |
-| Home | Title, Subtitle, Button, Secondary Button, Mobile Image, Tablet Image, Desktop Image, Services. |
-| Projects | Title, Subtitle, Desk Image, Projects (Project Name, Description, Image, Project URL). |
+| Home | Title, Subtitle, Button, Secondary Button, Services. |
+| Projects | Title, Subtitle, Projects (Project Name, Category, Description, Main Image, Laptop Screenshot, Tablet Screenshot, Mobile Screenshot, Button Label, Button URL). |
 | Offer | Title, Subtitle, Image, Project Steps (Step Title, Description, Highlight Step). |
 | FAQ | Title, Subtitle, Button, Image, Questions and Answers (Question, Answer, Open by Default). |
 | Contact | Title, Subtitle, Image, Contact Details Heading, Form (Label, Placeholder, Button Label, Success Message, Error Message). |
@@ -151,7 +153,19 @@ Nagłówek wyjeżdża razem z Home. Wraca od góry, gdy do końca Home zostaje 8
 
 Kliknięcie linku w menu lub logo uruchamia falę, pod którą ustawiamy docelową sekcję. Linki CTA przewijają stronę z paralaksą tła. Przy zwykłym przewijaniu nie odtwarzamy fali. Shader WebGL działa tylko podczas przejścia. Przy braku WebGL działa eliptyczna maska CSS. Bez JS i przy ograniczonym ruchu zostają pierwotny nagłówek, statyczne tła i zwykłe kotwice.
 
-Slider Realizacji ma być autorski. W katalogu prezentujemy jego zaprojektowane kontrolki. Technologię i szczegóły interakcji ustalimy po ukończeniu UI/UX.
+### Slider Realizacji
+
+Embla Carousel 8.6 steruje pionową pętlą bez automatycznej zmiany slajdów. Zmiana projektu następuje po użyciu strzałek, wybraniu punktu lub przeciągnięciu obrazu w pionie. Na kontrolkach działają też klawisze strzałek, Home i End. Kółko myszy oraz przewijanie gładzikiem zawsze przewijają stronę. Na ekranach dotykowych pionowy gest na obrazie zmienia projekt, a poza nim przewija stronę.
+
+Wzorcem ruchu jest [Embla Parallax](https://codesandbox.io/p/sandbox/ndsz7d?file=%2Findex.html) z osią zmienioną na pionową. Po zakończeniu przeciągania slider wyrównuje kadr do wybranego projektu. Obraz przesuwa się w masce wyłącznie w osi Y, przeciwnie do ruchu ramki. Przesunięcie wynosi 32% wysokości obrazu na jedną pozycję slajdu i zmienia się liniowo z postępem Embli. Skala obrazu pozostaje stała podczas przeciągania, przejść i najechania kursorem.
+
+Nazwa, kategoria, opis i przycisk tworzą jeden pionowy slajd tekstowy. Slajd tekstowy i obraz korzystają z tej samej pozycji Embli i paralaksy 32%, również przy przeciąganiu i przejściu przez koniec pętli. Na telefonie i tablecie cały blok znajduje się nad kadrem, na desktopie po jego lewej stronie. Wspólna komórka siatki przyjmuje wysokość najwyższego bloku. Opis płynnie zanika przy wyjeździe i pojawia się przy wjeździe zgodnie z pozycją slajdu. Zmieniające się cyfry licznika przesuwają się z dołu do góry przez 0,65 s z łagodnym przyspieszeniem i wyhamowaniem (`sine.inOut`). Licznik i aktywny punkt odpowiadają wybranemu projektowi. Stolik jest widoczny tylko w układzie dwukolumnowym. Stolik i tło sekcji pozostają na miejscu. Obrazy stykają się bez odstępu. Tylko zewnętrzny kadr ma zaokrąglone narożniki o promieniu `1rem`. Odstęp między slajdami tekstowymi wynosi `1.125rem`. Na wszystkich szerokościach widoczny jest jeden pełny kadr bez wygaszania krawędzi. Pod nim znajduje się poziomy rząd strzałek i punktów. Licznik jest nad tytułem projektu.
+
+Każdy projekt ma cztery niezależne pola obrazów WebP. Main Image zasila duży slider. Na ekranach stolika wyświetlamy osobne zrzuty Laptop Screenshot (1280 × 686), Tablet Screenshot (768 × 1040) i Mobile Screenshot (390 × 808). To zalecane rozmiary. Jeśli brakuje zrzutu, odpowiednie urządzenie pokazuje obraz główny. Perspektywę i refleksy na ekranach ustawiamy tak jak w Hero. Zmiana aktywnego projektu w Embli uruchamia jednoczesne przenikanie trzech miniatur przez `0,3 s`. Przy ograniczonym ruchu zmiana jest natychmiastowa.
+
+Aktywny slajd jest kolorowy, a pozostałe są czarno-białe. Po zmianie aktywnego projektu nowy slajd odzyskuje kolor, a poprzedni równocześnie go traci. Przejście trwa `0,3 s`.
+
+Przy ograniczonym ruchu wyłączamy paralaksę i animacje tekstu, a kolor zmieniamy natychmiast. Bez JavaScriptu serwer udostępnia pełną listę projektów z linkami. Slider Realizacji jest niezależny od animacji ekranu laptopa w Home.
 
 ## Wdrożenie i weryfikacja
 
