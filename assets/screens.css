@@ -25,6 +25,13 @@
     }
   }
 
+  /* Blend the final background and its continuation into the white footer. */
+  .sudio-screen:last-child::before {
+    @apply pointer-events-none absolute inset-x-0 bottom-0 -z-1 h-20 bg-linear-to-b from-transparent to-sudio-surface;
+
+    content: '';
+  }
+
   :where(#home).sudio-screen {
     @apply bg-top;
 
@@ -310,6 +317,6 @@
   }
 
   .sudio-phone {
-    @apply mx-auto mt-3 w-full max-w-59 md:mt-4 md:max-w-63 lg:absolute lg:top-89.75 lg:-right-3 lg:mt-0 lg:max-w-122;
+    @apply mx-auto mt-3 w-full max-w-59 md:mt-4 md:max-w-63 lg:mr-0 lg:-ml-8 lg:mt-0 lg:w-122 lg:max-w-none;
   }
 }

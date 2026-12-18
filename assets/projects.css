@@ -56,14 +56,13 @@
     --shift: calc(var(--slide-offset, 0) * var(--travel));
 
     transform: translateY(calc(var(--track, 0%) + var(--shift)));
-    clip-path: inset(
-      clamp(0%, calc(-1 * var(--shift)), var(--travel)) 0
-        clamp(0%, var(--shift), var(--travel)) round var(--corner, 0)
-    );
   }
 
-  .sudio-gallery[data-carousel] .sudio-project-copy:focus-within {
-    clip-path: none;
+  .sudio-gallery[data-carousel] .sudio-project-copy:not(:focus-within) {
+    clip-path: inset(
+      clamp(0%, calc(-1 * var(--shift)), var(--travel)) 0
+        clamp(0%, var(--shift), var(--travel))
+    );
   }
 
   .sudio-gallery[data-carousel] .sudio-project {
@@ -120,13 +119,11 @@
     }
 
     .sudio-preview {
-      @apply relative mb-sudio-slide-gap grid h-full flex-none overflow-visible bg-transparent;
+      @apply relative grid h-full flex-none rounded-none bg-transparent;
     }
 
     img {
       @apply pointer-events-none grayscale-0 motion-safe:duration-300 motion-safe:ease-in-out;
-
-      --corner: var(--radius-sudio-16);
 
       transition-property: filter;
     }

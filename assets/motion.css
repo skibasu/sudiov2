@@ -132,9 +132,9 @@
     .sudio-screen {
       background: transparent;
 
-      /* Let the last anchor reach the header even on tall screens. */
+      /* Keep the last anchor and footer in view on tall screens. */
       &:last-child {
-        min-height: 100svh;
+        min-height: calc(100svh - 5rem);
       }
 
       &:focus {
