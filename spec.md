@@ -63,7 +63,9 @@ W Twig stosuj `sudio-section` dla sekcji treści i `sudio-container` dla pełnos
 
 ## Skalowanie desktopu
 
-Układ desktopowy zaczyna się od `67.5rem` (1080). Bazą jego proporcji jest szerokość `90rem` (1440 przy bazie 16). Dla Home i Realizacji ramka ma 1440 × 716. Od 1080 do 4K pełnoekranowe tło skaluje się względem całej ramki: szerokość okna / 1440. Dla treści współczynnik to szerokość dostępna po odjęciu obu bocznych paddingów / 1360. Licznik i mianownik każdej proporcji mierzymy w tych samych jednostkach. Przy 1080 skala tła wynosi 1080/1440, a treści 1000/1360. Przy 1440 obie skale wynoszą 1. Przy szerokości 1920 tło ma skalę 1920/1440, a treść 1800/1360. Zewnętrzny padding z tabeli nakładamy raz. Na progach 1920, 2560 i 3840 dopuszczamy skok szerokości treści wynikający ze zmiany paddingu.
+Układ desktopowy zaczyna się od `67.5rem` (1080). Wzorcowa szerokość okna wynosi `90rem` (1440 przy bazie 16), a treści po odjęciu bocznych odstępów `85rem` (1360). Tła i zewnętrzne kontenery zajmują pełną szerokość. Wewnętrzne ramki treści i nawigacji są wycentrowane i mają maksymalnie `106.25rem`. Proporcje kolumn i ilustracji wynikają z ich udziału w szerokości ramki wzorcowej.
+
+Na desktopie rozmiary tekstu definiuje `sudio-fluid-type` w `assets/sudio-theme.css`. Główne nagłówki stosują `clamp(3rem, 4.7cqw, 5rem)`. Szerokość odniesienia to szerokość sekcji lub nagłówka po odjęciu bocznych odstępów. Tekst podstawowy ma od `1.0625rem` do `1.375rem`. Wysokości wierszy zależą od rozmiaru tekstu. Całe sekcje nie korzystają z CSS `zoom`. Telefon i tablet zachowują własne rozmiary typografii.
 
 Przy odbiorze porównujemy układ z Figmą przy szerokości bazowej, a powiększenie i kadrowanie na szerszych ekranach z demo. Poniżej `90rem` wymagamy czytelności, dostępnych kontrolek i braku poziomego przewijania całej strony. Testujemy granice 743/744 i 1079/1080. Skalowanie dotyczy ekranów serwisu. Plansza komponentów ma własne wymiary wzorcowe i zawija przykłady na mniejszych ekranach.
 

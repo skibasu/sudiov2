@@ -133,9 +133,13 @@
   .sudio-header-rail > flynt-component {
     @apply relative isolate flow-root;
 
-    /* Scale the content after applying the outer gutters. */
+    /* The outer section supplies the query width after gutters. */
     @variant lg {
-      zoom: tan(atan2(100cqw, var(--spacing-sudio-frame)));
+      @apply sudio-fluid-type mx-auto max-w-sudio-frame;
+
+      --spacing-sudio-faq-list: 57.35%;
+      --spacing-sudio-contact-card: 100%;
+      --spacing-sudio-icon-md: clamp(3rem, 4.7cqw, 5rem);
     }
   }
 
@@ -164,12 +168,22 @@
     }
 
     @variant lg {
-      @apply grid-cols-1;
+      @apply grid-cols-1 content-start;
+
+      /* Keep the service row below the desktop tabletop. */
+      min-height: calc(
+        min(41cqw, var(--spacing-sudio-frame) * 0.41) -
+          var(--spacing-sudio-home-nav) - 9.5rem
+      );
+
+      @variant max-xl {
+        @apply mt-6 gap-5;
+      }
     }
   }
 
   .sudio-hero-art {
-    @apply relative mt-3.5 block w-full md:col-start-2 md:row-start-2 md:mt-0 lg:pointer-events-none lg:absolute lg:-top-sudio-13 lg:-right-10 lg:-z-10 lg:w-sudio-hero-art;
+    @apply relative mt-3.5 block w-full md:col-start-2 md:row-start-2 md:mt-0 lg:pointer-events-none lg:absolute lg:top-[clamp(-0.8125rem,calc(13rem-17cqw),3rem)] lg:-right-[2.94%] lg:-z-10 lg:w-sudio-hero-art;
 
     container-type: inline-size;
   }
@@ -178,7 +192,7 @@
     @apply pointer-events-none absolute origin-top-left overflow-hidden;
 
     /* Each projection maps the slide to the four inner corners of the bezel.
-       The perspective distance equals the slide width, including desktop zoom. */
+       The perspective distance equals the slide width. */
     width: var(--display-width);
     transform: perspective(var(--display-width))
       matrix3d(var(--screen-x), 0, var(--screen-y), 0, 0, 0, 1, 0, 0, 0, 0, 1);
@@ -238,7 +252,7 @@
   }
 
   .sudio-services {
-    @apply mt-16 grid md:mt-32 md:grid-cols-2 md:gap-x-4 md:gap-y-4 lg:mt-28 lg:flex lg:flex-wrap lg:justify-between;
+    @apply mt-16 grid md:mt-32 md:grid-cols-2 md:gap-x-4 md:gap-y-4 lg:mt-28 lg:grid-cols-4 lg:gap-x-[1.96%];
   }
 
   .sudio-columns {
@@ -260,7 +274,7 @@
   }
 
   .sudio-offer-art {
-    @apply md:max-w-94 lg:mt-8 lg:-ml-11 lg:w-140 lg:max-w-none;
+    @apply md:max-w-94 lg:mt-8 lg:-ml-11 lg:w-full lg:max-w-none;
   }
 
   .sudio-aquarium {
@@ -268,7 +282,7 @@
   }
 
   .sudio-faq-art {
-    @apply md:max-w-122.5 lg:-ml-9.5 lg:w-150.5 lg:max-w-none;
+    @apply md:max-w-122.5 lg:-ml-9.5 lg:w-[106.74%] lg:max-w-none;
   }
 
   .sudio-contact {
@@ -321,7 +335,7 @@
   }
 
   .sudio-phone {
-    @apply mx-auto mt-3 w-full max-w-59 md:mt-4 md:max-w-63 lg:mr-0 lg:-ml-8 lg:mt-0 lg:w-122 lg:max-w-none;
+    @apply mx-auto mt-3 w-full max-w-59 md:mt-4 md:max-w-63 lg:mr-0 lg:-ml-8 lg:mt-0 lg:w-[calc(100%+2rem)] lg:max-w-none;
   }
 }
 
