@@ -63,17 +63,17 @@
   --spacing-sudio-section: 1.25rem;
 
   /* Screen dimensions */
-  --spacing-sudio-frame: 85rem;
+  --spacing-sudio-frame: 106.25rem;
   --spacing-sudio-home-nav: 3.125rem;
   --spacing-sudio-tablet-screen: 70.8125rem;
   --spacing-sudio-tablet-faq: 98.75rem;
-  --spacing-sudio-menu: 36.5625rem;
-  --spacing-sudio-hero-copy: 45.0625rem;
-  --spacing-sudio-hero-art: 92.375rem;
-  --spacing-sudio-project-heading: 43.5rem;
-  --spacing-sudio-project-preview: 43rem;
+  --spacing-sudio-menu: max(34rem, 43%);
+  --spacing-sudio-hero-copy: 53.015%;
+  --spacing-sudio-hero-art: 108.68%;
+  --spacing-sudio-project-heading: 51.18%;
+  --spacing-sudio-project-preview: 50.59%;
   --spacing-sudio-slide-gap: 1.125rem;
-  --spacing-sudio-contact-form: 53.25rem;
+  --spacing-sudio-contact-form: 62.65%;
   --aspect-sudio-project: 688 / 338;
   --aspect-sudio-gallery: 688 / 474;
   --aspect-sudio-screen: 1440 / 716;
@@ -104,7 +104,7 @@
   --spacing-sudio-faq-card: 52.5rem;
   --spacing-sudio-faq-list: 48.75rem;
   --spacing-sudio-contact-card: 20.375rem;
-  --spacing-sudio-project-card: 28.75rem;
+  --spacing-sudio-project-card: 33.82%;
   --spacing-sudio-tag: 2rem;
   --spacing-sudio-slider-dot: 0.75rem;
   --spacing-sudio-slider-rail: 2.25rem;
@@ -178,6 +178,33 @@
   --text-sudio-button--line-height: 1rem;
   --text-sudio-button--letter-spacing: 0.08rem;
   --text-sudio-button--font-weight: 500;
+}
+
+/* Desktop type follows the content width, with rem limits for readability. */
+@utility sudio-fluid-type {
+  --text-sudio-h1: clamp(3rem, 4.7cqw, 5rem);
+  --text-sudio-h1--line-height: 1.125;
+  --text-sudio-h1--letter-spacing: -0.02em;
+  --text-sudio-h2: clamp(1.75rem, 2.65cqw, 2.8125rem);
+  --text-sudio-h2--line-height: 1.15;
+  --text-sudio-h2--letter-spacing: -0.02em;
+  --text-sudio-h3: clamp(1.375rem, 2.06cqw, 2rem);
+  --text-sudio-h3--line-height: 1.15;
+  --text-sudio-h3--letter-spacing: -0.01em;
+  --text-sudio-subtitle: clamp(1.25rem, 1.765cqw, 1.75rem);
+  --text-sudio-subtitle--line-height: 1.35;
+  --text-sudio-body: clamp(1.0625rem, 1.47cqw, 1.375rem);
+  --text-sudio-body--line-height: 1.4;
+  --text-sudio-strong: var(--text-sudio-body);
+  --text-sudio-strong--line-height: var(--text-sudio-body--line-height);
+  --text-sudio-navigation: clamp(1.0625rem, 1.47cqw, 1.375rem);
+  --text-sudio-navigation--line-height: 1.1;
+  --text-sudio-navigation--letter-spacing: 0.1em;
+  --text-sudio-button: clamp(1rem, 1.325cqw, 1.25rem);
+  --text-sudio-button--line-height: 1.22;
+  --text-sudio-button--letter-spacing: 0.08em;
+  --text-sudio-label: clamp(0.9375rem, 1.18cqw, 1.125rem);
+  --text-sudio-label--line-height: 1.375;
 }
 
 /* Explicit component sizes on the sample board. */

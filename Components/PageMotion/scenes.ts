@@ -19,7 +19,7 @@ export function scenes(host: HTMLElement, sections: HTMLElement[]) {
   function measure() {
     unit = rem()
     viewport = innerHeight
-    // The desktop header scales with the artwork, but section spacing stays fixed.
+    // Keep the section title clear of the header at its current height.
     const clearance =
       header.element.getBoundingClientRect().height +
       unit * (desktop.matches ? 3 : 1.5)
