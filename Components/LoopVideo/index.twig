@@ -1,0 +1,8 @@
+<flynt-component name="LoopVideo" class="{{ class|e('html_attr') }} relative">
+  <div class="{{ mask|default('')|e('html_attr') }} relative">
+    <img class="w-full" src="{{ media.poster|e('esc_url') }}" width="{{ media.width|e('html_attr') }}" height="{{ media.height|e('html_attr') }}" alt="{{ alt|e('html_attr') }}" loading="lazy">
+    <video class="absolute inset-0 size-full opacity-0" data-src="{{ media.video|e('esc_url') }}" {% if media.alpha|default(false) %}data-alpha crossorigin="anonymous"{% endif %} muted playsinline loop preload="none" aria-hidden="true"></video>
+  </div>
+  <button type="button" class="absolute inset-0 cursor-pointer rounded-sudio-16 border-0 bg-transparent" hidden
+          data-play="{{ play|e('html_attr') }}" data-pause="{{ pause|e('html_attr') }}" aria-label="{{ play|e('html_attr') }}"></button>
+</flynt-component>

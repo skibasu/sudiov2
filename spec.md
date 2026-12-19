@@ -28,6 +28,8 @@ Kolejność w tabeli odpowiada prezentacji projektu. Menu i kolejność sekcji w
 - W HTML z serwera nagłówek z logo i nawigacją występuje raz w Home, w normalnym przepływie strony. Jego ruch po uruchomieniu etapu 4 opisuje [sekcja o animacjach](#animacje-i-slider). Na telefonie i tablecie widać logo, a linki menu są dostępne po przejściu do nich klawiaturą.
 - W Home poniżej `46.5rem` laptop wypełnia szerokość między bocznymi paddingami sekcji. Grafiki Home (`home-mobile.webp`, `home-tablet.webp`, `home-desktop.webp`) i stolik Realizacji (`projects.webp`) są stałymi plikami w `assets/bgr/`. Nie mają pól w ACF i nie podlegają importowi do biblioteki mediów. Telefon, tablet i desktop mają osobne ustawienia perspektywy dla animacji ekranu. Po zmianie kadru należy dopasować cztery narożniki wyświetlacza.
 - Home korzysta na wszystkich ekranach z jednego pola Title z tekstem „Dobrze zaprojektowane. Solidnie zbudowane.”. Na wąskim telefonie dopasowujemy rozmiar, aby zachować całe wyrazy.
+- W FAQ wahadło Newtona korzysta z tego samego odtwarzacza co akwarium. Przezroczysty WebM odtwarza się w dwusekundowej pętli. Jeśli przeglądarka nie obsługuje przezroczystości filmu, pozostaje widoczna pierwsza klatka WebP.
+- W Ofercie pierwsza klatka akwarium jest widoczna do rozpoczęcia odtwarzania. Film i podgląd mają wspólną maskę SVG. Ośmiosekundowa pętla działa bez dźwięku w widocznej sekcji. Kliknięcie lub klawisz Enter albo Spacja wstrzymuje i wznawia film. Przy ograniczonym ruchu film czeka na ręczne uruchomienie. Opcja „Use Static Image” przywraca obraz z biblioteki mediów.
 - Realizacje pokazują projekty w kolejności z ACF. Licznik i liczba punktów wynikają z liczby wierszy. Przy jednym projekcie pokazujemy `01 / 01`. Przy jednym projekcie ukrywamy sterowanie.
 - Odstęp między sekcjami wynosi `4rem` na telefonie, `6rem` na tablecie i `7rem` na desktopie.
 - Przyciski po najechaniu zachowują kolor tła. Przesuwa się po nich refleks światła.
@@ -107,8 +109,8 @@ Panel obsługuje jeden użytkownik z rolą Administrator. Edytuje treść i usta
 | --- | --- |
 | Home | Title, Subtitle, Button, Secondary Button, Services. |
 | Projects | Title, Subtitle, Projects (Project Name, Category, Description, Main Image, Laptop Screenshot, Tablet Screenshot, Mobile Screenshot, Button Label, Button URL). |
-| Offer | Title, Subtitle, Image, Project Steps (Step Title, Description, Highlight Step). |
-| FAQ | Title, Subtitle, Button, Image, Questions and Answers (Question, Answer, Open by Default). |
+| Offer | Title, Subtitle, Use Static Image, Image, Project Steps (Step Title, Description, Highlight Step). |
+| FAQ | Title, Subtitle, Button, Use Static Image, Image, Questions and Answers (Question, Answer, Open by Default). |
 | Contact | Title, Subtitle, Image, Contact Details Heading, Form (Label, Placeholder, Button Label, Success Message, Error Message). |
 | General Settings → Contact | Public Email, Phone, Location, Form Recipient. Po wdrożeniu wysyłki formularz będzie kierował wiadomości na adres z pola „Form Recipient”. Karta kontaktowa pokazuje adres z pola „Public Email”. |
 
