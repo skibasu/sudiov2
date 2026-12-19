@@ -11,7 +11,7 @@ export function navigation(
   const events = new AbortController()
   const { signal } = events
   const curtain = select(host, '.sudio-curtain')
-  const { lenis, header } = scene
+  const { header } = scene
   let transition: gsap.core.Timeline | undefined
   let effect: ReturnType<typeof wave> | undefined
 
@@ -23,7 +23,6 @@ export function navigation(
     effect = undefined
     host.removeAttribute('data-switching')
     main.inert = false
-    lenis.start()
   }
   function navigate(event: MouseEvent) {
     if (
@@ -63,18 +62,14 @@ export function navigation(
     }
     if (!header.element.contains(link)) {
       updateHistory()
-      lenis.scrollTo(section, {
-        duration: Math.min(1.7, 0.8 + (distance / innerHeight) * 0.15),
-        easing: ease.transition,
-        onComplete: focus
-      })
+      focus()
+      section.scrollIntoView({ behavior: 'smooth' })
       return
     }
 
     const state = { progress: 1 }
     effect = wave(curtain)
     effect.render(1)
-    lenis.stop()
     main.inert = true
     host.dataset.switching = ''
     transition = gsap.timeline({
@@ -108,6 +103,8 @@ export function navigation(
   main.addEventListener('click', navigate, { signal })
   header.element.addEventListener('click', navigate, { signal })
   window.addEventListener('hashchange', restore, { signal })
+  window.addEventListener('wheel', finish, { signal, passive: true })
+  window.addEventListener('touchmove', finish, { signal, passive: true })
   window.addEventListener(
     'keydown',
     (event) => {

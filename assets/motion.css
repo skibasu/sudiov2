@@ -203,7 +203,7 @@
 }
 
 @layer base {
-  /* Keep the same scrollport while Lenis pauses input for the cover. */
+  /* Keep the scrollport width stable during the intro and section transitions. */
   html:has(flynt-component[name='PageMotion']) {
     overflow-y: scroll;
     scrollbar-gutter: stable;

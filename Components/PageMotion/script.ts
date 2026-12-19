@@ -33,7 +33,6 @@ export default function init(host: HTMLElement) {
       host.removeAttribute('data-entering')
       main.inert = false
       scene.header.element.inert = false
-      scene.lenis.start()
     }
     function finish() {
       if (events.signal.aborted) return
@@ -63,7 +62,6 @@ export default function init(host: HTMLElement) {
     host.dataset.entering = ''
     main.inert = true
     scene.header.element.inert = true
-    scene.lenis.stop()
     scene.jump(target)
     const { signal } = events
     const timeout = window.setTimeout(finish, 10000)
