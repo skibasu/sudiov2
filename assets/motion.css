@@ -69,9 +69,23 @@
 
       @apply bg-sudio-surface;
     }
+  }
 
-    a[aria-current='location'] {
-      @apply bg-sudio-active;
+  .sudio-nav-link::after {
+    @apply pointer-events-none absolute inset-x-3 bottom-0.5 h-[0.1875rem] origin-left scale-x-0 rounded-full bg-sudio-accent motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out;
+
+    content: '';
+  }
+
+  .sudio-nav-link[aria-current]::after {
+    @apply scale-x-40;
+  }
+
+  .sudio-nav-link {
+    @apply hover:after:scale-x-100 focus-visible:after:scale-x-100 active:after:scale-x-100;
+
+    &.is-hover::after {
+      @apply scale-x-100;
     }
   }
 
@@ -94,7 +108,8 @@
       @apply block;
     }
 
-    &.is-arriving .sudio-header-rail {
+    &.is-arriving .sudio-header-rail,
+    &[data-switching] .sudio-header-rail {
       @apply z-40;
     }
   }
@@ -154,7 +169,6 @@
   }
 
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .sudio-header-rail li a,
     .sudio-button {
       @apply relative isolate overflow-hidden;
 
@@ -188,11 +202,10 @@
   }
 }
 
-@layer utilities {
-  html:has(
-    flynt-component[name='PageMotion']:is([data-entering], [data-switching])
-  ) {
-    overflow: hidden;
+@layer base {
+  /* Keep the scrollport width stable during the intro and section transitions. */
+  html:has(flynt-component[name='PageMotion']) {
+    overflow-y: scroll;
     scrollbar-gutter: stable;
   }
 }

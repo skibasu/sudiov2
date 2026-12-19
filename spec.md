@@ -31,7 +31,7 @@ Kolejność w tabeli odpowiada prezentacji projektu. Menu i kolejność sekcji w
 - W FAQ wahadło Newtona korzysta z tego samego odtwarzacza co akwarium. Przezroczysty WebM odtwarza się w dwusekundowej pętli. Jeśli przeglądarka nie obsługuje przezroczystości filmu, pozostaje widoczna pierwsza klatka WebP.
 - W Ofercie pierwsza klatka akwarium jest widoczna do rozpoczęcia odtwarzania. Film i podgląd mają wspólną maskę SVG. Ośmiosekundowa pętla działa bez dźwięku w widocznej sekcji. Kliknięcie lub klawisz Enter albo Spacja wstrzymuje i wznawia film. Przy ograniczonym ruchu film czeka na ręczne uruchomienie. Filmy i ich podglądy pochodzą z `assets/videos/`. Spośród ilustracji stolików tylko obraz w Kontakcie jest edytowalny w ACF.
 - Realizacje pokazują projekty w kolejności z ACF. Licznik i liczba punktów wynikają z liczby wierszy. Przy jednym projekcie pokazujemy `01 / 01`. Przy jednym projekcie ukrywamy sterowanie.
-- Odstęp między sekcjami wynosi `4rem` na telefonie, `6rem` na tablecie i `7rem` na desktopie.
+- Górny odstęp sekcji poza Home wynosi `5rem` na telefonie, `7.5rem` na tablecie i `9rem` na desktopie.
 - Przyciski po najechaniu zachowują kolor tła. Przesuwa się po nich refleks światła.
 - W sekcji Kontakt numer telefonu i ikona tworzą jeden link `tel:`. Pola mają edytowalne etykiety i podpowiedzi. Przycisk pozostaje nieaktywny. Wysyłka, walidacja i komunikaty po wysłaniu czekają na osobny etap.
 
@@ -133,7 +133,7 @@ W edytorze strony głównej panel Search Appearance udostępnia pola SEO Title i
 
 Po konfiguracji `front-page.php` renderuje pięć sekcji przez `templates/front-page.twig`. Przed konfiguracją lub przy niekompletnym zestawie sekcji motyw wyświetla statyczne Intro z `templates/intro.twig` według ramki `1:693`. Pośrodku białego ekranu znajduje się znak z warstwy `3:913`, zapisany w `assets/images/sudio-intro.svg` i dołączany bezpośrednio do HTML przez Twig.
 
-Wzorzec ruchu stanowi `sudio-demo.zip`. Komponent `PageMotion` steruje osią czasu GSAP, podziałem H1 przez SplitText, krzywymi CustomEase, pomiarami ScrollTrigger i przewijaniem Lenis. Parametry ruchu znajdują się w `Components/PageMotion/motion.ts`.
+Wzorzec ruchu stanowi `sudio-demo.zip`. Komponent `PageMotion` steruje osią czasu GSAP, podziałem H1 przez SplitText, krzywymi CustomEase i pomiarami sekcji przez ResizeObserver. Parametry ruchu znajdują się w `Components/PageMotion/motion.ts`.
 
 Loader SVG pokazujemy w środowisku roboczym przy każdym odświeżeniu. Na produkcji pokazujemy go przy pierwszej wizycie i przy ponownym pobieraniu dokumentu lub kluczowych zasobów z serwera. Korzystamy z informacji o transferze przeglądarki i gotowości obrazów i fontów. Przy pełnym odczycie z pamięci podręcznej po pierwszej wizycie oraz przy powrocie z historii pomijamy sekwencję wejścia. Zmiana kotwicy w otwartym dokumencie nie uruchamia loadera.
 
@@ -147,13 +147,13 @@ Postęp zależy od gotowości fontów, tła i obrazów docelowej sekcji. Nie nar
 | Poprawna kotwica innej sekcji, gdy loader się nie wyświetla | Od razu pokazujemy docelową sekcję. |
 | Włączone `prefers-reduced-motion: reduce` | Pokazujemy docelową treść bez fali, animacji wejściowych i paralaksy. |
 
-Paralaksa podczas przewijania dotyczy wyłącznie warstw tła. Ilustracje ze stolikami, podglądy projektów, karty i tekst przewijają się razem z sekcją, bez dodatkowego przesuwania i skalowania. Warstwy należące do jednego ekranu pozostają zakotwiczone w oknie podczas przejścia. Kolejne tło zaczyna się pojawiać, gdy poprzednie zniknęło w około 90% i ma jeszcze około 10% krycia. Zasada działa w obu kierunkach przewijania. Efekt z przejścia Home → Realizacje stosujemy między każdą kolejną parą sekcji w kolejności ACF. Każde z pięciu teł ma trzy wersje rozmiaru. Podczas wejścia i wyjścia światło, łuki i detale poruszają się z różnymi prędkościami. Na telefonie i tablecie ograniczamy amplitudę. Lenis wygładza przewijanie kółkiem, a obsługa dotyku i klawiatury pozostaje natywna. Nie przyciągamy widoku do granic sekcji.
+Paralaksa podczas przewijania dotyczy wyłącznie warstw tła. Ilustracje ze stolikami, podglądy projektów, karty i tekst przewijają się razem z sekcją, bez dodatkowego przesuwania i skalowania. Warstwy należące do jednego ekranu pozostają zakotwiczone w oknie podczas przejścia. Kolejne tło zaczyna się pojawiać, gdy poprzednie zniknęło w około 90% i ma jeszcze około 10% krycia. Zasada działa w obu kierunkach przewijania. Efekt z przejścia Home → Realizacje stosujemy między każdą kolejną parą sekcji w kolejności ACF. Każde z pięciu teł ma trzy wersje rozmiaru. Podczas wejścia i wyjścia światło, łuki i detale poruszają się z różnymi prędkościami. Na telefonie i tablecie ograniczamy amplitudę. Przeglądarka obsługuje przewijanie kółkiem, gładzikiem, dotykiem i klawiaturą. Nie przyciągamy widoku do granic sekcji.
 
 Łuki, obrysy i poświaty przechodzące przez granicę dwóch ramek mają osobne SVG w `assets/images/backgrounds/continuations/`. Rysujemy je raz, od strony sekcji, z której wychodzą, bez wygaszania na styku. Górna połowa pola `viewBox` odpowiada całej wysokości sekcji, a dolna mieści przedłużenie grafiki. Tylko krawędź strony ogranicza zasięg tych warstw. Po zmianie kolejności w ACF przedłużenie trafia do kolejnej sekcji w aktualnym układzie. Przy ograniczonym ruchu zachowujemy ciągłość tła bez animacji.
 
 Nagłówek wyjeżdża razem z Home. Wraca od góry, gdy do końca Home zostaje 8% wysokości okna. Przy przewijaniu wstecz chowa się po przekroczeniu 20% i wraca na swoje miejsce przy początku strony. Aktywny link odpowiada sekcji widocznej w środku okna. Kolejność linków pozostaje niezależna od kolejności sekcji.
 
-Kliknięcie linku w menu lub logo uruchamia falę, pod którą ustawiamy docelową sekcję. Linki CTA przewijają stronę z paralaksą tła. Przy zwykłym przewijaniu nie odtwarzamy fali. Shader WebGL działa tylko podczas przejścia. Przy braku WebGL działa eliptyczna maska CSS. Bez JS i przy ograniczonym ruchu zostają pierwotny nagłówek, statyczne tła i zwykłe kotwice.
+Kliknięcie linku w menu lub logo uruchamia falę pod widocznym nagłówkiem. W trakcie przejścia ustawiamy docelową sekcję. Aktywny link ma krótkie limonkowe podkreślenie. Po najechaniu lub ustawieniu fokusu klawiaturą linia rozwija się do szerokości tekstu. Linki CTA korzystają z płynnego przewijania przeglądarki z paralaksą tła. Przy zwykłym przewijaniu nie odtwarzamy fali. Shader WebGL działa tylko podczas przejścia. Przy braku WebGL działa eliptyczna maska CSS. Bez JS i przy ograniczonym ruchu zostają pierwotny nagłówek, statyczne tła i zwykłe kotwice.
 
 ### Slider Realizacji
 

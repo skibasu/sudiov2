@@ -1,5 +1,11 @@
+{% set groupName = function('wp_unique_id', 'faq-') %}
+{% set hasOpen = false %}
 <div class="flex flex-col">
   {% for question in questions %}
-    {% include 'Components/FaqCard/index.twig' with question|merge({number: '%02d'|format(loop.index)}) only %}
+    {% set expanded = not hasOpen and question.open|default(false) and question.answer|default('') is not empty %}
+    {% include 'Components/FaqCard/index.twig' with question|merge({
+      number: '%02d'|format(loop.index), groupName: groupName, open: expanded
+    }) only %}
+    {% set hasOpen = hasOpen or expanded %}
   {% endfor %}
 </div>
