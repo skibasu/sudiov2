@@ -56,7 +56,8 @@
 }
 
 @layer components {
-  .sudio-step-highlight {
+  .sudio-step-highlight,
+  .sudio-faq-card > summary::before {
     @apply bg-no-repeat;
 
     background-image: url('./images/ui/offer.svg');

@@ -36,7 +36,9 @@ export function scenes(host: HTMLElement, sections: HTMLElement[]) {
     unit = rem()
     viewport = innerHeight
     // The desktop header scales with the artwork, but section spacing stays fixed.
-    const clearance = header.element.getBoundingClientRect().height + unit
+    const clearance =
+      header.element.getBoundingClientRect().height +
+      unit * (desktop.matches ? 3 : 1.5)
     bounds = sections.map((section, index) => {
       const rect = section.getBoundingClientRect()
       const frame = section.querySelector('.sudio-frame')!

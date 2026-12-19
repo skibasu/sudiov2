@@ -31,7 +31,7 @@ Kolejność w tabeli odpowiada prezentacji projektu. Menu i kolejność sekcji w
 - W FAQ wahadło Newtona korzysta z tego samego odtwarzacza co akwarium. Przezroczysty WebM odtwarza się w dwusekundowej pętli. Jeśli przeglądarka nie obsługuje przezroczystości filmu, pozostaje widoczna pierwsza klatka WebP.
 - W Ofercie pierwsza klatka akwarium jest widoczna do rozpoczęcia odtwarzania. Film i podgląd mają wspólną maskę SVG. Ośmiosekundowa pętla działa bez dźwięku w widocznej sekcji. Kliknięcie lub klawisz Enter albo Spacja wstrzymuje i wznawia film. Przy ograniczonym ruchu film czeka na ręczne uruchomienie. Filmy i ich podglądy pochodzą z `assets/videos/`. Spośród ilustracji stolików tylko obraz w Kontakcie jest edytowalny w ACF.
 - Realizacje pokazują projekty w kolejności z ACF. Licznik i liczba punktów wynikają z liczby wierszy. Przy jednym projekcie pokazujemy `01 / 01`. Przy jednym projekcie ukrywamy sterowanie.
-- Odstęp między sekcjami wynosi `4rem` na telefonie, `6rem` na tablecie i `7rem` na desktopie.
+- Górny odstęp sekcji poza Home wynosi `5rem` na telefonie, `7.5rem` na tablecie i `9rem` na desktopie.
 - Przyciski po najechaniu zachowują kolor tła. Przesuwa się po nich refleks światła.
 - W sekcji Kontakt numer telefonu i ikona tworzą jeden link `tel:`. Pola mają edytowalne etykiety i podpowiedzi. Przycisk pozostaje nieaktywny. Wysyłka, walidacja i komunikaty po wysłaniu czekają na osobny etap.
 
@@ -153,7 +153,7 @@ Paralaksa podczas przewijania dotyczy wyłącznie warstw tła. Ilustracje ze sto
 
 Nagłówek wyjeżdża razem z Home. Wraca od góry, gdy do końca Home zostaje 8% wysokości okna. Przy przewijaniu wstecz chowa się po przekroczeniu 20% i wraca na swoje miejsce przy początku strony. Aktywny link odpowiada sekcji widocznej w środku okna. Kolejność linków pozostaje niezależna od kolejności sekcji.
 
-Kliknięcie linku w menu lub logo uruchamia falę, pod którą ustawiamy docelową sekcję. Linki CTA przewijają stronę z paralaksą tła. Przy zwykłym przewijaniu nie odtwarzamy fali. Shader WebGL działa tylko podczas przejścia. Przy braku WebGL działa eliptyczna maska CSS. Bez JS i przy ograniczonym ruchu zostają pierwotny nagłówek, statyczne tła i zwykłe kotwice.
+Kliknięcie linku w menu lub logo uruchamia falę pod widocznym nagłówkiem. W trakcie przejścia ustawiamy docelową sekcję. Aktywny link ma krótkie limonkowe podkreślenie. Po najechaniu lub ustawieniu fokusu klawiaturą linia rozwija się do szerokości tekstu. Linki CTA przewijają stronę z paralaksą tła. Przy zwykłym przewijaniu nie odtwarzamy fali. Shader WebGL działa tylko podczas przejścia. Przy braku WebGL działa eliptyczna maska CSS. Bez JS i przy ograniczonym ruchu zostają pierwotny nagłówek, statyczne tła i zwykłe kotwice.
 
 ### Slider Realizacji
 

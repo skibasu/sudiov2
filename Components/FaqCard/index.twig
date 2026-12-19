@@ -3,7 +3,7 @@
 {% set divider = 'border-0 border-b-sudio-line border-solid border-sudio-faq-divider' %}
 {% set content %}
   <span class="w-5 shrink-0 text-sudio-label lg:w-9">{{ number|e }}</span>
-  <span class="h-sudio-27 w-sudio-rule shrink-0 bg-sudio-faq-accent group-open:h-sudio-35" aria-hidden="true"></span>
+  <span class="h-sudio-27 w-sudio-rule shrink-0 bg-sudio-faq-accent" aria-hidden="true"></span>
   <span class="min-w-0 flex-1 wrap-anywhere text-sudio-strong">{{ title|e }}</span>
   <span class="size-5 shrink-0 group-open:hidden" aria-hidden="true">{% include 'assets/images/ui/expand.svg' only %}</span>
   {% if expandable %}
@@ -11,12 +11,15 @@
   {% endif %}
 {% endset %}
 {% if expandable %}
-  <details class="group {{ divider }} open:rounded-sudio-20 open:border-sudio-line open:border-sudio-faq-line open:bg-sudio-faq-body"
+  <details class="sudio-faq-card group motion-safe:transition-colors motion-safe:duration-300 {{ divider }}"
+           {% if groupName|default(false) %}name="{{ groupName|e('html_attr') }}"{% endif %}
            {% if open|default(false) %}open{% endif %}>
-    <summary class="{{ row }} min-h-sudio-faq-heading-mobile cursor-pointer list-none group-open:rounded-sudio-20 group-open:bg-sudio-faq-heading md:min-h-sudio-faq-heading lg:group-open:gap-sudio-27 lg:group-open:px-4">
+    <summary class="{{ row }} min-h-sudio-faq-heading-mobile relative isolate cursor-pointer list-none before:absolute before:inset-0 before:-z-10 before:opacity-0 motion-safe:before:transition-opacity motion-safe:before:duration-300 group-open:before:opacity-100 md:min-h-sudio-faq-heading">
       {{ content|raw }}
     </summary>
-    <p class="m-0 px-3 pt-3 pb-4 text-sudio-body text-sudio-faq-answer md:pt-4 md:pr-7 md:pb-5 md:pl-sudio-66 lg:pt-2.5 lg:pr-18 lg:pl-27">{{ answer|e }}</p>
+    <div class="min-h-0 overflow-hidden bg-sudio-faq-body">
+      <p class="m-0 px-3 pt-3 pb-4 text-sudio-body text-sudio-faq-answer md:pt-4 md:pr-7 md:pb-5 md:pl-sudio-66 lg:pt-2.5 lg:pr-18 lg:pl-27">{{ answer|e }}</p>
+    </div>
   </details>
 {% else %}
   <div class="{{ row }} {{ divider }} min-h-sudio-faq-row-mobile md:min-h-sudio-faq-row">{{ content|raw }}</div>

@@ -14,6 +14,7 @@ export function mountHeader(host: HTMLElement, home: HTMLElement) {
   let tween: gsap.core.Tween | undefined
 
   function update(id: string, remaining: number, immediate: boolean) {
+    if (host.hasAttribute('data-switching')) immediate = true
     if (immediate) unit = rem()
     if (active !== id) {
       active = id

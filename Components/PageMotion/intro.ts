@@ -13,10 +13,10 @@ export function intro(
   const curtain = select(host, '.sudio-curtain')
   const home = section.id === 'home'
   const timeline = gsap.timeline({
-    defaults: { ease: ease.reveal },
+    defaults: { ease: 'power2.out' },
     onComplete: done
   })
-  let effect: ReturnType<typeof wave> | undefined
+  const effect = wave(curtain)
   let split: SplitText | undefined
   const state = { progress: 0 }
   const animated: HTMLElement[] = []
@@ -55,6 +55,7 @@ export function intro(
         menu,
         {
           autoAlpha: 0,
+          ease: ease.reveal,
           yPercent: -80,
           duration: timing.link,
           stagger: timing.stagger
@@ -67,6 +68,9 @@ export function intro(
       mask: 'words',
       wordsClass: 'sudio-word',
       aria: 'auto'
+    })
+    gsap.set([...animated, ...split.words], {
+      willChange: 'transform, opacity'
     })
     timeline.from(
       split.words,
@@ -98,7 +102,6 @@ export function intro(
   timeline.call(
     () => {
       scene.header.element.inert = false
-      effect = wave(curtain)
       host.removeAttribute('data-pending')
     },
     [],
@@ -110,10 +113,9 @@ export function intro(
       progress: 1,
       duration: timing.wave,
       ease: ease.glass,
-      onUpdate: () => effect?.render(state.progress),
+      onUpdate: () => effect.render(state.progress),
       onComplete: () => {
-        effect?.dispose()
-        effect = undefined
+        curtain.hidden = true
       }
     },
     'reveal'
@@ -121,7 +123,7 @@ export function intro(
 
   return () => {
     timeline.kill()
-    effect?.dispose()
+    effect.dispose()
     split?.revert()
     host.classList.remove('is-arriving')
     gsap.set(mark, {
@@ -129,6 +131,8 @@ export function intro(
     })
     gsap.set(logo, { clearProps: 'visibility' })
     if (animated.length)
-      gsap.set(animated, { clearProps: 'transform,opacity,visibility' })
+      gsap.set(animated, {
+        clearProps: 'transform,opacity,visibility,willChange'
+      })
   }
 }

@@ -85,7 +85,15 @@ export default function init(host: HTMLElement) {
     const arrive = () => {
       scene.jump(target)
       stopIntro = intro(host, scene, target, finish)
-      window.addEventListener('resize', finish, { signal })
+      // A mobile toolbar can change viewport height without reflowing the title.
+      const width = innerWidth
+      window.addEventListener(
+        'resize',
+        () => {
+          if (innerWidth !== width) finish()
+        },
+        { signal }
+      )
     }
     signal.addEventListener('abort', load(host, assets.tasks, arrive), {
       once: true
