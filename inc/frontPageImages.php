@@ -32,7 +32,7 @@ add_action('admin_notices', function (): void {
     }
     ?>
     <div class="notice notice-info">
-        <p>Import the original Sudio artwork into Media Library and fill empty front page image fields once.</p>
+        <p>Import project screenshots and the contact image into the Media Library. Only empty fields will be filled.</p>
         <form action="<?= esc_url(admin_url('admin-post.php')) ?>" method="post">
             <input type="hidden" name="action" value="sudio_import_images">
             <?php wp_nonce_field('sudio_import_images'); ?>
@@ -61,7 +61,7 @@ function frontPageImages(array $rows): array
                     }
                 }
             }
-        } else {
+        } elseif ($layout === 'contact') {
             $images[$layout] = [$name . 'image', $key . 'image'];
         }
     }

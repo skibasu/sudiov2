@@ -5,13 +5,9 @@
   <div class="sudio-list">
     {% include 'Components/FaqList/index.twig' with {questions: questions} only %}
   </div>
-  {% if cradle %}
-    {% include 'Components/LoopVideo/index.twig' with {
-      media: cradle, class: 'sudio-faq-art',
-      alt: 'Wahadło Newtona na szklanym stoliku',
-      play: 'Odtwórz animację wahadła', pause: 'Wstrzymaj animację wahadła'
-    } only %}
-  {% else %}
-    {% include 'templates/_image.twig' with {image: image, class: 'sudio-faq-art', sizes: '(min-width: 67.5rem) 42vw, 31rem'} only %}
-  {% endif %}
+  {% include 'Components/LoopVideo/index.twig' with {
+    media: cradle, class: 'sudio-faq-art',
+    alt: 'Wahadło Newtona na szklanym stoliku',
+    play: 'Odtwórz animację wahadła', pause: 'Wstrzymaj animację wahadła'
+  } only %}
 </div>

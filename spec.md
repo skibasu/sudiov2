@@ -29,7 +29,7 @@ Kolejność w tabeli odpowiada prezentacji projektu. Menu i kolejność sekcji w
 - W Home poniżej `46.5rem` laptop wypełnia szerokość między bocznymi paddingami sekcji. Grafiki Home (`home-mobile.webp`, `home-tablet.webp`, `home-desktop.webp`) i stolik Realizacji (`projects.webp`) są stałymi plikami w `assets/bgr/`. Nie mają pól w ACF i nie podlegają importowi do biblioteki mediów. Telefon, tablet i desktop mają osobne ustawienia perspektywy dla animacji ekranu. Po zmianie kadru należy dopasować cztery narożniki wyświetlacza.
 - Home korzysta na wszystkich ekranach z jednego pola Title z tekstem „Dobrze zaprojektowane. Solidnie zbudowane.”. Na wąskim telefonie dopasowujemy rozmiar, aby zachować całe wyrazy.
 - W FAQ wahadło Newtona korzysta z tego samego odtwarzacza co akwarium. Przezroczysty WebM odtwarza się w dwusekundowej pętli. Jeśli przeglądarka nie obsługuje przezroczystości filmu, pozostaje widoczna pierwsza klatka WebP.
-- W Ofercie pierwsza klatka akwarium jest widoczna do rozpoczęcia odtwarzania. Film i podgląd mają wspólną maskę SVG. Ośmiosekundowa pętla działa bez dźwięku w widocznej sekcji. Kliknięcie lub klawisz Enter albo Spacja wstrzymuje i wznawia film. Przy ograniczonym ruchu film czeka na ręczne uruchomienie. Opcja „Use Static Image” przywraca obraz z biblioteki mediów.
+- W Ofercie pierwsza klatka akwarium jest widoczna do rozpoczęcia odtwarzania. Film i podgląd mają wspólną maskę SVG. Ośmiosekundowa pętla działa bez dźwięku w widocznej sekcji. Kliknięcie lub klawisz Enter albo Spacja wstrzymuje i wznawia film. Przy ograniczonym ruchu film czeka na ręczne uruchomienie. Filmy i ich podglądy pochodzą z `assets/videos/`. Spośród ilustracji stolików tylko obraz w Kontakcie jest edytowalny w ACF.
 - Realizacje pokazują projekty w kolejności z ACF. Licznik i liczba punktów wynikają z liczby wierszy. Przy jednym projekcie pokazujemy `01 / 01`. Przy jednym projekcie ukrywamy sterowanie.
 - Odstęp między sekcjami wynosi `4rem` na telefonie, `6rem` na tablecie i `7rem` na desktopie.
 - Przyciski po najechaniu zachowują kolor tła. Przesuwa się po nich refleks światła.
@@ -101,7 +101,7 @@ Home, Realizacje, Oferta, FAQ i Kontakt są sekcjami jednej strony WordPress. Me
 
 Pola ACF definiujemy w PHP w motywie. Na nowej instalacji administrator wybiera w kokpicie „Set Up Sudio”. Motyw ustawia stronę główną, uzupełnia dane początkowe z `config/front-page.php` i tworzy menu, jeśli lokalizacja menu głównego jest wolna. Odbiorcę formularza administrator wpisuje osobno w General Settings → Contact.
 
-Po konfiguracji strony w kokpicie WordPress wybieramy jednorazowo „Import Sudio Images”. Motyw kopiuje grafiki WebP z `assets/images/screens/` do biblioteki mediów i uzupełnia puste pola ilustracji. Podglądy Studio Wood Yo, Ace of Wheels i BioEnergetyki dopasowujemy po nazwach projektów niezależnie od kolejności wierszy. Kolejne edycje, również usunięcie obrazu, pozostają w gestii administratora. Tła dekoracyjne pochodzą z `assets/images/backgrounds/` i są dobierane przez CSS.
+Po konfiguracji strony w kokpicie WordPress wybieramy jednorazowo „Import Sudio Images”. Motyw kopiuje z `assets/images/screens/` wyłącznie zrzuty stron projektów i obraz do Kontaktu. Uzupełnia tylko puste pola. Podglądy Studio Wood Yo, Ace of Wheels i BioEnergetyki dopasowujemy po nazwach projektów niezależnie od kolejności wierszy. Kolejne edycje, również usunięcie obrazu, pozostają w gestii administratora. Tła dekoracyjne pochodzą z `assets/images/backgrounds/` i są dobierane przez CSS.
 
 Panel obsługuje jeden użytkownik z rolą Administrator. Edytuje treść i ustawienia kontaktowe. Każda z pięciu sekcji występuje dokładnie raz. Home ma stałą pierwszą pozycję. Administrator może zmieniać kolejność czterech pozostałych sekcji w ACF Flexible Content. Kolejność linków ustala osobno w menu WordPress. Przesunięcie FAQ przed Ofertę zmienia kolejność przewijania i przejść między sekcjami, a linki zachowują kolejność zapisaną w menu. Bezpośrednie wejście przez kotwicę, np. `/#kontakt`, kończy się w odpowiedniej sekcji także po zmianie jej pozycji.
 
@@ -109,8 +109,8 @@ Panel obsługuje jeden użytkownik z rolą Administrator. Edytuje treść i usta
 | --- | --- |
 | Home | Title, Subtitle, Button, Secondary Button, Services. |
 | Projects | Title, Subtitle, Projects (Project Name, Category, Description, Main Image, Laptop Screenshot, Tablet Screenshot, Mobile Screenshot, Button Label, Button URL). |
-| Offer | Title, Subtitle, Use Static Image, Image, Project Steps (Step Title, Description, Highlight Step). |
-| FAQ | Title, Subtitle, Button, Use Static Image, Image, Questions and Answers (Question, Answer, Open by Default). |
+| Offer | Title, Subtitle, Project Steps (Step Title, Description, Highlight Step). |
+| FAQ | Title, Subtitle, Button, Questions and Answers (Question, Answer, Open by Default). |
 | Contact | Title, Subtitle, Image, Contact Details Heading, Form (Label, Placeholder, Button Label, Success Message, Error Message). |
 | General Settings → Contact | Public Email, Phone, Location, Form Recipient. Po wdrożeniu wysyłki formularz będzie kierował wiadomości na adres z pola „Form Recipient”. Karta kontaktowa pokazuje adres z pola „Public Email”. |
 

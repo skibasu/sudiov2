@@ -12,13 +12,9 @@
       {% endfor %}
     </div>
   </div>
-  {% if aquarium %}
-    {% include 'Components/LoopVideo/index.twig' with {
-      media: aquarium, class: 'sudio-offer-art', mask: 'sudio-aquarium',
-      alt: 'Złota rybka w akwarium na szklanym stoliku',
-      play: 'Odtwórz animację akwarium', pause: 'Wstrzymaj animację akwarium'
-    } only %}
-  {% else %}
-    {% include 'templates/_image.twig' with {image: image, class: 'sudio-offer-art', sizes: '(min-width: 67.5rem) 40vw, 24rem'} only %}
-  {% endif %}
+  {% include 'Components/LoopVideo/index.twig' with {
+    media: aquarium, class: 'sudio-offer-art', mask: 'sudio-aquarium',
+    alt: 'Złota rybka w akwarium na szklanym stoliku',
+    play: 'Odtwórz animację akwarium', pause: 'Wstrzymaj animację akwarium'
+  } only %}
 </div>
