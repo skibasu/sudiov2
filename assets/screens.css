@@ -263,6 +263,10 @@
     @apply md:max-w-94 lg:mt-8 lg:-ml-11 lg:w-140 lg:max-w-none;
   }
 
+  .sudio-aquarium {
+    mask: url('./videos/aquarium-mask.svg') center / contain no-repeat;
+  }
+
   .sudio-faq-art {
     @apply md:max-w-122.5 lg:-ml-9.5 lg:w-150.5 lg:max-w-none;
   }

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <radialGradient id="opening">
+      <stop offset="0" stop-color="black" stop-opacity=".91"/>
+      <stop offset=".76" stop-color="black" stop-opacity=".85"/>
+      <stop offset="1" stop-color="black" stop-opacity=".58"/>
+    </radialGradient>
+    <linearGradient id="air">
+      <stop stop-color="black" stop-opacity="0"/>
+      <stop offset=".12" stop-color="black" stop-opacity=".52"/>
+      <stop offset=".35" stop-color="black" stop-opacity=".78"/>
+      <stop offset=".7" stop-color="black" stop-opacity=".78"/>
+      <stop offset=".91" stop-color="black" stop-opacity=".48"/>
+      <stop offset="1" stop-color="black" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="water" cx=".46" cy=".43" r=".55">
+      <stop stop-color="black" stop-opacity=".36"/>
+      <stop offset=".69" stop-color="black" stop-opacity=".31"/>
+      <stop offset="1" stop-color="black" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="clear-glass" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="360">
+      <rect width="640" height="360" fill="white"/>
+      <!-- Keep the lip, side highlights and waterline opaque. -->
+      <ellipse cx="320" cy="40.3" rx="77.6" ry="12.6" fill="url(#opening)"/>
+      <path fill="url(#air)" d="M216 71 Q227 55 239 43
+        C251 62 388 62 401 43 Q414 55 423 71
+        C402 59 248 57 216 71Z"/>
+      <path fill="url(#water)" d="M216 72 Q319 87 421 72
+        C466 144 421 210 380 227 Q318 243 255 227
+        C205 203 174 132 216 72Z"/>
+    </mask>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop offset=".84" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path mask="url(#clear-glass)" fill="url(#glass)" d="M238 39C238 17 401 17 401 39
+    C445 80 458 128 436 177
+    C527 186 589 205 589 226V234
+    C589 264 476 289 332.5 290V360H308V290
+    C164 289 50.5 264 50.5 234V226
+    C50.5 205 112 186 199 177
+    C178 128 194 80 238 39Z"/>
+</svg>
