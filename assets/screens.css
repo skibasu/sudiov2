@@ -6,7 +6,7 @@
   .sudio-screen {
     @apply relative grid grid-cols-1 bg-bottom bg-no-repeat;
 
-    background-size: 100% auto;
+    background-size: 100% 100%;
 
     /* The lower half of this transparent SVG extends into the next scene. */
     &::after {
@@ -129,13 +129,26 @@
     }
   }
 
+  /* The continuation is twice the section height and extends under the footer. */
+  #kontakt.sudio-screen:last-child::after {
+    @variant md {
+      --arc-rest: 0%;
+
+      translate: 0 calc(var(--arc-rest) + 10% * var(--contact-offset, 0));
+    }
+
+    @variant lg {
+      --arc-rest: 13%;
+    }
+  }
+
   .sudio-frame,
   .sudio-header-rail > flynt-component {
     @apply relative isolate flow-root;
 
     /* The outer section supplies the query width after gutters. */
     @variant lg {
-      @apply sudio-fluid-type mx-auto max-w-sudio-frame;
+      @apply sudio-fluid-type;
 
       --spacing-sudio-faq-list: 57.35%;
       --spacing-sudio-contact-card: 100%;
@@ -171,10 +184,7 @@
       @apply grid-cols-1 content-start;
 
       /* Keep the service row below the desktop tabletop. */
-      min-height: calc(
-        min(41cqw, var(--spacing-sudio-frame) * 0.41) -
-          var(--spacing-sudio-home-nav) - 9.5rem
-      );
+      min-height: calc(40.75cqw - var(--spacing-sudio-home-nav) - 9.5rem);
 
       @variant max-xl {
         @apply mt-6 gap-5;
@@ -331,7 +341,7 @@
   }
 
   .sudio-contact-aside {
-    @apply flex min-w-0 flex-col gap-3 md:gap-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:gap-7 lg:pt-21 lg:pl-13;
+    @apply flex min-w-0 flex-col gap-3 md:gap-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:gap-7 lg:pt-21 lg:pl-13 2xl:pt-12 3xl:pt-16;
   }
 
   .sudio-phone {

@@ -22,6 +22,27 @@
     @apply box-border;
   }
 
+  /* Scale rem-based spacing and controls with the 90rem desktop design.
+     At 2K the type scale levels off, but columns keep using the full width. */
+  html:has(.sudio-page) {
+    --spacing-sudio-frame: 100%;
+
+    font-size: clamp(100%, 100vw / 90, 175%);
+
+    /* Preserve the original 60, 90 and 120 pixel gutters at the design widths. */
+    @variant 2xl {
+      --spacing-sudio-gutter: 2.8125rem;
+    }
+
+    @variant 3xl {
+      --spacing-sudio-gutter: calc(90rem / 28);
+    }
+
+    @variant 4xl {
+      --spacing-sudio-gutter: calc(120rem / 28);
+    }
+  }
+
   body {
     @apply m-0 bg-sudio-canvas font-sudio text-sudio-body text-sudio-text;
   }

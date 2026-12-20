@@ -118,17 +118,22 @@
     @apply absolute inset-0 overflow-clip bg-sudio-surface;
 
     img {
-      @apply absolute left-0 w-full lg:min-h-full;
+      @apply absolute left-0 w-full;
 
-      bottom: calc(-1 * var(--overflow, 0rem));
-    }
+      --scene-top: calc(
+        min(0rem, 100% - var(--scene-height, 100%)) + var(--overflow, 0rem)
+      );
 
-    &[data-art='home'] img {
-      @apply top-0 bottom-auto;
+      top: var(--scene-top);
+      height: var(--scene-height, auto);
     }
 
     .sudio-depth-light {
       translate: 0 calc(-2rem * var(--depth));
+
+      @variant lg {
+        mask-image: linear-gradient(black 85%, transparent);
+      }
     }
 
     .sudio-depth-arcs {

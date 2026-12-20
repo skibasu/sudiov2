@@ -31,7 +31,7 @@ Kolejność w tabeli odpowiada prezentacji projektu. Menu i kolejność sekcji w
 - W FAQ wahadło Newtona korzysta z tego samego odtwarzacza co akwarium. Przezroczysty WebM odtwarza się w dwusekundowej pętli. Jeśli przeglądarka nie obsługuje przezroczystości filmu, pozostaje widoczna pierwsza klatka WebP.
 - W Ofercie pierwsza klatka akwarium jest widoczna do rozpoczęcia odtwarzania. Film i podgląd mają wspólną maskę SVG. Ośmiosekundowa pętla działa bez dźwięku w widocznej sekcji. Kliknięcie lub klawisz Enter albo Spacja wstrzymuje i wznawia film. Przy ograniczonym ruchu film czeka na ręczne uruchomienie. Filmy i ich podglądy pochodzą z `assets/videos/`. Spośród ilustracji stolików tylko obraz w Kontakcie jest edytowalny w ACF.
 - Realizacje pokazują projekty w kolejności z ACF. Licznik i liczba punktów wynikają z liczby wierszy. Przy jednym projekcie pokazujemy `01 / 01`. Przy jednym projekcie ukrywamy sterowanie.
-- Górny odstęp sekcji poza Home wynosi `5rem` na telefonie, `7.5rem` na tablecie i `9rem` na desktopie.
+- Górny odstęp sekcji poza Home wynosi `5rem` na telefonie, `7.5rem` na tablecie i `9rem` na desktopie. Od `2xl` wynosi `7rem`, a od `3xl` wynosi `6rem`, ponieważ na stronie głównej rośnie rozmiar bazowy tekstu.
 - Przyciski po najechaniu zachowują kolor tła. Przesuwa się po nich refleks światła.
 - W sekcji Kontakt numer telefonu i ikona tworzą jeden link `tel:`. Pola mają edytowalne etykiety i podpowiedzi. Przycisk pozostaje nieaktywny. Wysyłka, walidacja i komunikaty po wysłaniu czekają na osobny etap.
 
@@ -63,7 +63,11 @@ W Twig stosuj `sudio-section` dla sekcji treści i `sudio-container` dla pełnos
 
 ## Skalowanie desktopu
 
-Układ desktopowy zaczyna się od `67.5rem` (1080). Wzorcowa szerokość okna wynosi `90rem` (1440 przy bazie 16), a treści po odjęciu bocznych odstępów `85rem` (1360). Tła i zewnętrzne kontenery zajmują pełną szerokość. Wewnętrzne ramki treści i nawigacji są wycentrowane i mają maksymalnie `106.25rem`. Proporcje kolumn i ilustracji wynikają z ich udziału w szerokości ramki wzorcowej.
+Układ desktopowy zaczyna się od `67.5rem` (1080). Wzorcowa szerokość okna wynosi `90rem` (1440 przy bazie 16), a treści po odjęciu bocznych odstępów `85rem` (1360). Tła i zewnętrzne kontenery zajmują pełną szerokość. Na stronie głównej ramki treści, nawigacja i stopka wypełniają szerokość dostępną po odjęciu bocznych odstępów. Proporcje kolumn i ilustracji wynikają z ich udziału w szerokości ramki wzorcowej.
+
+Powyżej szerokości wzorcowej na stronie głównej odstępy, przyciski i inne wymiary w `rem` rosną wraz z rozmiarem bazowym `clamp(100%, 100vw / 90, 175%)`. Przy ustawieniu domyślnym na ekranie 2560 × 1440 jednostka `rem` wynosi 28 px. Boczne odstępy z tabeli przeliczamy tak, żeby na progach 1920, 2560 i 3840 zachować odpowiednio 60, 90 i 120 px. Na szerszych ekranach kolumny i ilustracje nadal rosną proporcjonalnie do dostępnej szerokości.
+
+Tła pięciu sekcji korzystają z wektorów z ramek Figmy o szerokościach 402, 744 i 1440. Główne łuki, obrysy i ich przedłużenia skalujemy względem tej samej szerokości i wysokości sekcji, również po rozwinięciu FAQ. Wariant statyczny i animowany mają taki sam kadr początkowy. Na styku sekcji korzystamy z krzywej wychodzącej z poprzedniej ramki, ponieważ kolejność sekcji w ACF może się różnić od kolejności w projekcie.
 
 Na desktopie rozmiary tekstu definiuje `sudio-fluid-type` w `assets/sudio-theme.css`. Główne nagłówki stosują `clamp(3rem, 4.7cqw, 5rem)`. Szerokość odniesienia to szerokość sekcji lub nagłówka po odjęciu bocznych odstępów. Tekst podstawowy ma od `1.0625rem` do `1.375rem`. Wysokości wierszy zależą od rozmiaru tekstu. Całe sekcje nie korzystają z CSS `zoom`. Telefon i tablet zachowują własne rozmiary typografii.
 
@@ -157,7 +161,7 @@ Postęp zależy od gotowości fontów, tła i obrazów docelowej sekcji. Nie nar
 
 Paralaksa podczas przewijania dotyczy wyłącznie warstw tła. Ilustracje ze stolikami, podglądy projektów, karty i tekst przewijają się razem z sekcją, bez dodatkowego przesuwania i skalowania. Warstwy należące do jednego ekranu pozostają zakotwiczone w oknie podczas przejścia. Kolejne tło zaczyna się pojawiać, gdy poprzednie zniknęło w około 90% i ma jeszcze około 10% krycia. Zasada działa w obu kierunkach przewijania. Efekt z przejścia Home → Realizacje stosujemy między każdą kolejną parą sekcji w kolejności ACF. Każde z pięciu teł ma trzy wersje rozmiaru. Podczas wejścia i wyjścia światło, łuki i detale poruszają się z różnymi prędkościami. Na telefonie i tablecie ograniczamy amplitudę. Przeglądarka obsługuje przewijanie kółkiem, gładzikiem, dotykiem i klawiaturą. Nie przyciągamy widoku do granic sekcji.
 
-Łuki, obrysy i poświaty przechodzące przez granicę dwóch ramek mają osobne SVG w `assets/images/backgrounds/continuations/`. Rysujemy je raz, od strony sekcji, z której wychodzą, bez wygaszania na styku. Górna połowa pola `viewBox` odpowiada całej wysokości sekcji, a dolna mieści przedłużenie grafiki. Tylko krawędź strony ogranicza zasięg tych warstw. Po zmianie kolejności w ACF przedłużenie trafia do kolejnej sekcji w aktualnym układzie. Przy ograniczonym ruchu zachowujemy ciągłość tła bez animacji.
+Łuki, obrysy i poświaty przechodzące przez granicę dwóch ramek mają osobne SVG w `assets/images/backgrounds/continuations/`. Rysujemy je raz, od strony sekcji, z której wychodzą, bez wygaszania na styku. Górna połowa pola `viewBox` odpowiada całej wysokości sekcji, a dolna mieści przedłużenie grafiki. Tylko krawędź strony ogranicza zasięg tych warstw. Po zmianie kolejności w ACF przedłużenie trafia do kolejnej sekcji w aktualnym układzie. Gdy Kontakt kończy stronę, na tablecie i desktopie łuk wysuwa się spod stopki w miarę przewijania do końca strony. Przy ograniczonym ruchu zachowujemy ciągłość tła bez animacji i pokazujemy łuk w pozycji końcowej.
 
 Nagłówek wyjeżdża razem z Home. Wraca od góry, gdy do końca Home zostaje 8% wysokości okna. Przy przewijaniu wstecz chowa się po przekroczeniu 20% i wraca na swoje miejsce przy początku strony. Aktywny link odpowiada sekcji widocznej w środku okna. Kolejność linków pozostaje niezależna od kolejności sekcji.
 

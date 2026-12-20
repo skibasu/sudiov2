@@ -1,8 +1,7 @@
-<svg width="402" height="966" viewBox="0 0 402 966" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="402" height="966" viewBox="0 0 402 966" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g>
 <rect id="Mgie&#197;&#130;ka &#194;&#183; szk&#197;&#130;o" x="-37" y="-46" width="794" height="510" fill="url(#paint0_radial_0_1)"/>
 <rect id="Morelowe &#197;&#155;wiat&#197;&#130;o" x="-33" y="151" width="420" height="274" fill="url(#paint1_radial_0_1)"/>
-<path id="Rytm &#194;&#183; od prawej" d="M449 -16C421 159 331 243 235 287L216 249C322 196 358 136 389 -16H449Z" fill="url(#paint2_linear_0_1)"/>
 <path id="Kontur &#194;&#183; przy laptopie" d="M367 -16C335 142 300 192 208 242" stroke-width="0.92" stroke-linecap="round" stroke="url(#paint3_linear_0_1)"/>
 <path id="&#197;&#129;uk &#194;&#183; odbicie" d="M-14 229C77 218 150 268 183 342L156 359C116 284 47 264 -14 281V229Z" fill="url(#paint4_linear_0_1)"/>
 <path id="&#197;&#154;wiat&#197;&#130;o nad blatem" d="M-14 218C89 209 159 260 195 334" stroke-width="0.85" stroke-linecap="round" stroke="url(#paint5_linear_0_1)"/>
@@ -20,13 +19,6 @@
 <stop offset="0.52" stop-color="#FFD7AE" stop-opacity="0.2184"/>
 <stop offset="1" stop-color="#FFD7AE" stop-opacity="0"/>
 </radialGradient>
-<linearGradient id="paint2_linear_0_1" x1="253.28" y1="268.82" x2="470.746" y2="90.1398" gradientUnits="userSpaceOnUse">
-<stop stop-color="#C4E67E" stop-opacity="0.87"/>
-<stop offset="0.31" stop-color="#F7C470" stop-opacity="0.94"/>
-<stop offset="0.72" stop-color="#FFAD64" stop-opacity="0.96"/>
-<stop offset="0.91" stop-color="#FF893C" stop-opacity="0.93"/>
-<stop offset="1" stop-color="#FF893C" stop-opacity="0.94"/>
-</linearGradient>
 <linearGradient id="paint3_linear_0_1" x1="208" y1="-16" x2="352.171" y2="7.48897" gradientUnits="userSpaceOnUse">
 <stop stop-color="#F3904A" stop-opacity="0.05"/>
 <stop offset="0.45" stop-color="#F3904A" stop-opacity="0.55"/>
