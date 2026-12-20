@@ -122,6 +122,12 @@ Używamy opisowych pól na tytuł, podtytuł, tekst, etykietę i cel przycisku, 
 
 Po potwierdzeniu wysyłki przez serwer formularz pokazuje tekst pola ACF „Success Message” z grupy Contact → Form. Domyślna treść to „Dziękuję za wiadomość”. Po błędzie formularz zachowuje wpisane dane i pozwala ponowić wysyłkę. Jeśli błąd zwraca niepusty `error.message` przeznaczony dla użytkownika, wyświetlamy go jako tekst. W pozostałych przypadkach wyświetlamy „Nie udało się wysłać wiadomości. Spróbuj ponownie”.
 
+### Stopka i polityka prywatności
+
+Pole Footer Text w General Settings → Footer przyjmuje zwykły tekst. Znacznik `[date]` w tym polu wyświetla bieżący rok w strefie czasowej WordPressa. Domyślna treść to `© [date] Sudio.`. Na stronie głównej logo i przycisk „Do góry” wracają do Home z falą. Na stronie polityki strzałka wraca do początku dokumentu. Poniżej progu `md` ukrywamy strzałkę, podpis umieszczamy pod logo, a mniejszy link do polityki prywatności wyrównujemy po prawej do dolnej krawędzi podpisu.
+
+Link w stopce prowadzi do opublikowanej strony wybranej w Settings → Privacy. Tekst edytujemy na tej stronie w Page Components → Block: Wysiwyg. Plik `config/privacy-policy.php` zawiera jedynie wzór początkowy. Przed wdrożeniem zweryfikuj dane administratora, okres przechowywania logów, dostawców, transfery danych, cookies i zgody. Przy uruchomieniu formularza zaktualizuj opis przetwarzania danych.
+
 ## Podstawy SEO
 
 W edytorze strony głównej panel Search Appearance udostępnia pola SEO Title i Meta Description. Przy aktywacji wtyczki SEO sprawdzamy, który mechanizm generuje metadane. Adres kanoniczny generuje WordPress.

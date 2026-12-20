@@ -359,3 +359,21 @@
     /* stylelint-enable selector-pseudo-element-no-unknown */
   }
 }
+
+@layer components {
+  .sudio-policy {
+    @apply wrap-anywhere;
+
+    h2 {
+      @apply mt-10 mb-3 text-sudio-h3;
+    }
+
+    p {
+      @apply mt-0 mb-4;
+    }
+
+    a {
+      @apply underline underline-offset-4;
+    }
+  }
+}

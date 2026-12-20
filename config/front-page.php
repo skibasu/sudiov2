@@ -102,8 +102,10 @@ return [
                 ],
                 [
                     'title' => 'Czy strony budujesz z wykorzystaniem AI?',
-                    'answer' => 'AI pomaga mi przy wybranych zadaniach, na przykład w sprawdzaniu kodu. Układ i '
-                        . 'funkcje strony projektuję na podstawie rozmowy o Twojej firmie i potrzebach klientów.',
+                    'answer' => 'Tak. Korzystam z AI przy sprawdzaniu kodu i tworzeniu przykładowych grafik. '
+                        . 'Obrazy w pierwszej wersji demo to propozycje. Możemy je zastąpić Twoimi zdjęciami '
+                        . 'lub przygotować nowe grafiki dopasowane do Twojej marki i potrzeb projektu. '
+                        . 'Układ i funkcje strony projektuję na podstawie rozmowy o Twojej firmie i jej klientach.',
                 ],
                 [
                     'title' => 'Ile trwa realizacja strony internetowej?',
