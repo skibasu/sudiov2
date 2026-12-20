@@ -1,1 +1,25 @@
-<footer class="relative h-[5rem] w-full bg-sudio-surface"></footer>
+<footer class="sudio-container relative border-0 border-t-sudio-line border-solid border-sudio-border bg-sudio-surface" data-site-footer>
+  <div class="mx-auto flex min-h-[calc(5rem-var(--border-width-sudio-line))] max-w-sudio-frame items-end gap-3 py-3 text-sudio-label md:items-center md:gap-8 md:py-4">
+    <div class="mr-auto flex min-w-0 flex-col gap-1 md:flex-row md:flex-wrap md:items-center md:gap-x-6 md:gap-y-2">
+      <a href="{{ homeLink|e('esc_url') }}" class="block w-20 shrink-0 *:w-full md:w-24" aria-label="Sudio – strona główna">
+        {% if logoUrl %}
+          <img src="{{ logoUrl|e('esc_url') }}" alt="">
+        {% else %}
+          {{ include('assets/images/logo.svg', {}, false)|replace({'id="Vector"': 'id="footer-logo"'})|raw }}
+        {% endif %}
+      </a>
+      {% if copyright %}
+        <span class="min-w-0 wrap-anywhere text-sudio-text-muted">{{ copyright|e }}</span>
+      {% endif %}
+    </div>
+    {% if privacyUrl %}
+      <a href="{{ privacyUrl|e('esc_url') }}" class="shrink-0 text-right max-md:text-[length:var(--text-sudio-caption)] no-underline underline-offset-4 hover:underline focus-visible:underline">Polityka prywatności</a>
+    {% endif %}
+    <a href="{{ topLink|e('esc_url') }}" aria-label="Do góry"
+       class="hidden size-11 md:grid shrink-0 cursor-pointer place-items-center rounded-full border-sudio-line border-solid border-sudio-slider-ink bg-sudio-surface text-sudio-slider-ink no-underline hover:bg-sudio-accent active:bg-sudio-slider-ink active:text-sudio-on-action motion-safe:transition-colors">
+      <svg aria-hidden="true" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20V4m-7 7 7-7 7 7"/>
+      </svg>
+    </a>
+  </div>
+</footer>

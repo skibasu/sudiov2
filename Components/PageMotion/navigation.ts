@@ -12,6 +12,8 @@ export function navigation(
   const { signal } = events
   const curtain = select(host, '.sudio-curtain')
   const { header } = scene
+  const footer =
+    main.parentElement?.querySelector<HTMLElement>('[data-site-footer]')
   let transition: gsap.core.Timeline | undefined
   let effect: ReturnType<typeof wave> | undefined
 
@@ -60,7 +62,7 @@ export function navigation(
       focus()
       return
     }
-    if (!header.element.contains(link)) {
+    if (!header.element.contains(link) && !footer?.contains(link)) {
       updateHistory()
       focus()
       section.scrollIntoView({ behavior: 'smooth' })
@@ -101,6 +103,7 @@ export function navigation(
     else if (!location.hash) scene.jump(sections[0])
   }
   main.addEventListener('click', navigate, { signal })
+  footer?.addEventListener('click', navigate, { signal })
   header.element.addEventListener('click', navigate, { signal })
   window.addEventListener('hashchange', restore, { signal })
   window.addEventListener('wheel', finish, { signal, passive: true })

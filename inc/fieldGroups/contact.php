@@ -11,7 +11,10 @@ add_filter('acf/validate_options_page', function (array $page): array {
     if ($page['menu_slug'] === 'GlobalOptions-Contact') {
         $page['page_title'] = 'General Settings — Contact';
     }
-    if (in_array($page['menu_slug'], ['GlobalOptions', 'GlobalOptions-Contact'], true)) {
+    if ($page['menu_slug'] === 'GlobalOptions-Footer') {
+        $page['page_title'] = 'General Settings — Footer';
+    }
+    if (in_array($page['menu_slug'], ['GlobalOptions', 'GlobalOptions-Contact', 'GlobalOptions-Footer'], true)) {
         $page['capability'] = 'manage_options';
     }
     return $page;
