@@ -1,19 +1,14 @@
 import { gsap } from 'gsap'
 import { CustomEase } from 'gsap/CustomEase'
-import { SplitText } from 'gsap/SplitText'
 
-gsap.registerPlugin(CustomEase, SplitText)
+gsap.registerPlugin(CustomEase)
 
 export const ease = {
   reveal: CustomEase.create('sudioReveal', '0.19, 1, 0.22, 1'),
-  glass: CustomEase.create('sudioGlass', '0.65, 0, 0.22, 1'),
-  interaction: CustomEase.create('sudioInteraction', '0.22, 0.68, 0.25, 1')
+  glass: CustomEase.create('sudioGlass', '0.65, 0, 0.22, 1')
 }
 
 export const timing = {
-  fly: 0.45,
-  link: 0.35,
-  stagger: 0.12,
   wave: 0.8,
   cover: 0.42,
   headerIn: 0.55,
@@ -32,4 +27,4 @@ export function select<T extends Element = HTMLElement>(
 export const clamp = gsap.utils.clamp(0, 1)
 export const rem = () =>
   parseFloat(getComputedStyle(document.documentElement).fontSize)
-export { gsap, SplitText }
+export { gsap }

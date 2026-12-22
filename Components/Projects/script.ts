@@ -1,3 +1,4 @@
+import { trackDesk } from '../../assets/scripts/trackDesk'
 import EmblaCarousel from 'embla-carousel'
 import { projectMotion } from './animation'
 
@@ -29,6 +30,7 @@ export default function init(gallery: HTMLElement) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const events = new AbortController()
   const { signal } = events
+  trackDesk(gallery.querySelector('.sudio-project-desk'), reduced, signal)
   const api = EmblaCarousel(viewport, {
     axis: 'y',
     align: 'center',

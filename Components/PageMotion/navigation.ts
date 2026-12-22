@@ -65,7 +65,7 @@ export function navigation(
     if (!header.element.contains(link) && !footer?.contains(link)) {
       updateHistory()
       focus()
-      section.scrollIntoView({ behavior: 'smooth' })
+      section.scrollIntoView()
       return
     }
 

@@ -1,7 +1,6 @@
 @layer components {
   .sudio-loader,
-  .sudio-curtain,
-  .sudio-backdrops {
+  .sudio-curtain {
     @apply pointer-events-none fixed inset-0 hidden;
   }
 
@@ -51,11 +50,13 @@
   }
 
   .sudio-header-rail {
-    @apply sudio-container fixed inset-x-0 top-0 z-20;
+    @apply sudio-container absolute inset-x-0 top-0 z-20;
 
     container-type: inline-size;
 
     &.is-floating {
+      @apply fixed;
+
       background: color-mix(
         in srgb,
         var(--color-sudio-surface) 85%,
@@ -99,59 +100,12 @@
     }
   }
 
-  .sudio-backdrops {
-    @apply z-0 overflow-hidden bg-sudio-surface;
-  }
-
-  flynt-component[name='PageMotion'][data-active] {
-    .sudio-backdrops {
-      @apply block;
-    }
-
-    &.is-arriving .sudio-header-rail,
-    &[data-switching] .sudio-header-rail {
-      @apply z-40;
-    }
-  }
-
-  .sudio-backdrop {
-    @apply absolute inset-0 overflow-clip bg-sudio-surface;
-
-    img {
-      @apply absolute left-0 w-full;
-
-      --scene-top: calc(
-        min(0rem, 100% - var(--scene-height, 100%)) + var(--overflow, 0rem)
-      );
-
-      top: var(--scene-top);
-      height: var(--scene-height, auto);
-    }
-
-    .sudio-depth-light {
-      translate: 0 calc(-2rem * var(--depth));
-
-      @variant lg {
-        mask-image: linear-gradient(black 85%, transparent);
-      }
-    }
-
-    .sudio-depth-arcs {
-      translate: 0 calc(-9rem * var(--depth));
-      scale: calc(1 + 0.055 * abs(var(--depth)));
-    }
-
-    .sudio-depth-details {
-      translate: 0 calc(-4rem * var(--depth));
-    }
+  flynt-component[name='PageMotion'][data-switching] .sudio-header-rail {
+    @apply z-40;
   }
 
   flynt-component[name='PageMotion'][data-active] + main {
-    @apply z-0 bg-transparent;
-
     .sudio-screen {
-      background: transparent;
-
       /* Keep the last anchor and footer in view on tall screens. */
       &:last-child {
         min-height: calc(100svh - 5rem);
@@ -210,7 +164,8 @@
 @layer base {
   /* Keep the scrollport width stable during the intro and section transitions. */
   html:has(flynt-component[name='PageMotion']) {
-    overflow-y: scroll;
+    overscroll-behavior-y: none;
+    scroll-behavior: auto;
     scrollbar-gutter: stable;
   }
 }

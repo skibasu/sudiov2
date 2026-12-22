@@ -11,6 +11,11 @@
       {% for component in pageComponents %}
         {% set section = sections[component.acf_fc_layout] %}
         <section id="{{ section.anchor|e('html_attr') }}" class="sudio-screen wrap-anywhere" data-scene="{{ component.acf_fc_layout|e('html_attr') }}" tabindex="-1">
+          {% if section.anchor == 'faq' %}
+            <flynt-component name="Faq" class="sudio-faq-background" aria-hidden="true">
+              <div class="sudio-faq-artwork"></div>
+            </flynt-component>
+          {% endif %}
           <div class="sudio-section {{ component.acf_fc_layout == 'home' ? 'pt-0' : 'pt-20 md:pt-30 lg:pt-36 2xl:pt-28 3xl:pt-24' }} {{ loop.last ? '' : 'pb-0' }}">
             <div class="sudio-frame">
               {{ renderComponent(component, {}, false) }}

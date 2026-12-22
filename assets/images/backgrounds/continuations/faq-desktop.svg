@@ -1,8 +1,28 @@
 <svg width="1440" height="1022" viewBox="0 0 1440 2044" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g>
 <rect id="Mgie&#197;&#130;ka &#194;&#183; szk&#197;&#130;o_2" x="-562" y="188" width="1312" height="928" fill="url(#paint5_radial_0_1)"/>
+<rect id="Blask za wahad&#197;&#130;em" x="-39" y="300" width="610" height="564" fill="url(#paint6_radial_0_1)"/>
+<path id="Rytm &#194;&#183; echo" d="M-30 526C131 512 258 622 333 790L284 814C221 656 102 584 -30 601V526Z" fill="url(#paint7_linear_0_1)"/>
+<path id="Rytm &#194;&#183; obr&#195;&#179;t" d="M-37 764C128 759 280 685 352 550C395 469 411 379 392 309L419 304C470 460 403 628 281 735C194 812 57 856 -37 855V764Z" fill="url(#paint8_linear_0_1)"/>
 </g>
 <defs>
+<radialGradient id="paint6_radial_0_1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(266 582) scale(305 282)">
+<stop stop-color="#FFDBB0" stop-opacity="0.64"/>
+<stop offset="0.52" stop-color="#FFDBB0" stop-opacity="0.2688"/>
+<stop offset="1" stop-color="#FFDBB0" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="paint7_linear_0_1" x1="13.56" y1="550.83" x2="181.889" y2="822.483" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFAD64" stop-opacity="0.24"/>
+<stop offset="0.48" stop-color="#FFAD64" stop-opacity="0.19"/>
+<stop offset="1" stop-color="#FFAD64" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint8_linear_0_1" x1="5.59067" y1="816.446" x2="449.231" y2="421.322" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF893C" stop-opacity="0.93"/>
+<stop offset="0.27" stop-color="#FFAD64" stop-opacity="0.97"/>
+<stop offset="0.58" stop-color="#F7C470" stop-opacity="0.87"/>
+<stop offset="0.75" stop-color="#C4E67E" stop-opacity="0.68"/>
+<stop offset="1" stop-color="#C4E67E" stop-opacity="0"/>
+</linearGradient>
 <radialGradient id="paint5_radial_0_1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(94 652) scale(656 464)">
 <stop stop-color="#DFE9EF" stop-opacity="0.79"/>
 <stop offset="0.52" stop-color="#DFE9EF" stop-opacity="0.3318"/>

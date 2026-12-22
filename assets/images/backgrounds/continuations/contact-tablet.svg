@@ -3,9 +3,7 @@
 <rect id="Mgie&#197;&#130;ka &#194;&#183; szk&#197;&#130;o" x="290" y="573" width="824" height="667.29" fill="url(#paint4_radial_0_1)"/>
 <rect id="Po&#197;&#155;wiata przy telefonie" x="321" y="753.656" width="456" height="309.232" fill="url(#paint5_radial_0_1)"/>
 <path id="Rytm &#194;&#183; telefon" d="M750 772.373C549 791.904 399 912.342 424 1097.07L458 1099.51C442 957.099 592 836.661 750 836.661V772.373Z" fill="url(#paint6_linear_0_1)"/>
-<path id="Kontur &#194;&#183; telefon" d="M750 760.98C520 788.649 389 921.293 410 1104.39" stroke-width="1.1" stroke-linecap="round" stroke="url(#paint7_linear_0_1)"/>
 <path id="P&#195;&#179;&#197;&#130;cie&#197;&#132; przy podstawie" d="M749 899.321C644 844.799 485 873.281 439 995.346L470 1008.37C515 920.479 663 908.273 748 956.285L749 899.321Z" fill="url(#paint8_linear_0_1)"/>
-<path id="Obrys &#194;&#183; &#197;&#155;wiat&#197;&#130;o" d="M432 921.293C411 774.001 663 765.863 682 896.88" stroke-width="1.05" stroke-linecap="round" stroke="url(#paint9_linear_0_1)"/>
 </g>
 <defs>
 <radialGradient id="paint4_radial_0_1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(702 906.645) scale(412 333.645)">
@@ -20,11 +18,6 @@
 <stop offset="0.8" stop-color="#FFAD64" stop-opacity="0.93"/>
 <stop offset="1" stop-color="#FF893C" stop-opacity="0.93"/>
 </linearGradient>
-<linearGradient id="paint7_linear_0_1" x1="442.026" y1="1059.75" x2="716.676" y2="806.596" gradientUnits="userSpaceOnUse">
-<stop stop-color="#F3904A" stop-opacity="0"/>
-<stop offset="0.48" stop-color="#F3904A" stop-opacity="0.38"/>
-<stop offset="1" stop-color="#F3904A" stop-opacity="0.61"/>
-</linearGradient>
 <linearGradient id="paint8_linear_0_1" x1="547.5" y1="981.258" x2="609.88" y2="834.13" gradientUnits="userSpaceOnUse">
 <stop stop-color="#FFDFBB" stop-opacity="0"/>
 <stop offset="0.56" stop-color="#FFAD64" stop-opacity="0.27"/>
@@ -35,10 +28,5 @@
 <stop offset="0.52" stop-color="#FFDDBA" stop-opacity="0.252"/>
 <stop offset="1" stop-color="#FFDDBA" stop-opacity="0"/>
 </radialGradient>
-<linearGradient id="paint9_linear_0_1" x1="430.758" y1="804.364" x2="607.565" y2="904.797" gradientUnits="userSpaceOnUse">
-<stop stop-color="#F3904A" stop-opacity="0.05"/>
-<stop offset="0.45" stop-color="#F3904A" stop-opacity="0.55"/>
-<stop offset="1" stop-color="#FFAD64" stop-opacity="0.13"/>
-</linearGradient>
 </defs>
 </svg>

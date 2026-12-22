@@ -1,0 +1,18 @@
+<svg width="402" height="1455" viewBox="0 0 402 2910" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<path id="P&#195;&#179;&#197;&#130;kole &#194;&#183; &#197;&#155;wiat&#197;&#130;o" d="M41 1409C59 1259 318 1236 356 1393" stroke-width="0.82" stroke-linecap="round" stroke="url(#paint10_linear_0_1)"/>
+<path id="Kontur &#194;&#183; wahad&#197;&#130;o" d="M-23 1501C149 1484 271 1422 311 1279" stroke-width="0.9" stroke-linecap="round" stroke="url(#paint9_linear_0_1)"/>
+</g>
+<defs>
+<linearGradient id="paint10_linear_0_1" x1="41" y1="1285.41" x2="242.648" y2="1421.29" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F3904A" stop-opacity="0.05"/>
+<stop offset="0.45" stop-color="#F3904A" stop-opacity="0.8"/>
+<stop offset="1" stop-color="#FFAD64" stop-opacity="0.13"/>
+</linearGradient>
+<linearGradient id="paint9_linear_0_1" x1="-2.96" y1="1492.12" x2="189.062" y2="1232.11" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F3904A" stop-opacity="0.48"/>
+<stop offset="0.67" stop-color="#FF893C" stop-opacity="0.54"/>
+<stop offset="1" stop-color="#F3904A" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

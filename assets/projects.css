@@ -166,7 +166,7 @@
   }
 
   .sudio-project-desk {
-    @apply pointer-events-none relative isolate col-start-1 row-start-3 mt-8 -ml-8 hidden w-full max-w-111 lg:block;
+    @apply pointer-events-none relative isolate col-start-1 row-start-3 mt-12 -ml-8 hidden w-full max-w-111 lg:block;
 
     container-type: inline-size;
   }

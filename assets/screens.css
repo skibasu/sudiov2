@@ -6,6 +6,8 @@
   .sudio-screen {
     @apply relative grid grid-cols-1 bg-bottom bg-no-repeat;
 
+    --descending-range: cover -10% cover 50%;
+
     background-size: 100% 100%;
 
     /* The lower half of this transparent SVG extends into the next scene. */
@@ -15,7 +17,6 @@
       content: '';
       background-image: var(--continuation);
       background-size: 100% 100%;
-      translate: 0 var(--continuation-shift, 0);
     }
 
     & > .sudio-section {
@@ -32,28 +33,31 @@
     content: '';
   }
 
-  :where(#home).sudio-screen {
-    @apply bg-top;
-
+  #home.sudio-screen {
     --continuation: url('./images/backgrounds/continuations/home-mobile.svg');
-
-    background-image: url('./images/backgrounds/home-mobile.svg');
+    --hero-artwork: url('./images/backgrounds/home-mobile.svg');
 
     @variant md {
       --continuation: url('./images/backgrounds/continuations/home-tablet.svg');
-
-      background-image: url('./images/backgrounds/home-tablet.svg');
+      --hero-artwork: url('./images/backgrounds/home-tablet.svg');
     }
 
     @variant lg {
       --continuation: url('./images/backgrounds/continuations/home-desktop.svg');
+      --hero-artwork: url('./images/backgrounds/home-desktop.svg');
+    }
 
-      background-image: url('./images/backgrounds/home-desktop.svg');
+    &::before,
+    &::after {
+      opacity: var(--hero-background-opacity, 1);
+    }
 
-      /* Keep the beginning of the ribbon behind the desktop tabletop. */
-      &::after {
-        translate: 0 calc(-1 * var(--continuation-shift, 0rem));
-      }
+    &::before {
+      @apply pointer-events-none absolute inset-0 -z-10 bg-top bg-no-repeat;
+
+      content: '';
+      background-image: var(--hero-artwork);
+      background-size: 100% 100%;
     }
   }
 
@@ -72,6 +76,16 @@
       --continuation: url('./images/backgrounds/continuations/projects-desktop.svg');
 
       background-image: url('./images/backgrounds/projects-desktop.svg');
+
+      --desk-dots: url('./images/backgrounds/projects-dots-desktop.svg');
+      --dots-hold: 9rem;
+      --desk-outline: url('./images/backgrounds/continuations/projects-outline-desktop.svg');
+      --outline-start: calc(136 / 1612 * 100%);
+
+      /* The continuation spans twice the 806-unit Figma frame. */
+      &::after {
+        --arc-start: calc(249 / 1612 * 100%);
+      }
     }
   }
 
@@ -88,57 +102,275 @@
 
     @variant lg {
       --continuation: url('./images/backgrounds/continuations/offer-desktop.svg');
+      --desk-dots: url('./images/backgrounds/offer-desktop.svg');
+      --dots-hold: 16rem;
+      --desk-outline: url('./images/backgrounds/continuations/offer-outline-desktop.svg');
+      --outline-start: calc(92 / 1432 * 100%);
 
-      background-image: url('./images/backgrounds/offer-desktop.svg');
+      background-image: none;
+
+      &::after {
+        --arc-start: calc(260 / 1432 * 100%);
+      }
+    }
+  }
+
+  :where(#realizacje, #oferta).sudio-screen {
+    @variant lg {
+      & > .sudio-section {
+        @apply relative;
+
+        &::before {
+          @apply pointer-events-none absolute inset-x-0 top-0 -z-10 -bottom-full bg-no-repeat;
+
+          --arc-start: var(--outline-start);
+
+          content: '';
+          background-image: var(--desk-outline);
+          background-size: 100% 100%;
+        }
+
+        &::after {
+          @apply pointer-events-none absolute inset-0 -z-1 bg-no-repeat;
+
+          content: '';
+          background-image: var(--desk-dots);
+          background-size: 100% 100%;
+        }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        &:has(.sudio-project-desk, .sudio-offer-art) {
+          &::after,
+          & > .sudio-section::before,
+          & > .sudio-section::after {
+            opacity: calc(1 - 0.4 * var(--arc-remaining, 0));
+          }
+
+          &::after,
+          & > .sudio-section::before {
+            translate: 0 calc(var(--arc-start) * var(--arc-remaining, 0));
+          }
+
+          & > .sudio-section::after {
+            --arc-start: calc(45 / 806 * 100%);
+
+            translate: 0
+              calc(
+                var(--arc-start) * var(--arc-remaining, 0) +
+                  clamp(0rem, var(--desk-past-entry, 0rem), var(--dots-hold))
+              );
+          }
+
+          @supports (timeline-scope: --desk) and (animation-range: entry) {
+            timeline-scope: --desk;
+
+            &::after,
+            & > .sudio-section::before {
+              animation: sudio-project-arc auto linear both;
+              animation-timeline: --desk;
+              animation-range: entry -20% entry 100%;
+            }
+
+            /* Match scroll distance one-to-one while the desk passes the dots. */
+            & > .sudio-section::after {
+              animation-name: sudio-project-arc, sudio-project-dots;
+              animation-timing-function: linear;
+              animation-fill-mode: both;
+              animation-timeline: --desk;
+              animation-range:
+                entry -20% entry 100%,
+                entry 100% entry calc(100% + var(--dots-hold));
+            }
+          }
+        }
+      }
     }
   }
 
   :where(#faq).sudio-screen {
     --continuation: url('./images/backgrounds/continuations/faq-mobile.svg');
+    --faq-dots: url('./images/backgrounds/faq-mobile.svg');
+    --faq-outline: url('./images/backgrounds/continuations/faq-outline-mobile.svg');
 
-    background-image: url('./images/backgrounds/faq-mobile.svg');
+    timeline-scope: --desk;
 
     @variant md {
       --continuation: url('./images/backgrounds/continuations/faq-tablet.svg');
-
-      background-image: url('./images/backgrounds/faq-tablet.svg');
+      --faq-dots: url('./images/backgrounds/faq-tablet.svg');
+      --faq-outline: url('./images/backgrounds/continuations/faq-outline-tablet.svg');
     }
 
     @variant lg {
       --continuation: url('./images/backgrounds/continuations/faq-desktop.svg');
+      --faq-dots: url('./images/backgrounds/faq-desktop.svg');
+      --faq-outline: url('./images/backgrounds/continuations/faq-outline-desktop.svg');
+    }
 
-      background-image: url('./images/backgrounds/faq-desktop.svg');
+    &::after {
+      content: none;
+    }
+  }
+
+  .sudio-faq-background {
+    @apply pointer-events-none absolute inset-0 -z-10;
+
+    --arc-top: 87cqh;
+    --faq-travel: 2.8125rem;
+
+    container-type: size;
+
+    @variant md {
+      --arc-top: 80cqh;
+      --faq-travel: 4.6875rem;
+    }
+
+    @variant lg {
+      --arc-top: 28cqh;
+      --faq-travel: 6.875rem;
+      --button-stop: calc(
+        var(--button-bottom) + 1.875rem + var(--arc-top) - 37.11cqh
+      );
+    }
+  }
+
+  .sudio-faq-artwork {
+    @apply relative h-full bg-no-repeat;
+
+    background-image: var(--faq-dots);
+    background-size: 100% 100%;
+
+    &::before,
+    &::after {
+      @apply absolute inset-x-0 top-0 bg-no-repeat;
+
+      content: '';
+      height: 200cqh;
+      background-size: 100% 100%;
+    }
+
+    &::before {
+      --faq-rise: var(--faq-travel);
+
+      background-image: var(--continuation);
+    }
+
+    &::after {
+      --faq-rise: calc(var(--faq-travel) * 0.5);
+
+      background-image: var(--faq-outline);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      --stop: var(--desk-top, var(--arc-top));
+
+      top: calc(var(--stop) - var(--arc-top));
+
+      @variant lg {
+        /* The visible semicircle peaks at y=379.262 in the 1022-unit SVG. */
+        --stop: var(--button-stop, var(--desk-top, var(--arc-top)));
+      }
+
+      &::before,
+      &::after {
+        opacity: calc(1 - 0.5 * var(--desk-remaining, 0));
+        translate: 0 calc(var(--faq-rise) * var(--desk-remaining, 0));
+
+        @supports (timeline-scope: --desk) and (animation-range: entry) {
+          animation: sudio-faq-slide auto linear both;
+          animation-timeline: --desk;
+          animation-range: var(--descending-range);
+        }
+      }
     }
   }
 
   :where(#kontakt).sudio-screen {
     --continuation: url('./images/backgrounds/continuations/contact-mobile.svg');
-
-    background-image: url('./images/backgrounds/contact-mobile.svg');
+    --contact-ring: url('./images/backgrounds/contact-mobile.svg');
+    --contact-outline: url('./images/backgrounds/continuations/contact-outline-mobile.svg');
+    --contact-offset: 0%;
 
     @variant md {
       --continuation: url('./images/backgrounds/continuations/contact-tablet.svg');
-
-      background-image: url('./images/backgrounds/contact-tablet.svg');
+      --contact-ring: url('./images/backgrounds/contact-tablet.svg');
+      --contact-outline: url('./images/backgrounds/continuations/contact-outline-tablet.svg');
     }
 
     @variant lg {
       --continuation: url('./images/backgrounds/continuations/contact-desktop.svg');
+      --contact-ring: url('./images/backgrounds/contact-desktop.svg');
+      --contact-outline: url('./images/backgrounds/continuations/contact-outline-desktop.svg');
 
-      background-image: url('./images/backgrounds/contact-desktop.svg');
-    }
-  }
-
-  /* The continuation is twice the section height and extends under the footer. */
-  #kontakt.sudio-screen:last-child::after {
-    @variant md {
-      --arc-rest: 0%;
-
-      translate: 0 calc(var(--arc-rest) + 10% * var(--contact-offset, 0));
+      &:last-child {
+        --contact-offset: 13%;
+      }
     }
 
-    @variant lg {
-      --arc-rest: 13%;
+    & > .sudio-section {
+      @apply relative;
+
+      &::before,
+      &::after {
+        @apply pointer-events-none absolute inset-0 -z-10 bg-no-repeat;
+
+        content: '';
+        background-size: 100% 100%;
+      }
+
+      &::before {
+        --rise: 42%;
+        --start: 44;
+        --end: 91;
+
+        background-image: var(--contact-ring);
+      }
+
+      &::after {
+        --rise: 13%;
+        --start: 62;
+        --end: 98;
+
+        bottom: -100%;
+        background-image: var(--contact-outline);
+      }
+    }
+
+    &::after {
+      --rise: 15%;
+      --start: 71;
+      --end: 100;
+    }
+
+    &::after,
+    & > .sudio-section::after {
+      translate: 0 var(--contact-offset);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      view-timeline-name: --contact;
+
+      &::after,
+      & > .sudio-section::before,
+      & > .sudio-section::after {
+        --rise-remaining: clamp(
+          0,
+          (var(--end) - var(--contact-progress, 100)) /
+            (var(--end) - var(--start)),
+          1
+        );
+
+        opacity: calc(1 - 0.4 * var(--rise-remaining));
+        transform: translateY(calc(var(--rise) * var(--rise-remaining)));
+
+        @supports (animation-timeline: --contact) and
+          (animation-range: entry-crossing 0%) {
+          animation: sudio-contact-rise auto linear both;
+          animation-timeline: --contact;
+          animation-range: entry-crossing calc(var(--start) * 1%) entry-crossing
+            calc(var(--end) * 1%);
+        }
+      }
     }
   }
 
@@ -278,6 +510,70 @@
     @apply min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .sudio-project-desk,
+    .sudio-offer-art,
+    .sudio-faq-art {
+      --desk-rise: -2.8125rem;
+      --desk-range: var(--descending-range);
+
+      @variant md {
+        --desk-rise: -4.6875rem;
+      }
+
+      @variant lg {
+        --desk-rise: -6.875rem;
+      }
+    }
+
+    /* Keep playback controls clear of the content above the videos. */
+    .sudio-offer-art,
+    .sudio-faq-art {
+      clip-path: inset(-1.5rem 0 0);
+
+      @variant md {
+        clip-path: inset(-2.5rem 0 0);
+      }
+
+      @variant lg {
+        clip-path: inset(-3.75rem 0 0);
+      }
+    }
+
+    .sudio-offer-art {
+      @variant lg {
+        clip-path: inset(-4.75rem 0 0);
+      }
+    }
+
+    .sudio-phone {
+      --desk-rise: -2.8125rem;
+
+      @variant md {
+        --desk-rise: -3.125rem;
+      }
+
+      @variant lg {
+        --desk-rise: -4.375rem;
+      }
+    }
+
+    /* Keep the measured box stationary and move its artwork and controls together. */
+    :is(.sudio-project-desk, .sudio-offer-art, .sudio-faq-art, .sudio-phone) {
+      view-timeline-name: --desk;
+
+      & > * {
+        translate: 0 calc(var(--desk-rise) * var(--desk-remaining, 0));
+
+        @supports (timeline-scope: --desk) and (animation-range: entry) {
+          animation: sudio-desk-rise auto linear both;
+          animation-timeline: --desk;
+          animation-range: var(--desk-range, entry 0% entry 100%);
+        }
+      }
+    }
+  }
+
   .sudio-offer-art,
   .sudio-faq-art {
     @apply mx-auto w-full max-w-73 lg:mx-0 lg:max-w-none;
@@ -292,7 +588,7 @@
   }
 
   .sudio-faq-art {
-    @apply md:max-w-122.5 lg:-ml-9.5 lg:w-[106.74%] lg:max-w-none;
+    @apply md:max-w-122.5 lg:mt-4 lg:-ml-9.5 lg:w-[106.74%] lg:max-w-none;
   }
 
   .sudio-contact {
@@ -385,5 +681,61 @@
     a {
       @apply underline underline-offset-4;
     }
+  }
+}
+
+@keyframes sudio-project-arc {
+  from {
+    opacity: 0.6;
+    translate: 0 var(--arc-start);
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0%;
+  }
+}
+
+@keyframes sudio-project-dots {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(var(--dots-hold));
+  }
+}
+
+@keyframes sudio-faq-slide {
+  from {
+    opacity: 0.5;
+    translate: 0 var(--faq-rise);
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes sudio-contact-rise {
+  from {
+    opacity: 0.6;
+    transform: translateY(var(--rise));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sudio-desk-rise {
+  from {
+    translate: 0 var(--desk-rise);
+  }
+
+  to {
+    translate: 0 0;
   }
 }
