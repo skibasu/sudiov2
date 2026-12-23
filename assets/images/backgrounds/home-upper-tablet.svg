@@ -1,0 +1,19 @@
+<svg width="744" height="1133" viewBox="0 0 744 1133" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<path id="Rytm &#194;&#183; od g&#195;&#179;ry" d="M474 -20C671 164 720 317 551 502L604 515C786 351 763 133 617 -20H474Z" fill="url(#paint2_linear_0_1)"/>
+<path id="Odbicie przy laptopie" d="M389 489C400 416 453 349 548 335L553 370C481 379 437 430 422 481L389 489Z" fill="url(#paint4_linear_0_1)"/>
+</g>
+<defs>
+<linearGradient id="paint2_linear_0_1" x1="551.859" y1="1.4" x2="823.77" y2="296.449" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF893C" stop-opacity="0.93"/>
+<stop offset="0.38" stop-color="#FFAD64" stop-opacity="0.95"/>
+<stop offset="0.74" stop-color="#F7C470" stop-opacity="0.94"/>
+<stop offset="1" stop-color="#C4E67E" stop-opacity="0.9"/>
+</linearGradient>
+<linearGradient id="paint4_linear_0_1" x1="421.8" y1="335" x2="467.454" y2="449.488" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFAD64" stop-opacity="0.06"/>
+<stop offset="0.56" stop-color="#FFAD64" stop-opacity="0.31"/>
+<stop offset="1" stop-color="#FFDFBB" stop-opacity="0.04"/>
+</linearGradient>
+</defs>
+</svg>

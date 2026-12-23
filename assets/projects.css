@@ -39,9 +39,8 @@
     @apply w-full overflow-hidden rounded-sudio-16 aspect-sudio-project;
   }
 
-  :where(.sudio-project) > .sudio-preview,
-  .sudio-slider {
-    @apply col-span-full row-start-3 mt-2 min-w-0 md:mt-3 lg:col-span-1 lg:mt-0 lg:col-start-3 lg:row-span-3 lg:row-start-1 lg:self-center;
+  :where(.sudio-project) > .sudio-preview {
+    @apply col-span-full row-start-3 mt-2 min-w-0 md:mt-3 lg:col-span-1 lg:mt-0 lg:col-start-3 lg:row-span-3 lg:row-start-1;
   }
 
   .sudio-preview {
@@ -133,8 +132,81 @@
     }
   }
 
+  .sudio-project-panel {
+    @apply hidden col-span-full row-start-3 mt-2 min-w-0 md:mt-3;
+
+    --controls-gap: 1rem;
+    --panel-top: calc(var(--spacing-sudio-home-nav) + 1rem);
+    --panel-space: calc(var(--panel-top) + 1rem);
+
+    @variant md {
+      --controls-gap: 1.5rem;
+    }
+  }
+
+  .sudio-gallery[data-carousel] .sudio-project-panel {
+    @apply grid;
+  }
+
   .sudio-slider {
-    @apply hidden gap-2 md:gap-3;
+    @apply grid w-full min-w-0 justify-self-center;
+
+    gap: var(--controls-gap);
+    max-width: max(
+      10rem,
+      (100svh - var(--panel-space) - var(--controls-gap) - 2.75rem) * 688 / 338
+    );
+  }
+
+  @variant lg {
+    .sudio-gallery[data-carousel] {
+      @apply mt-0;
+
+      grid-template-rows:
+        calc(var(--project-heading-height, 5rem) + 2rem)
+        auto auto 1fr;
+
+      .sudio-split-heading {
+        @apply col-span-2 row-start-1 flex flex-col items-start justify-center;
+      }
+
+      .sudio-counter {
+        @apply col-start-1 row-start-2;
+      }
+
+      .sudio-project {
+        @apply row-start-3;
+      }
+
+      .sudio-project-desk {
+        @apply row-start-4;
+      }
+
+      .sudio-project-panel {
+        @apply col-start-3 col-end-4 row-start-1 row-end-5 mt-0 gap-10;
+
+        --controls-gap: 2rem;
+        --panel-space: calc(
+          max(var(--panel-top), min(var(--panel-inset, 9rem), 24svh)) +
+            var(--project-heading-height, 5rem) + 3.5rem
+        );
+
+        grid-template-rows: var(--project-heading-height, 5rem) auto;
+
+        @media (prefers-reduced-motion: no-preference) {
+          position: sticky;
+          top: var(--panel-top);
+        }
+
+        > p {
+          @apply m-0 flex min-h-20 items-center self-center border-0 border-l-sudio-focus border-solid border-sudio-project-rule pl-5;
+        }
+
+        .sudio-slider {
+          @apply row-start-2;
+        }
+      }
+    }
   }
 
   .sudio-controls {
@@ -143,10 +215,6 @@
 
   .sudio-description {
     @apply mt-4 md:mt-5 lg:mt-4 lg:max-w-111;
-  }
-
-  .sudio-gallery[data-carousel] .sudio-slider {
-    @apply grid;
   }
 
   .sudio-track button {

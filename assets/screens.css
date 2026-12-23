@@ -36,15 +36,32 @@
   #home.sudio-screen {
     --continuation: url('./images/backgrounds/continuations/home-mobile.svg');
     --hero-artwork: url('./images/backgrounds/home-mobile.svg');
+    --hero-upper: url('./images/backgrounds/home-upper-mobile.svg');
+    --hero-lower: url('./images/backgrounds/continuations/home-lower-mobile.svg');
+    --hero-lines: url('./images/backgrounds/continuations/home-lines-mobile.svg');
+    --hero-dots: url('./images/backgrounds/home-dots-mobile.svg');
+    --hero-scale: 0.4;
+
+    view-timeline-name: --hero;
 
     @variant md {
       --continuation: url('./images/backgrounds/continuations/home-tablet.svg');
       --hero-artwork: url('./images/backgrounds/home-tablet.svg');
+      --hero-upper: url('./images/backgrounds/home-upper-tablet.svg');
+      --hero-lower: url('./images/backgrounds/continuations/home-lower-tablet.svg');
+      --hero-lines: url('./images/backgrounds/continuations/home-lines-tablet.svg');
+      --hero-dots: url('./images/backgrounds/home-dots-tablet.svg');
+      --hero-scale: 0.6;
     }
 
     @variant lg {
       --continuation: url('./images/backgrounds/continuations/home-desktop.svg');
       --hero-artwork: url('./images/backgrounds/home-desktop.svg');
+      --hero-upper: url('./images/backgrounds/home-upper-desktop.svg');
+      --hero-lower: url('./images/backgrounds/continuations/home-lower-desktop.svg');
+      --hero-lines: url('./images/backgrounds/continuations/home-lines-desktop.svg');
+      --hero-dots: url('./images/backgrounds/home-dots-desktop.svg');
+      --hero-scale: 1;
     }
 
     &::before,
@@ -58,6 +75,93 @@
       content: '';
       background-image: var(--hero-artwork);
       background-size: 100% 100%;
+    }
+  }
+
+  .sudio-hero-layers {
+    @apply pointer-events-none absolute inset-0 -z-10;
+
+    opacity: var(--hero-background-opacity, 1);
+
+    & > span {
+      @apply absolute inset-0 bg-no-repeat;
+
+      background-size: 100% 100%;
+    }
+
+    .sudio-hero-upper {
+      --drift: -5rem;
+
+      background-image: var(--hero-upper);
+    }
+
+    .sudio-hero-lower {
+      --drift: -3rem;
+
+      bottom: -100%;
+      background-image: var(--hero-lower);
+    }
+
+    .sudio-hero-lines {
+      --drift: -1.5rem;
+
+      bottom: -100%;
+      background-image: var(--hero-lines);
+    }
+
+    .sudio-hero-dots {
+      --drift: 2rem;
+
+      background-image: var(--hero-dots);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #home.sudio-screen {
+      --hero-reserve: calc(4.5rem * var(--hero-scale));
+
+      /* Keep the original layout while the desk moves into the next section’s padding. */
+      padding-bottom: var(--hero-reserve);
+
+      &::before,
+      .sudio-hero-layers {
+        bottom: var(--hero-reserve);
+      }
+
+      &::after {
+        bottom: calc(-100% + 2 * var(--hero-reserve));
+      }
+
+      .sudio-hero-layers > span {
+        --hero-shift: calc(var(--drift) * var(--hero-scale));
+      }
+
+      .sudio-hero-desk,
+      .sudio-services {
+        --hero-shift: calc(var(--hero-reserve) + 3rem * var(--hero-scale));
+        --hero-end: 80%;
+        --hero-speed: 1.25;
+
+        @variant md {
+          --hero-end: 50%;
+          --hero-speed: 2;
+        }
+      }
+
+      :is(.sudio-hero-layers > span, .sudio-hero-desk, .sudio-services) {
+        translate: 0
+          calc(
+            var(--hero-shift) *
+              min(1, var(--hero-progress, 0) * var(--hero-speed, 1))
+          );
+
+        @supports (animation-timeline: --hero) and
+          (animation-range: exit-crossing 0%) {
+          animation: sudio-hero-drift auto linear both;
+          animation-timeline: --hero;
+          animation-range: exit-crossing 0% exit-crossing var(--hero-end, 100%);
+        }
+      }
     }
   }
 
@@ -737,5 +841,15 @@
 
   to {
     translate: 0 0;
+  }
+}
+
+@keyframes sudio-hero-drift {
+  from {
+    translate: 0 0;
+  }
+
+  to {
+    translate: 0 var(--hero-shift);
   }
 }

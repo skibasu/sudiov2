@@ -34,11 +34,13 @@
       </article>
     {% endfor %}
     {% if projects|length > 1 %}
-      <div class="sudio-slider">
-        <div class="sudio-controls" role="group" aria-label="Wybór realizacji">
-          {% include 'Components/Projects/_arrow.twig' with {next: false} only %}
-          {% include 'Components/SliderIndicator/index.twig' with {position: 1, count: projects|length, gallery: true} only %}
-          {% include 'Components/Projects/_arrow.twig' with {next: true} only %}
+      <div class="sudio-project-panel">
+        <div class="sudio-slider">
+          <div class="sudio-controls" role="group" aria-label="Wybór realizacji">
+            {% include 'Components/Projects/_arrow.twig' with {next: false} only %}
+            {% include 'Components/SliderIndicator/index.twig' with {position: 1, count: projects|length, gallery: true} only %}
+            {% include 'Components/Projects/_arrow.twig' with {next: true} only %}
+          </div>
         </div>
       </div>
     {% endif %}

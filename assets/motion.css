@@ -120,7 +120,7 @@
       @apply pt-sudio-home-nav;
     }
 
-    .sudio-hero-art {
+    .sudio-hero-desk {
       @variant lg {
         mask-image: linear-gradient(black 93%, transparent);
       }
