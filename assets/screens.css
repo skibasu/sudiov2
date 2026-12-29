@@ -723,6 +723,18 @@
   .sudio-contact-fields {
     @apply grid min-w-0 gap-4 md:gap-6 lg:gap-5;
 
+    [aria-invalid='true']:not(:focus) {
+      @apply border-sudio-focus! border-sudio-error-border! bg-sudio-error-bg!;
+    }
+
+    [role='status']:not(:empty) {
+      @apply rounded-sudio-10 bg-sudio-hover px-4 py-3 text-sudio-text;
+
+      &[data-state='error'] {
+        @apply bg-sudio-error-bg text-sudio-error-text;
+      }
+    }
+
     @variant lg {
       grid-template-columns: 45% minmax(0, 1fr);
 

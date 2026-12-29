@@ -4,16 +4,37 @@ namespace Flynt\Components\Contact;
 
 use Flynt\FrontPage\Fields;
 
+require_once __DIR__ . '/photos.php';
+require_once __DIR__ . '/submit.php';
+
 function getACFLayout(): array
 {
+    $defaults = (require get_template_directory() . '/config/front-page.php')['sections']['contact']['form'];
+    $text = static fn(string $key, string $label, array $values): array => Fields\field($key, $label, 'text', [
+        'required' => 1,
+        'default_value' => $values[$key],
+        'wrapper' => ['width' => 50],
+    ]);
     $inputs = [];
     foreach (['name' => 'First Name', 'email' => 'Email', 'company' => 'Company', 'message' => 'Message'] as $name => $label) {
-        $inputs[] = Fields\field($name, $label, 'group', [
-            'sub_fields' => [
-                Fields\field('label', 'Label', 'text', ['wrapper' => ['width' => 50]]),
-                Fields\field('placeholder', 'Placeholder', 'text', ['wrapper' => ['width' => 50]]),
-            ],
-        ]);
+        $values = $defaults[$name];
+        $fields = [
+            Fields\field('label', 'Label'),
+            Fields\field('placeholder', 'Mobile and Tablet Placeholder', 'text', ['wrapper' => ['width' => 50]]),
+            Fields\field('desktopPlaceholder', 'Desktop Placeholder', 'text', [
+                'default_value' => $values['desktopPlaceholder'],
+                'wrapper' => ['width' => 50],
+            ]),
+        ];
+        if ($name !== 'company') {
+            $fields[] = $text('requiredMessage', 'Required Field Error', $values);
+        }
+        $fields[] = $text('invalidMessage', 'Invalid Value Error', $values);
+        if ($name === 'message') {
+            $fields[] = $text('tooShortMessage', 'Too Short Error', $values);
+            $fields[] = $text('tooLongMessage', 'Too Long Error', $values);
+        }
+        $inputs[] = Fields\field($name, $label, 'group', ['sub_fields' => $fields]);
     }
 
     return Fields\section('contact', [
@@ -24,15 +45,38 @@ function getACFLayout(): array
         Fields\field('form', 'Form', 'group', [
             'sub_fields' => [
                 ...$inputs,
-                Fields\field('buttonLabel', 'Button Label'),
-                Fields\field('successMessage', 'Success Message'),
-                Fields\field('errorMessage', 'Error Message'),
+                Fields\field('photos', 'Photos', 'group', [
+                    'sub_fields' => [
+                        $text('label', 'Add Photos Label', $defaults['photos']),
+                        $text('remove', 'Remove Label', $defaults['photos']),
+                        $text('hint', 'File Requirements', $defaults['photos']),
+                        $text('limit', 'Photo Count Error', $defaults['photos']),
+                        $text('format', 'File Format Error', $defaults['photos']),
+                        $text('size', 'File Size Error', $defaults['photos']),
+                        $text('upload', 'Upload Error', $defaults['photos']),
+                    ],
+                ]),
+                $text('buttonLabel', 'Button Label', $defaults),
+                $text('sendingLabel', 'Sending Label', $defaults),
+                $text('successMessage', 'Success Message', $defaults),
+                $text('errorMessage', 'Error Message', $defaults),
+                $text('expiredMessage', 'Session Expired Error', $defaults),
             ],
         ]),
     ]);
 }
 
 add_filter('Flynt/addComponentData?name=Contact', function (array $data): array {
+    $data['endpoint'] = admin_url('admin-ajax.php');
+    $data['nonce'] = wp_create_nonce('sudio_contact');
+    $data['limits'] = LIMITS;
+    $data['photoLimits'] = [
+        'count' => PHOTO_LIMIT,
+        'bytes' => PHOTO_BYTES,
+        'total' => TOTAL_BYTES,
+        'accept' => implode(',', array_keys(PHOTO_TYPES)),
+    ];
+    $data['messageMin'] = MESSAGE_MIN;
     $data['details'] = [];
     foreach (['email' => 'E-MAIL', 'phone' => 'TELEFON', 'location' => 'LOKALIZACJA'] as $field => $label) {
         $value = \Flynt\Utils\Options::getGlobal('Contact', $field);
