@@ -9,7 +9,7 @@ return <<<'HTML'
 <p>Administratorem danych osobowych jest [pełna nazwa firmy lub imię i nazwisko, adres] działający pod marką Sudio. W sprawach związanych z prywatnością napisz na <a href="mailto:hello@sudio.pl">hello@sudio.pl</a>.</p>
 
 <h2>Co się dzieje, gdy kontaktujesz się z Sudio?</h2>
-<p>Gdy piszesz lub dzwonisz, przetwarzam Twój adres e-mail lub numer telefonu oraz informacje, które przekazujesz w rozmowie. Mogą to być imię, nazwa firmy i opis projektu. Podanie danych jest dobrowolne, ale bez danych kontaktowych mogę nie być w stanie odpowiedzieć.</p>
+<p>Wiadomości z formularza kontaktowego trafiają na moją skrzynkę za pośrednictwem usługi Resend. Gdy piszesz lub dzwonisz, przetwarzam Twój adres e-mail lub numer telefonu oraz informacje, które przekazujesz w rozmowie. Mogą to być imię, nazwa firmy, opis projektu i opcjonalnie załączone zdjęcia. Podanie danych jest dobrowolne, ale bez danych kontaktowych mogę nie być w stanie odpowiedzieć.</p>
 <p>Jeśli prosisz o wycenę lub przygotowanie oferty przed zawarciem umowy z Tobą, podstawą przetwarzania jest art. 6 ust. 1 lit. b RODO. W pozostałych sprawach odpowiadam na wiadomości na podstawie mojego prawnie uzasadnionego interesu, którym jest prowadzenie korespondencji (art. 6 ust. 1 lit. f RODO).</p>
 <p>Korespondencję przechowuję do zakończenia sprawy. Jeśli jest niezbędna do ustalenia, dochodzenia lub obrony roszczeń, mogę zachować potrzebne informacje do czasu przedawnienia roszczeń na podstawie art. 6 ust. 1 lit. f RODO.</p>
 

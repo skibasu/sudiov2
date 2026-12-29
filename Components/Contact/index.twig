@@ -2,20 +2,40 @@
   <div class="lg:max-w-165">
     {% include 'templates/_heading.twig' with {title: title, subtitle: subtitle} only %}
   </div>
-  <div role="form" aria-label="{{ title|e }}" class="sudio-contact-fields">
+  <form class="sudio-contact-fields" method="post" enctype="multipart/form-data" action="{{ endpoint|e('esc_url') }}" aria-label="{{ title|e('html_attr') }}"
+    data-success="{{ form.successMessage|e('html_attr') }}"
+    data-sending="{{ form.sendingLabel|e('html_attr') }}"
+    data-expired="{{ form.expiredMessage|e('html_attr') }}"
+    data-error="{{ form.errorMessage|e('html_attr') }}">
+    {% set autocomplete = {name: 'given-name', email: 'email', company: 'organization'} %}
     {% for key in ['name', 'email', 'company', 'message'] %}
       {% include 'Components/Field/index.twig' with {
         id: 'contact-' ~ key,
+        name: key,
+        required: key != 'company',
+        maxlength: limits[key],
+        minlength: key == 'message' ? messageMin : null,
+        tooShortMessage: form[key].tooShortMessage|default(''),
+        tooLongMessage: form[key].tooLongMessage|default(''),
+        autocomplete: autocomplete[key]|default(''),
         label: form[key].label,
         placeholder: form[key].placeholder,
+        desktopPlaceholder: form[key].desktopPlaceholder,
+        requiredMessage: form[key].requiredMessage|default(''),
+        invalidMessage: form[key].invalidMessage,
         visibleLabel: true,
-        type: key == 'message' ? 'textarea' : 'text'
+        type: key == 'message' ? 'textarea' : (key == 'email' ? 'email' : 'text')
       } only %}
     {% endfor %}
+    {% include 'Components/Contact/photos.twig' with {photos: form.photos, limits: photoLimits} only %}
     {% if form.buttonLabel %}
-      {% include 'Components/Button/index.twig' with {label: form.buttonLabel, disabled: true} only %}
+      {% include 'Components/Button/index.twig' with {label: form.buttonLabel, submit: true, disabled: true} only %}
     {% endif %}
-  </div>
+    <input type="hidden" name="action" value="sudio_contact">
+    <input type="hidden" name="nonce" value="{{ nonce|e('html_attr') }}">
+    <label hidden aria-hidden="true">Zostaw to pole puste<input name="website" tabindex="-1" autocomplete="off"></label>
+    <p role="status" aria-atomic="true" class="m-0 text-sudio-label data-[state=error]:text-sudio-caption font-normal empty:hidden"></p>
+  </form>
   <div class="sudio-contact-aside">
     {% if details %}
       {% if detailsTitle %}

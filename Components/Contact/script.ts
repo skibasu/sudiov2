@@ -1,11 +1,13 @@
 import { trackDesk } from '../../assets/scripts/trackDesk'
+import { initForm } from './form'
 
 export default function init(component: HTMLElement) {
+  const events = new AbortController()
+  initForm(component, events.signal)
   const section = component.closest<HTMLElement>('#kontakt')
-  if (!section) return
+  if (!section) return () => events.abort()
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  const events = new AbortController()
   trackDesk(component.querySelector('.sudio-phone'), reduced, events.signal)
 
   if (

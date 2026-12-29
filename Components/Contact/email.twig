@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nowa wiadomość z formularza Sudio</title>
+  </head>
+  <body style="margin:0;background:#f3f5f7;color:#0b1e2d;font-family:Arial,sans-serif">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+      <tr>
+        <td align="center" style="padding:2rem 1rem">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:38rem;background:#fff;border-radius:1rem;text-align:left">
+            <tr>
+              <td style="padding:2rem;border-bottom:0.25rem solid #b9f500">
+                <img src="{{ logo|e('esc_url') }}" width="142" height="42" alt="Sudio" style="display:block">
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:2rem;line-height:1.55;overflow-wrap:anywhere;word-break:break-word">
+                <h1 style="margin:0 0 1rem;font-size:1.5rem">Nowa wiadomość z formularza</h1>
+                <strong>{{ name|e }}</strong><br>
+                {% if company %}{{ company|e }}<br>{% endif %}
+                <a href="mailto:{{ email|e('html_attr') }}" style="color:#0b1e2d">{{ email|e }}</a>
+                <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:0.0625rem solid #d5dce5">{{ message|e|nl2br }}</div>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

@@ -98,7 +98,7 @@ Stany interaktywne korzystają z wariantów Tailwind `hover:`, `focus-visible:`,
 
 - Kod motywu piszemy po angielsku. Dotyczy to nazw plików, zmiennych, funkcji, klas, komponentów, kluczy, komentarzy i komunikatów technicznych.
 - Interfejs administracyjny WordPressa i ACF jest po angielsku. Obejmuje nazwy grup i pól, etykiety, opisy, instrukcje, podpowiedzi edytora, opcje wyboru, przyciski, komunikaty walidacji i ustawienia.
-- Treść strony pozostaje po polsku, również gdy jest zapisana jako wartość początkowa w kodzie lub edytowana w ACF. Przykładowo pole `Success Message` zawiera tekst „Dziękuję za wiadomość”. Polskie etykiety menu i adresy kotwic są niezależne od nazw w panelu.
+- Treść strony pozostaje po polsku, również gdy jest zapisana jako wartość początkowa w kodzie lub edytowana w ACF. Przykładowo pole `Success Message` zawiera tekst „Dziękuję za wiadomość! Odpowiem tak szybko, jak tylko mogę. 🙂”. Polskie etykiety menu i adresy kotwic są niezależne od nazw w panelu.
 - Dokumentację projektu, w tym pliki `.md`, piszemy po polsku. Nazwy elementów panelu i identyfikatory przytaczamy w oryginalnym brzmieniu.
 
 ## Jedna strona i edycja ACF
@@ -117,7 +117,7 @@ Panel obsługuje jeden użytkownik z rolą Administrator. Edytuje treść i usta
 | Projects | Title, Subtitle, Projects (Project Name, Category, Description, Main Image, Laptop Screenshot, Tablet Screenshot, Mobile Screenshot, Button Label, Button URL). |
 | Offer | Title, Subtitle, Project Steps (Step Title, Description, Highlight Step). |
 | FAQ | Title, Subtitle, Button, Questions and Answers (Question, Answer, Open by Default). |
-| Contact | Title, Subtitle, Image, Contact Details Heading, Form (Label, Placeholder, Button Label, Success Message, Error Message). |
+| Contact | Title, Subtitle, Image, Contact Details Heading, Form (Label, Mobile and Tablet Placeholder, Desktop Placeholder, Required Field Error, Invalid Value Error, Button Label, Sending Label, Success Message, Error Message, Session Expired Error). |
 | General Settings → Contact | Public Email, Phone, Location, Form Recipient. Po wdrożeniu wysyłki formularz będzie kierował wiadomości na adres z pola „Form Recipient”. Karta kontaktowa pokazuje adres z pola „Public Email”. |
 
 Używamy opisowych pól na tytuł, podtytuł, tekst, etykietę i cel przycisku, media oraz listy. WYSIWYG rezerwujemy dla treści wymagających swobodnego formatowania. Teksty domyślne i początkowe wiersze pochodzą z odpowiednich ramek Figmy. Wartości początkowe wprowadzamy przy pierwszej inicjalizacji. Kolejne uruchomienia zachowują edycje administratora, w tym świadomie wyczyszczone pole i usunięty wiersz FAQ.
@@ -127,15 +127,18 @@ Używamy opisowych pól na tytuł, podtytuł, tekst, etykietę i cel przycisku, 
 Wymagania do wdrożenia po etapie 3 obejmują cały proces od wypełnienia pól po wysłanie wiadomości do Sudio.
 
 1. **Wysyłka AJAX.** Formularz wysyła dane bez przeładowania strony i bez zmiany pozycji przewijania.
-2. **Walidacja.** Przeglądarka i serwer niezależnie sprawdzają wymagane pola oraz format adresu e-mail. Błędy pokazujemy przy odpowiednich polach. Serwer odrzuca niepoprawne zgłoszenia przed wysyłką.
+2. **Walidacja.** Przeglądarka i serwer niezależnie sprawdzają wymagane pola oraz format adresu e-mail. Po ostatniej kropce w domenie muszą wystąpić co najmniej dwa znaki. Wiadomość musi zawierać od 10 do 10 000 znaków po pominięciu białych znaków na początku i końcu. Licznik pod wiadomością aktualizuje się podczas edycji i wraca do zera po udanej wysyłce. Wklejonego tekstu nie przycinamy. Komunikaty o długości administrator edytuje w Contact → Form → Message → Too Short Error i Too Long Error. Podczas wpisywania pokazujemy i usuwamy błędy przy edytowanym polu po każdej zmianie wartości. Przy próbie wysłania sprawdzamy także nietknięte pola i przenosimy fokus do pierwszego błędu. Serwer odrzuca niepoprawne zgłoszenia przed wysyłką.
 3. **Ochrona przed spamem.** Ukryte pole honeypot pomijamy w kolejności przechodzenia klawiszem Tab i ukrywamy przed czytnikami ekranu. Jeśli pole jest wypełnione, serwer pomija wysyłkę.
-4. **Przycisk wysyłki.** Podczas oczekiwania na odpowiedź przycisk pokazuje animowany wskaźnik i blokuje ponowne wysłanie. Przy ograniczonym ruchu pokazujemy statyczny stan wysyłania.
-5. **Komunikaty.** Sukces i błąd sygnalizujemy przy formularzu zgodnie z typografią, kolorami i odstępami Sudio. Czytnik ekranu ogłasza wynik wysyłki.
+4. **Przycisk wysyłki.** Podczas oczekiwania na odpowiedź przycisk wyświetla „Wysyłanie…”, powtarza efekt światła z najechania kursorem i blokuje ponowne wysłanie. Przy ograniczonym ruchu pokazujemy statyczny stan wysyłania.
+5. **Komunikaty.** Sukces i błąd sygnalizujemy przy formularzu zgodnie z typografią, kolorami i odstępami Sudio. Tekst błędów przy polach, błędów wysyłki i potwierdzenia ma grubość 400 (Regular). Czytnik ekranu ogłasza wynik wysyłki.
 6. **Wiadomość HTML.** WordPress wysyła wiadomość przez `wp_mail()` i wtyczkę Resend. Szablon zawiera logo Sudio, czytelnie ułożone dane kontaktowe klienta oraz treść wiadomości. Dane z formularza wyświetlamy jako tekst z zachowaniem podziału na akapity.
 7. **Odbiorca.** Serwer pobiera adres z edytowalnego pola General Settings → Contact → Form Recipient, niezależnie od adresu pokazanego na stronie.
 8. **Odpowiedź do klienta.** W nagłówku `Reply-To` ustawiamy zweryfikowany pod względem formatu adres e-mail klienta. Nadawcą pozostaje adres skonfigurowany we wtyczce Resend.
+9. **Zdjęcia.** Pod wiadomością wyświetlamy spinacz, przycisk „Dodaj zdjęcia”, licznik i listę nazw z przyciskiem „Usuń”. Zdjęcia są opcjonalne. Można je dodawać partiami do 5 plików JPG, PNG lub WebP po maksymalnie 5 MB i 15 MB łącznie. Przeglądarka i serwer sprawdzają limity. Serwer sprawdza też zawartość plików. Zdjęcia trafiają jako załączniki do wiadomości, bez zapisu w bibliotece mediów. Po błędzie wysyłki użytkownik zachowuje wybór, po sukcesie lista się zeruje. Etykiety i komunikaty edytujemy w Contact → Form → Photos.
 
-Po potwierdzeniu wysyłki przez serwer formularz pokazuje tekst pola ACF „Success Message” z grupy Contact → Form. Domyślna treść to „Dziękuję za wiadomość”. Po błędzie formularz zachowuje wpisane dane i pozwala ponowić wysyłkę. Jeśli błąd zwraca niepusty `error.message` przeznaczony dla użytkownika, wyświetlamy go jako tekst. W pozostałych przypadkach wyświetlamy „Nie udało się wysłać wiadomości. Spróbuj ponownie”.
+W Contact → Form administrator edytuje oddzielnie etykietę i podpowiedzi dla telefonu z tabletem oraz dla desktopu. Każde pole ma własny komunikat „Invalid Value Error”, a pola wymagane także „Required Field Error”. Te same teksty obowiązują przy walidacji w przeglądarce i po odpowiedzi serwera.
+
+Podczas wysyłki wyświetlamy „Sending Label”. Po potwierdzeniu wysyłki przez serwer formularz pokazuje „Success Message”. Po błędzie zachowuje wpisane dane i pozwala ponowić próbę. Przy wygaśnięciu sesji pokazujemy „Session Expired Error”, a przy pozostałych błędach wysyłki „Error Message”. Wszystkie teksty pochodzą z ACF, a wartości początkowe z `config/front-page.php`.
 
 ### Stopka i polityka prywatności
 

@@ -127,15 +127,27 @@
     }
   }
 
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  @keyframes sudio-button-shine {
+    from {
+      transform: translateX(-120%);
+    }
+
+    to {
+      transform: translateX(120%);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
     .sudio-button {
+      --shine: 0.68s cubic-bezier(0.22, 0.68, 0.25, 1);
+
       @apply relative isolate overflow-hidden;
 
       &::after {
         @apply pointer-events-none absolute inset-0 -z-10;
 
         content: '';
-        transition: transform 0.68s cubic-bezier(0.22, 0.68, 0.25, 1);
+        transition: transform var(--shine);
         transform: translateX(-120%);
         background: linear-gradient(
           110deg,
@@ -145,12 +157,21 @@
         );
       }
 
-      &:hover::after,
-      &.is-hover::after {
-        transform: translateX(120%);
+      &[aria-busy='true']::after {
+        transition: none;
+        animation: sudio-button-shine var(--shine) infinite;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        &:hover::after,
+        &.is-hover::after {
+          transform: translateX(120%);
+        }
       }
     }
+  }
 
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .sudio-services > div {
       transition: translate 0.55s cubic-bezier(0.19, 1, 0.22, 1);
 
