@@ -1,5 +1,53 @@
+import { trackDesk } from '../../assets/scripts/trackDesk'
 import EmblaCarousel from 'embla-carousel'
 import { projectMotion } from './animation'
+
+// Use one sticky grid item for the entire desktop preview. No scroll listener is needed.
+function setupPanel(gallery: HTMLElement, signal: AbortSignal) {
+  const panel = gallery.querySelector<HTMLElement>('.sudio-project-panel')!
+  const heading = gallery.previousElementSibling
+  if (!heading?.matches('.sudio-split-heading')) return
+  const subtitle = heading.querySelector('p')
+  const section = gallery.closest('.sudio-section')
+  const desktop = matchMedia('(min-width: 67.5rem)')
+
+  const restore = () => {
+    if (subtitle) heading.append(subtitle)
+    gallery.before(heading)
+  }
+  const arrange = () => {
+    if (desktop.matches) {
+      gallery.prepend(heading)
+      if (subtitle) panel.prepend(subtitle)
+    } else {
+      restore()
+    }
+  }
+  arrange()
+  desktop.addEventListener('change', arrange, { signal })
+
+  const observer = new ResizeObserver(() => {
+    if (section)
+      gallery.style.setProperty(
+        '--panel-inset',
+        getComputedStyle(section).paddingTop
+      )
+    const height = Math.max(
+      heading.getBoundingClientRect().height,
+      subtitle?.offsetHeight ?? 0
+    )
+    gallery.style.setProperty('--project-heading-height', `${height}px`)
+  })
+  if (section) observer.observe(section)
+  observer.observe(heading)
+  if (subtitle) observer.observe(subtitle)
+  signal.addEventListener('abort', () => {
+    observer.disconnect()
+    gallery.style.removeProperty('--project-heading-height')
+    gallery.style.removeProperty('--panel-inset')
+    restore()
+  })
+}
 
 export default function init(gallery: HTMLElement) {
   const projects = Array.from(
@@ -29,6 +77,8 @@ export default function init(gallery: HTMLElement) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const events = new AbortController()
   const { signal } = events
+  setupPanel(gallery, signal)
+  trackDesk(gallery.querySelector('.sudio-project-desk'), reduced, signal)
   const api = EmblaCarousel(viewport, {
     axis: 'y',
     align: 'center',

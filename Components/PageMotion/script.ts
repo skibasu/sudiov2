@@ -51,7 +51,7 @@ export default function init(host: HTMLElement) {
       finish()
       return
     }
-    const assets = criticalAssets(target, scene.ready[sections.indexOf(target)])
+    const assets = criticalAssets(target)
     if (!needsLoader(host, assets.images)) {
       if (location.hash === '#' + target.id) scene.jump(target)
       void Promise.allSettled(assets.tasks)

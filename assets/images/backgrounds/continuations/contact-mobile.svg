@@ -3,7 +3,6 @@
 <rect id="Porcelana_2" x="-3" y="804" width="734" height="544" fill="url(#paint6_radial_0_1)"/>
 <rect id="Po&#197;&#155;wiata przy telefonie" x="15" y="939" width="450" height="328" fill="url(#paint7_radial_0_1)"/>
 <path id="Rytm &#194;&#183; telefon" d="M433 946C272 970 183 1104 161 1267H193C229 1122 325 1028 431 1013L433 946Z" fill="url(#paint8_linear_0_1)"/>
-<path id="Kontur &#194;&#183; telefon" d="M424 937C259 963 170 1111 152 1267" stroke-width="0.9" stroke-linecap="round" stroke="url(#paint9_linear_0_1)"/>
 <path id="P&#195;&#179;&#197;&#130;cie&#197;&#132; przy podstawie" d="M420 1056C332 1043 257 1114 223 1232L266 1230C293 1157 348 1098 423 1111L420 1056Z" fill="url(#paint10_linear_0_1)"/>
 </g>
 <defs>
@@ -23,11 +22,6 @@
 <stop offset="0.56" stop-color="#F7C470" stop-opacity="0.94"/>
 <stop offset="0.8" stop-color="#FFAD64" stop-opacity="0.93"/>
 <stop offset="1" stop-color="#FF893C" stop-opacity="0.93"/>
-</linearGradient>
-<linearGradient id="paint9_linear_0_1" x1="179.2" y1="1224.1" x2="434.551" y2="1029.41" gradientUnits="userSpaceOnUse">
-<stop stop-color="#F3904A" stop-opacity="0"/>
-<stop offset="0.48" stop-color="#F3904A" stop-opacity="0.38"/>
-<stop offset="1" stop-color="#F3904A" stop-opacity="0.61"/>
 </linearGradient>
 <linearGradient id="paint10_linear_0_1" x1="293" y1="1196.49" x2="405.404" y2="1065.9" gradientUnits="userSpaceOnUse">
 <stop stop-color="#FFDFBB" stop-opacity="0"/>

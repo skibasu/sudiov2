@@ -4,7 +4,6 @@
 <rect id="Morelowe &#197;&#155;wiat&#197;&#130;o_2" x="29" y="1268" width="370" height="216" fill="url(#paint6_radial_0_1)"/>
 <path id="Rytm &#194;&#183; echo" d="M-16 1323C114 1303 170 1384 198 1467L164 1470C137 1408 83 1357 -16 1372V1323Z" fill="url(#paint7_linear_0_1)"/>
 <path id="Rytm &#194;&#183; wahad&#197;&#130;o" d="M-21 1422C128 1416 229 1384 280 1279L302 1281C256 1417 140 1477 -25 1489L-21 1422Z" fill="url(#paint8_linear_0_1)"/>
-<path id="Kontur &#194;&#183; wahad&#197;&#130;o" d="M-23 1501C149 1484 271 1422 311 1279" stroke-width="0.9" stroke-linecap="round" stroke="url(#paint9_linear_0_1)"/>
 </g>
 <defs>
 <radialGradient id="paint5_radial_0_1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(166 1423) scale(368 260)">
@@ -28,11 +27,6 @@
 <stop offset="0.54" stop-color="#F7C470" stop-opacity="0.93"/>
 <stop offset="0.76" stop-color="#C4E67E" stop-opacity="0.68"/>
 <stop offset="1" stop-color="#C4E67E" stop-opacity="0"/>
-</linearGradient>
-<linearGradient id="paint9_linear_0_1" x1="-2.96" y1="1492.12" x2="189.062" y2="1232.11" gradientUnits="userSpaceOnUse">
-<stop stop-color="#F3904A" stop-opacity="0.48"/>
-<stop offset="0.67" stop-color="#FF893C" stop-opacity="0.54"/>
-<stop offset="1" stop-color="#F3904A" stop-opacity="0"/>
 </linearGradient>
 </defs>
 </svg>

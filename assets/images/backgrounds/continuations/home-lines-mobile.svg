@@ -1,0 +1,30 @@
+<svg width="402" height="966" viewBox="0 0 402 1932" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<path id="Kontur &#194;&#183; przy laptopie" d="M367 -16C335 142 300 192 208 242" stroke-width="0.92" stroke-linecap="round" stroke="url(#paint3_linear_0_1)"/>
+<path id="&#197;&#154;wiat&#197;&#130;o nad blatem" d="M-14 218C89 209 159 260 195 334" stroke-width="0.85" stroke-linecap="round" stroke="url(#paint5_linear_0_1)"/>
+<path id="Okr&#196;&#133;g &#194;&#183; refleks" d="M89 340C94 174 320 147 356 313" stroke-width="0.8" stroke-linecap="round" stroke="url(#paint6_linear_0_1)"/>
+<path id="Przej&#197;&#155;cie &#194;&#183; obrys" d="M422 841C334 874 279 949 255 1059" stroke-width="0.85" stroke-linecap="round" stroke="url(#paint10_linear_0_1)"/>
+</g>
+<defs>
+<linearGradient id="paint3_linear_0_1" x1="208" y1="-16" x2="352.171" y2="7.48897" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F3904A" stop-opacity="0.05"/>
+<stop offset="0.45" stop-color="#F3904A" stop-opacity="0.55"/>
+<stop offset="1" stop-color="#FFAD64" stop-opacity="0.13"/>
+</linearGradient>
+<linearGradient id="paint5_linear_0_1" x1="-14" y1="216.971" x2="145.078" y2="292.077" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F3904A" stop-opacity="0.05"/>
+<stop offset="0.45" stop-color="#F3904A" stop-opacity="0.55"/>
+<stop offset="1" stop-color="#FFAD64" stop-opacity="0.13"/>
+</linearGradient>
+<linearGradient id="paint6_linear_0_1" x1="89" y1="201.18" x2="286.47" y2="301.588" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F3904A" stop-opacity="0.05"/>
+<stop offset="0.45" stop-color="#F3904A" stop-opacity="0.55"/>
+<stop offset="1" stop-color="#FFAD64" stop-opacity="0.13"/>
+</linearGradient>
+<linearGradient id="paint10_linear_0_1" x1="293.41" y1="1037.2" x2="449.728" y2="902.483" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F3904A" stop-opacity="0"/>
+<stop offset="0.53" stop-color="#F3904A" stop-opacity="0.45"/>
+<stop offset="1" stop-color="#FF893C" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

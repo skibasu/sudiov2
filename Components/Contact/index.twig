@@ -1,4 +1,4 @@
-<div class="sudio-contact">
+<flynt-component name="Contact" class="sudio-contact">
   <div class="lg:max-w-165">
     {% include 'templates/_heading.twig' with {title: title, subtitle: subtitle} only %}
   </div>
@@ -25,6 +25,10 @@
         {% include 'Components/ContactCard/index.twig' with detail only %}
       {% endfor %}
     {% endif %}
-    {% include 'templates/_image.twig' with {image: image, class: 'sudio-phone', sizes: '(min-width: 67.5rem) 34vw, 16rem'} only %}
+    {% if image %}
+      <div class="sudio-phone">
+        {% include 'templates/_image.twig' with {image: image, sizes: '(min-width: 67.5rem) 34vw, 16rem'} only %}
+      </div>
+    {% endif %}
   </div>
-</div>
+</flynt-component>

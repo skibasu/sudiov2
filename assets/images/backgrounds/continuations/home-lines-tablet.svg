@@ -1,0 +1,31 @@
+<svg width="744" height="1133" viewBox="0 0 744 2266" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<path id="Kontur &#194;&#183; od g&#195;&#179;ry" d="M639 -20C772 123 818 350 626 520" stroke-width="1.1" stroke-linecap="round" stroke="url(#paint3_linear_0_1)"/>
+<path id="Kontur &#194;&#183; &#197;&#155;wiat&#197;&#130;o" d="M401 546C406 339 674 321 724 493" stroke-linecap="round" stroke="url(#paint5_linear_0_1)"/>
+<path id="Kontur &#194;&#183; bok" d="M769 422C657 435 533 560 471 677" stroke-width="1.05" stroke-linecap="round" stroke="url(#paint7_linear_0_1)"/>
+<path id="Przej&#197;&#155;cie &#194;&#183; kontur" d="M772 930C620 976 472 1085 444 1318" stroke-linecap="round" stroke="url(#paint11_linear_0_1)"/>
+</g>
+<defs>
+<linearGradient id="paint3_linear_0_1" x1="681.335" y1="1.6" x2="726.294" y2="489.091" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F3904A" stop-opacity="0.56"/>
+<stop offset="0.46" stop-color="#FF893C" stop-opacity="0.5"/>
+<stop offset="1" stop-color="#F3904A" stop-opacity="0.16"/>
+</linearGradient>
+<linearGradient id="paint5_linear_0_1" x1="401" y1="376.128" x2="641.004" y2="496.773" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F3904A" stop-opacity="0.05"/>
+<stop offset="0.45" stop-color="#F3904A" stop-opacity="0.55"/>
+<stop offset="1" stop-color="#FFAD64" stop-opacity="0.13"/>
+</linearGradient>
+<linearGradient id="paint7_linear_0_1" x1="512.72" y1="654.05" x2="715.06" y2="423.502" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F3904A" stop-opacity="0"/>
+<stop offset="0.49" stop-color="#FF893C" stop-opacity="0.38"/>
+<stop offset="1" stop-color="#F3904A" stop-opacity="0.51"/>
+</linearGradient>
+<linearGradient id="paint11_linear_0_1" x1="473.52" y1="1255.92" x2="797.973" y2="1003.97" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F3904A" stop-opacity="0"/>
+<stop offset="0.38" stop-color="#F3904A" stop-opacity="0.35"/>
+<stop offset="0.75" stop-color="#FF893C" stop-opacity="0.54"/>
+<stop offset="1" stop-color="#FF893C" stop-opacity="0.51"/>
+</linearGradient>
+</defs>
+</svg>

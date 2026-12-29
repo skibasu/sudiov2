@@ -5,7 +5,7 @@
   <div class="{{ classes }}">
 {% endif %}
   {% if icon in ['email', 'phone', 'location'] %}
-    <span aria-hidden="true" class="size-sudio-icon-md shrink-0">
+    <span aria-hidden="true" class="size-sudio-icon-md shrink-0 *:size-full">
       {% include 'assets/images/icons/' ~ icon ~ '.svg' only %}
     </span>
   {% endif %}

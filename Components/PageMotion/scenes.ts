@@ -1,28 +1,17 @@
-import { clamp, rem } from './motion'
-import { backdrops } from './backdrops'
+import { rem } from './motion'
 import { mountHeader } from './header'
-
-// At 80% of a smoothstep fade, 89.6% of the outgoing artwork has faded.
-// Mirror the same curve on entry so reversing scroll needs no direction state.
-function backdropOpacity(travel: number) {
-  const progress = clamp(1 - Math.abs(travel) * 1.8)
-  return progress * progress * (3 - 2 * progress)
-}
 
 export function scenes(host: HTMLElement, sections: HTMLElement[]) {
   const header = mountHeader(host, sections[0])
-  const backgrounds = backdrops(host, sections)
   let bounds: { top: number; height: number }[] = []
-  let unit = rem()
-  let viewport = innerHeight
   const desktop = matchMedia('(min-width: 67.5rem)')
+
   function measure() {
-    unit = rem()
-    viewport = innerHeight
-    // Keep the section title clear of the header at its current height.
+    const unit = rem()
+    // The header and section padding share the same fluid rem scale.
     const clearance =
       header.element.getBoundingClientRect().height +
-      unit * (desktop.matches ? 3 : 1.5)
+      unit * (desktop.matches ? 1.875 : 1.5)
     bounds = sections.map((section, index) => {
       const rect = section.getBoundingClientRect()
       const frame = section.querySelector('.sudio-frame')!
@@ -35,42 +24,17 @@ export function scenes(host: HTMLElement, sections: HTMLElement[]) {
       const next = bounds[index + 1]
       if (next) bound.height = next.top - bound.top
     })
-    backgrounds.panels.forEach((panel) =>
-      panel.style.removeProperty('--overflow')
-    )
   }
 
-  // Scroll depth affects only the artwork, never the foreground.
   function render(immediate = false) {
     const y = Math.max(0, scrollY)
     let active = 0
-    bounds.forEach(({ top, height }, index) => {
-      // Short sections crossfade over their own height so each anchor shows its artwork.
-      const entry = Math.min(viewport, bounds[index - 1]?.height ?? viewport)
-      const exit = Math.min(viewport, height)
-      const entered = clamp(1 + (y - Math.round(top)) / entry)
-      const exited = clamp(1 + (y - Math.round(top + height)) / exit)
-      const travel = exited - (1 - entered)
-      if (entered >= 0.5) active = index
-      // A shared curve stays intact as the two local backgrounds fade.
-      // Ease back to its design position at both section anchors.
-      const strength = desktop.matches ? 2 : 1
-      const shift =
-        Math.abs(travel) < 1 ? Math.sin(Math.PI * travel) * strength : 0
-      sections[index].style.setProperty('--continuation-shift', shift + 'rem')
-      const panel = backgrounds.panels[index]
-      const opacity = backdropOpacity(travel)
-      const hidden = opacity === 0
-      if (panel.hidden !== hidden) panel.hidden = hidden
-      if (hidden) return
-
-      if (height > viewport) {
-        const remaining = Math.max(0, height - viewport - Math.max(0, y - top))
-        panel.style.setProperty('--overflow', remaining / unit + 'rem')
-      }
-      const depth = travel * (desktop.matches ? 1 : 0.48)
-      panel.style.setProperty('--depth', String(depth))
-      panel.style.opacity = String(opacity)
+    bounds.forEach(({ top }, index) => {
+      const entry = Math.min(
+        innerHeight,
+        bounds[index - 1]?.height ?? innerHeight
+      )
+      if (y >= Math.round(top) - entry / 2) active = index
     })
     header.update(
       sections[active].id,
@@ -103,17 +67,14 @@ export function scenes(host: HTMLElement, sections: HTMLElement[]) {
   return {
     header,
     jump,
-    ready: backgrounds.ready,
     destroy() {
       observer.disconnect()
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', refresh)
       header.destroy()
-      backgrounds.destroy()
-      sections.forEach((section) => {
-        section.style.removeProperty('--continuation-shift')
+      sections.forEach((section) =>
         section.style.removeProperty('scroll-margin-top')
-      })
+      )
     }
   }
 }

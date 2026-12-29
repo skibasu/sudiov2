@@ -1,3 +1,5 @@
+import { trackDesk } from '../../assets/scripts/trackDesk'
+
 // A browser may decode VP9 yet paint the transparent background black.
 function supportsAlpha(video: HTMLVideoElement) {
   const canvas = document.createElement('canvas')
@@ -22,6 +24,8 @@ export default function init(component: HTMLElement) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const events = new AbortController()
   const { signal } = events
+  if (component.matches('.sudio-offer-art, .sudio-faq-art'))
+    trackDesk(component, reduced, signal)
   let visible = false
   let enabled = !reduced.matches
 

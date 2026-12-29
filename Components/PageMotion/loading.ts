@@ -10,9 +10,18 @@ export function rememberVisit() {
   }
 }
 
-export function criticalAssets(section: HTMLElement, artwork: Promise<void>) {
+export function criticalAssets(section: HTMLElement) {
   const images = Array.from(section.querySelectorAll('img'))
-  const tasks: Promise<unknown>[] = [artwork, document.fonts.ready]
+  const tasks: Promise<unknown>[] = [document.fonts.ready]
+  // Wait for the selected responsive artwork without fetching other breakpoints.
+  for (const pseudo of [section.id === 'home' ? '::before' : null, '::after']) {
+    const background = getComputedStyle(section, pseudo).backgroundImage
+    const url = background.match(/^url\(["']?(.+?)["']?\)$/)?.[1]
+    if (!url) continue
+    const image = new Image()
+    image.src = url
+    tasks.push(image.decode())
+  }
   for (const image of images) {
     image.loading = 'eager'
     tasks.push(image.decode())

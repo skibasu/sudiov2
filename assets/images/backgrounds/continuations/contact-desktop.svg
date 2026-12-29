@@ -2,7 +2,6 @@
 <g>
 <rect id="Mgie&#197;&#130;ka &#194;&#183; szk&#197;&#130;o_2" x="726" y="75" width="1388" height="986" fill="url(#paint5_radial_0_1)"/>
 <rect id="Blask za telefonem" x="875" y="329" width="710" height="552" fill="url(#paint6_radial_0_1)"/>
-<path id="Obrys od prawej" d="M1480 385C1178 405 951 570 871 841" stroke-width="1.25" stroke-linecap="round" stroke="url(#paint7_linear_0_1)"/>
 <path id="S&#197;&#130;uchawka &#194;&#183; morela" d="M1470 402C1167 425 959 614 893 835L941 848C1025 628 1244 481 1470 483V402Z" fill="url(#paint8_linear_0_1)"/>
 <path id="P&#195;&#179;&#197;&#130;cie&#197;&#132; &#194;&#183; szk&#197;&#130;o" d="M1490 502C1312 456 1138 537 1031 744L1109 779C1187 620 1326 548 1490 565V502Z" fill="url(#paint9_linear_0_1)"/>
 </g>
@@ -17,11 +16,6 @@
 <stop offset="0.52" stop-color="#FFDEC1" stop-opacity="0.2436"/>
 <stop offset="1" stop-color="#FFDEC1" stop-opacity="0"/>
 </radialGradient>
-<linearGradient id="paint7_linear_0_1" x1="962.35" y1="786.28" x2="1269.39" y2="336.346" gradientUnits="userSpaceOnUse">
-<stop stop-color="#F3904A" stop-opacity="0"/>
-<stop offset="0.44" stop-color="#F3904A" stop-opacity="0.39"/>
-<stop offset="1" stop-color="#F3904A" stop-opacity="0.51"/>
-</linearGradient>
 <linearGradient id="paint8_linear_0_1" x1="1014.17" y1="767.72" x2="1356.53" y2="353.191" gradientUnits="userSpaceOnUse">
 <stop stop-color="#C4E67E" stop-opacity="0"/>
 <stop offset="0.27" stop-color="#C4E67E" stop-opacity="0.43"/>

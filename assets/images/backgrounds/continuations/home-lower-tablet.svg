@@ -1,0 +1,21 @@
+<svg width="744" height="1133" viewBox="0 0 744 2266" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<path id="Bok &#194;&#183; mandarynka" d="M771 434C666 445 563 540 481 689L518 697C594 587 698 519 774 513L771 434Z" fill="url(#paint6_linear_0_1)"/>
+<path id="Przej&#197;&#155;cie &#194;&#183; morela" d="M779 942C641 984 485 1080 460 1318L504 1321C561 1126 682 1053 780 1035L779 942Z" fill="url(#paint10_linear_0_1)"/>
+</g>
+<defs>
+<linearGradient id="paint6_linear_0_1" x1="510.3" y1="657.55" x2="736.324" y2="417.455" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFAD64" stop-opacity="0"/>
+<stop offset="0.28" stop-color="#F7C470" stop-opacity="0.19"/>
+<stop offset="0.62" stop-color="#FFAD64" stop-opacity="0.85"/>
+<stop offset="1" stop-color="#FF893C" stop-opacity="0.93"/>
+</linearGradient>
+<linearGradient id="paint10_linear_0_1" x1="498.4" y1="1260.36" x2="812.149" y2="1014.15" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFAD64" stop-opacity="0"/>
+<stop offset="0.36" stop-color="#F7C470" stop-opacity="0.2"/>
+<stop offset="0.64" stop-color="#FFAD64" stop-opacity="0.54"/>
+<stop offset="0.87" stop-color="#FF893C" stop-opacity="0.65"/>
+<stop offset="1" stop-color="#FF893C" stop-opacity="0.74"/>
+</linearGradient>
+</defs>
+</svg>

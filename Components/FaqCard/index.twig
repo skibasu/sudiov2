@@ -5,9 +5,9 @@
   <span class="w-5 shrink-0 text-sudio-label lg:w-9">{{ number|e }}</span>
   <span class="h-sudio-27 w-sudio-rule shrink-0 bg-sudio-faq-accent" aria-hidden="true"></span>
   <span class="min-w-0 flex-1 wrap-anywhere text-sudio-strong">{{ title|e }}</span>
-  <span class="size-5 shrink-0 group-open:hidden" aria-hidden="true">{% include 'assets/images/ui/expand.svg' only %}</span>
+  <span class="size-5 shrink-0 *:size-full group-open:hidden" aria-hidden="true">{% include 'assets/images/ui/expand.svg' only %}</span>
   {% if expandable %}
-    <span class="hidden size-5 shrink-0 group-open:block" aria-hidden="true">{% include 'assets/images/ui/collapse.svg' only %}</span>
+    <span class="hidden size-5 shrink-0 *:size-full group-open:block" aria-hidden="true">{% include 'assets/images/ui/collapse.svg' only %}</span>
   {% endif %}
 {% endset %}
 {% if expandable %}

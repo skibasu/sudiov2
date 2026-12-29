@@ -1,0 +1,18 @@
+<svg width="1440" height="1022" viewBox="0 0 1440 2044" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<path id="Rytm &#194;&#183; cienki obrys" d="M-36 873C219 856 530 635 432 288" stroke-width="1.25" stroke-linecap="round" stroke="url(#paint9_linear_0_1)"/>
+<path id="Rytm &#194;&#183; p&#195;&#179;&#197;&#130;kole" d="M-40 626C0 338 382 294 499 537" stroke-width="1.15" stroke-linecap="round" stroke="url(#paint10_linear_0_1)"/>
+</g>
+<defs>
+<linearGradient id="paint9_linear_0_1" x1="-1.9446" y1="837.9" x2="491.144" y2="483.749" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F3904A" stop-opacity="0.44"/>
+<stop offset="0.67" stop-color="#FF893C" stop-opacity="0.5"/>
+<stop offset="1" stop-color="#F3904A" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint10_linear_0_1" x1="-40" y1="379.262" x2="336.225" y2="596.537" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F3904A" stop-opacity="0.05"/>
+<stop offset="0.45" stop-color="#F3904A" stop-opacity="0.8"/>
+<stop offset="1" stop-color="#FFAD64" stop-opacity="0.13"/>
+</linearGradient>
+</defs>
+</svg>
