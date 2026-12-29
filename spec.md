@@ -33,7 +33,7 @@ Kolejność w tabeli odpowiada prezentacji projektu. Menu i kolejność sekcji w
 - Realizacje pokazują projekty w kolejności z ACF. Licznik i liczba punktów wynikają z liczby wierszy. Przy jednym projekcie pokazujemy `01 / 01`. Przy jednym projekcie ukrywamy sterowanie.
 - Górny odstęp sekcji poza Home wynosi `5rem` na telefonie, `7.5rem` na tablecie i `9rem` na desktopie. Od `2xl` wynosi `7rem`, a od `3xl` wynosi `6rem`, ponieważ na stronie głównej rośnie rozmiar bazowy tekstu.
 - Przyciski po najechaniu zachowują kolor tła. Przesuwa się po nich refleks światła.
-- W sekcji Kontakt numer telefonu i ikona tworzą jeden link `tel:`. Pola mają edytowalne etykiety i podpowiedzi. Przycisk pozostaje nieaktywny. Wysyłka, walidacja i komunikaty po wysłaniu czekają na osobny etap.
+- W sekcji Kontakt numer telefonu i ikona tworzą jeden link `tel:`. Pola mają edytowalne etykiety i podpowiedzi. W etapie 3 przycisk pozostaje nieaktywny. Zakres kolejnego etapu opisuje [obsługa formularza kontaktowego](#obsługa-formularza-kontaktowego).
 
 ## Fundament dostępny w motywie
 
@@ -122,7 +122,18 @@ Panel obsługuje jeden użytkownik z rolą Administrator. Edytuje treść i usta
 
 Używamy opisowych pól na tytuł, podtytuł, tekst, etykietę i cel przycisku, media oraz listy. WYSIWYG rezerwujemy dla treści wymagających swobodnego formatowania. Teksty domyślne i początkowe wiersze pochodzą z odpowiednich ramek Figmy. Wartości początkowe wprowadzamy przy pierwszej inicjalizacji. Kolejne uruchomienia zachowują edycje administratora, w tym świadomie wyczyszczone pole i usunięty wiersz FAQ.
 
-### Wynik wysyłki formularza po wdrożeniu obsługi (poza etapem 3)
+### Obsługa formularza kontaktowego
+
+Wymagania do wdrożenia po etapie 3 obejmują cały proces od wypełnienia pól po wysłanie wiadomości do Sudio.
+
+1. **Wysyłka AJAX.** Formularz wysyła dane bez przeładowania strony i bez zmiany pozycji przewijania.
+2. **Walidacja.** Przeglądarka i serwer niezależnie sprawdzają wymagane pola oraz format adresu e-mail. Błędy pokazujemy przy odpowiednich polach. Serwer odrzuca niepoprawne zgłoszenia przed wysyłką.
+3. **Ochrona przed spamem.** Ukryte pole honeypot pomijamy w kolejności przechodzenia klawiszem Tab i ukrywamy przed czytnikami ekranu. Jeśli pole jest wypełnione, serwer pomija wysyłkę.
+4. **Przycisk wysyłki.** Podczas oczekiwania na odpowiedź przycisk pokazuje animowany wskaźnik i blokuje ponowne wysłanie. Przy ograniczonym ruchu pokazujemy statyczny stan wysyłania.
+5. **Komunikaty.** Sukces i błąd sygnalizujemy przy formularzu zgodnie z typografią, kolorami i odstępami Sudio. Czytnik ekranu ogłasza wynik wysyłki.
+6. **Wiadomość HTML.** WordPress wysyła wiadomość przez `wp_mail()` i wtyczkę Resend. Szablon zawiera logo Sudio, czytelnie ułożone dane kontaktowe klienta oraz treść wiadomości. Dane z formularza wyświetlamy jako tekst z zachowaniem podziału na akapity.
+7. **Odbiorca.** Serwer pobiera adres z edytowalnego pola General Settings → Contact → Form Recipient, niezależnie od adresu pokazanego na stronie.
+8. **Odpowiedź do klienta.** W nagłówku `Reply-To` ustawiamy zweryfikowany pod względem formatu adres e-mail klienta. Nadawcą pozostaje adres skonfigurowany we wtyczce Resend.
 
 Po potwierdzeniu wysyłki przez serwer formularz pokazuje tekst pola ACF „Success Message” z grupy Contact → Form. Domyślna treść to „Dziękuję za wiadomość”. Po błędzie formularz zachowuje wpisane dane i pozwala ponowić wysyłkę. Jeśli błąd zwraca niepusty `error.message` przeznaczony dla użytkownika, wyświetlamy go jako tekst. W pozostałych przypadkach wyświetlamy „Nie udało się wysłać wiadomości. Spróbuj ponownie”.
 
