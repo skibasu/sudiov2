@@ -22,7 +22,7 @@ function submit(): void
         wp_send_json_success();
     }
 
-    $fields = [];
+    $fields = ['english' => ($input['language'] ?? '') === 'en'];
     $errors = [];
     foreach (LIMITS as $key => $limit) {
         $raw = $input[$key] ?? '';
@@ -64,7 +64,7 @@ function submit(): void
 
     $fields['logo'] = get_theme_file_uri('assets/images/logo-email.png');
     $body = Timber::compile('Components/Contact/email.twig', $fields);
-    if (!$body || !sendMessage($recipient, $body, $fields['email'], $photos)) {
+    if (!$body || !sendMessage($recipient, $body, $fields['email'], $photos, $fields['english'])) {
         wp_send_json_error(null, 502);
     }
 

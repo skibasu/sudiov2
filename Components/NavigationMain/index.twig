@@ -1,8 +1,36 @@
-<flynt-component name="NavigationMain">
+{% set mobileMenu = hero|default(false) and menu and languages|default(false) %}
+{% set brand %}
+  {% include 'Components/NavigationMain/Partials/_logo.twig' with {site: site, homeLink: homeLink|default(site.link), logo: logo|default(null)} only %}
+{% endset %}
+{% set language %}
+  {% if languages|default(false) %}
+    {% include 'Components/NavigationMain/Partials/_languages.twig' with {languages: languages, activeLanguage: activeLanguage} only %}
+  {% endif %}
+{% endset %}
+{% if mobileMenu %}
+  {% set menuId = function('wp_unique_id', 'sudio-menu-') %}
+  {% set toggleClass = 'grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border-0 bg-sudio-action p-0 text-sudio-on-action hover:bg-sudio-action-hover focus-visible:bg-sudio-action-hover lg:hidden' %}
+{% endif %}
+<flynt-component name="NavigationMain" class="group/navigation">
   <nav class="flex flex-wrap items-center justify-between gap-4 {{ hero|default(false) ? 'sudio-hero-nav' : (preview|default(false) ? 'px-6 py-3' : 'sudio-container py-3') }}" aria-label="{{ labels.ariaLabel|e }}">
-    {% include 'Components/NavigationMain/Partials/_logo.twig' with {site: site, homeLink: homeLink|default(site.link), logo: logo|default(null)} only %}
-    {% if menu %}
-      {% include 'Components/NavigationMain/Partials/_menu.twig' with {items: menu.items, hero: hero|default(false)} only %}
-    {% endif %}
+    {{ brand }}
+    <div class="ml-auto flex min-w-0 items-center gap-2 lg:w-[max(42rem,51%)] lg:gap-9">
+      {% if menu %}
+        {% include 'Components/NavigationMain/Partials/_menu.twig' with {items: menu.items, hero: hero|default(false)} only %}
+      {% endif %}
+      {{ language }}
+      {% if mobileMenu %}
+        <button type="button" class="{{ toggleClass }} invisible group-data-menu-ready/navigation:visible" aria-label="{{ sudioText('Otwórz menu', 'Open menu')|e }}"
+                aria-haspopup="dialog" aria-controls="{{ menuId|e }}" aria-expanded="false" data-open-menu>
+          <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <path stroke="currentColor" class="text-sudio-accent" d="M4 9H20"/>
+            <path stroke="currentColor" d="M4 16H16"/>
+          </svg>
+        </button>
+      {% endif %}
+    </div>
   </nav>
+  {% if mobileMenu %}
+    {% include 'Components/NavigationMain/Partials/_mobile.twig' %}
+  {% endif %}
 </flynt-component>

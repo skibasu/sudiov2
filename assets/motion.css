@@ -65,7 +65,7 @@
       backdrop-filter: blur(1rem);
     }
 
-    &:has(:focus-visible) {
+    &:has(> flynt-component > nav :focus-visible) {
       transform: none !important;
 
       @apply bg-sudio-surface;
@@ -170,16 +170,6 @@
       }
     }
   }
-
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .sudio-services > div {
-      transition: translate 0.55s cubic-bezier(0.19, 1, 0.22, 1);
-
-      &:hover {
-        translate: 0 -0.375rem;
-      }
-    }
-  }
 }
 
 @layer base {
@@ -188,5 +178,16 @@
     overscroll-behavior-y: none;
     scroll-behavior: auto;
     scrollbar-gutter: stable;
+  }
+}
+
+@layer components {
+  /* The dialog supplies its own controls while the header surface fades. */
+  flynt-component[name='NavigationMain']:has(> .sudio-mobile-menu[open]) > nav {
+    opacity: 0;
+  }
+
+  html:has(.sudio-mobile-menu[open]) {
+    overflow: hidden;
   }
 }

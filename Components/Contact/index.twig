@@ -31,10 +31,16 @@
     {% if form.buttonLabel %}
       {% include 'Components/Button/index.twig' with {label: form.buttonLabel, submit: true, disabled: true} only %}
     {% endif %}
+    <input type="hidden" name="language" value="{{ sudioText('pl', 'en')|e }}">
     <input type="hidden" name="action" value="sudio_contact">
     <input type="hidden" name="nonce" value="{{ nonce|e('html_attr') }}">
-    <label hidden aria-hidden="true">Zostaw to pole puste<input name="website" tabindex="-1" autocomplete="off"></label>
+    <label hidden aria-hidden="true">{{ sudioText('Zostaw to pole puste', 'Leave this field blank')|e }}<input name="website" tabindex="-1" autocomplete="off"></label>
     <p role="status" aria-atomic="true" class="m-0 text-sudio-label data-[state=error]:text-sudio-caption font-normal empty:hidden"></p>
+    {% if privacyUrl and form.privacyNotice and form.privacyLinkLabel %}
+      <p class="m-0 text-sudio-caption font-normal">
+        {{ form.privacyNotice|e }} <a class="underline underline-offset-2" href="{{ privacyUrl|e('esc_url') }}">{{ form.privacyLinkLabel|e }}</a>.
+      </p>
+    {% endif %}
   </form>
   <div class="sudio-contact-aside">
     {% if details %}

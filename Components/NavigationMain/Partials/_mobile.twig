@@ -1,0 +1,26 @@
+<dialog id="{{ menuId|e }}" class="sudio-mobile-menu fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden border-0 bg-transparent p-0 text-sudio-text backdrop:bg-transparent open:flex open:flex-col"
+        aria-label="{{ sudioText('Menu główne', 'Main menu')|e }}">
+  <div class="sudio-hero-nav sudio-container relative isolate flex shrink-0 items-center gap-2">
+    <div data-menu-surface aria-hidden="true" class="absolute inset-0 -z-10 bg-sudio-surface"></div>
+    {{ brand }}
+    {{ language }}
+    <button type="button" class="{{ toggleClass }}" autofocus data-close-menu aria-label="{{ sudioText('Zamknij menu', 'Close menu')|e }}">
+      <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+        <path stroke="currentColor" class="text-sudio-accent" d="M5 19 19 5"/>
+        <path stroke="currentColor" d="M5 5 19 19"/>
+      </svg>
+    </button>
+  </div>
+  <div class="relative flex min-h-0 flex-1 flex-col overflow-clip">
+    <div data-menu-shade aria-hidden="true" class="absolute inset-0 bg-sudio-text/28 backdrop-blur-[0.25rem]"></div>
+    <nav class="sudio-container relative min-h-0 overflow-y-auto overscroll-contain rounded-b-sudio-24 bg-sudio-surface pb-4" aria-label="{{ sudioText('Nawigacja', 'Navigation')|e }}">
+      <ul class="m-0 list-none p-0 pt-5">
+        {% for item in menu.items %}
+          <li class="border-0 border-b-sudio-line border-solid border-sudio-border last:border-b-0">
+            {% include 'Components/NavigationMain/Partials/_link.twig' with {item: item, mobile: true, current: item.current|default(false)} only %}
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</dialog>

@@ -1,9 +1,24 @@
 <svg width="1440" height="716" viewBox="0 0 1440 716" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g>
-<path id="Morela &#194;&#183; wycinek" d="M781 338C782 223 814 129 882 89L921 127C855 175 819 239 816 321L781 338Z" fill="url(#paint2_linear_0_1)"/>
-<path id="Z g&#195;&#179;ry &#194;&#183; mandarynka" d="M602 -22C789 32 929 154 966 304L1033 273C1005 147 892 26 746 -22H602Z" fill="url(#paint4_linear_0_1)"/>
+<path id="Morela &#194;&#183; wycinek" d="M781 338C782 223 814 129 882 89L921 127C855 175 819 239 816 321L781 338Z" fill="url(#paint2_linear_0_1)" mask="url(#arc1)"/>
+<path id="Z g&#195;&#179;ry &#194;&#183; mandarynka" d="M602 -22C789 32 929 154 966 304L1033 273C1005 147 892 26 746 -22H602Z" fill="url(#paint4_linear_0_1)" mask="url(#arc2)"/>
 </g>
 <defs>
+<radialGradient id="fadeEnd">
+<stop offset=".27" stop-color="black"/>
+<stop offset=".43" stop-color="black" stop-opacity=".87"/>
+<stop offset=".84" stop-color="black" stop-opacity=".13"/>
+<stop offset="1" stop-color="black" stop-opacity="0"/>
+</radialGradient>
+<mask id="arc1">
+<rect width="1440" height="716" fill="white"/>
+<circle cx="901.5" cy="108" r="144" fill="url(#fadeEnd)"/>
+<circle cx="798.5" cy="329.5" r="144" fill="url(#fadeEnd)"/>
+</mask>
+<mask id="arc2">
+<rect width="1440" height="716" fill="white"/>
+<circle cx="999.5" cy="288.5" r="155" fill="url(#fadeEnd)"/>
+</mask>
 <linearGradient id="paint2_linear_0_1" x1="809" y1="89" x2="912.184" y2="225.616" gradientUnits="userSpaceOnUse">
 <stop stop-color="#FFAD64" stop-opacity="0.06"/>
 <stop offset="0.56" stop-color="#FFAD64" stop-opacity="0.31"/>

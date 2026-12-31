@@ -50,6 +50,9 @@ function setUpFrontPage(): int|WP_Error
     }
 
     $defaults = require get_template_directory() . '/config/front-page.php';
+    $english = require get_template_directory() . '/config/english.php';
+    $defaults = array_replace_recursive($defaults, array_intersect_key($english, array_flip(['home', 'sections'])));
+    $defaults['publicContact']['locationEn'] = $english['locationEn'];
     $pageId = (int) get_option('page_on_front');
     if (!$pageId) {
         $pageId = wp_insert_post([
@@ -87,9 +90,15 @@ function setUpFrontPage(): int|WP_Error
         }
     }
 
+    foreach (['seoTitleEn', 'seoDescriptionEn'] as $name) {
+        if (!metadata_exists('post', $pageId, $name)) {
+            update_field('field_sudioSeo_' . $name, $english[$name], $pageId);
+        }
+    }
+
     update_option('page_on_front', $pageId);
     update_option('show_on_front', 'page');
-    $menu = setUpNavigation($defaults['menu']);
+    $menu = setUpNavigation($defaults['menu'], $english['menu']);
     if (is_wp_error($menu)) {
         return $menu;
     }
@@ -97,7 +106,7 @@ function setUpFrontPage(): int|WP_Error
     return $pageId;
 }
 
-function setUpNavigation(array $menuLabels): int|WP_Error
+function setUpNavigation(array $menuLabels, array $translations): int|WP_Error
 {
     $locations = get_nav_menu_locations();
     if (!empty($locations['navigation_main'])) {
@@ -121,6 +130,7 @@ function setUpNavigation(array $menuLabels): int|WP_Error
             wp_delete_nav_menu($menuId);
             return $id;
         }
+        update_field('field_sudioMenu_menuLabelEn', $translations[$section['anchor']], $id);
     }
 
     $locations['navigation_main'] = $menuId;

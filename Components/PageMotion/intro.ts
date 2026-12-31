@@ -1,5 +1,6 @@
 import { ease, gsap, select, timing } from './motion'
 import type { Scenes } from './scenes'
+import { wave } from './wave'
 
 export function intro(
   host: HTMLElement,
@@ -17,7 +18,24 @@ export function intro(
   const animated: HTMLElement[] = []
   gsap.set(header, { yPercent: -115 })
   timeline.to(mark, { opacity: 0, duration: 0.2 })
-  timeline.call(() => host.removeAttribute('data-pending'))
+  const reveal = { progress: 0 }
+  let effect: ReturnType<typeof wave> | undefined
+  const release = () => {
+    effect?.dispose()
+    effect = undefined
+  }
+  timeline.call(() => {
+    effect = wave(select(host, '.sudio-curtain'))
+    host.removeAttribute('data-pending')
+  })
+  timeline.addLabel('reveal')
+  timeline.to(reveal, {
+    progress: 1,
+    duration: timing.wave,
+    ease: ease.glass,
+    onUpdate: () => effect?.render(reveal.progress),
+    onComplete: release
+  })
 
   if (home) {
     const copy = [
@@ -35,7 +53,7 @@ export function intro(
       gsap.set(animated, { willChange: 'transform, opacity' })
 
     section.style.setProperty('--hero-background-opacity', '0')
-    timeline.addLabel('desk')
+    timeline.addLabel('desk', 'reveal')
     timeline.from(copy, { opacity: 0, duration: 0.28 }, 'desk')
     if (art)
       timeline.from(art, { opacity: 0, scale: 1.04, duration: 1.05 }, 'desk')
@@ -61,6 +79,7 @@ export function intro(
 
   return () => {
     timeline.kill()
+    release()
     section.style.removeProperty('--hero-background-opacity')
     gsap.set(mark, { clearProps: 'opacity' })
     gsap.set(header, { yPercent: 0 })

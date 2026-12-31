@@ -2,11 +2,26 @@
 <g>
 <rect id="Porcelana_2" x="-229" y="769" width="632" height="380" fill="url(#paint6_radial_0_1)"/>
 <rect id="Morelowe &#197;&#155;wiat&#197;&#130;o" x="-22" y="812" width="428" height="210" fill="url(#paint7_radial_0_1)"/>
-<path id="Rytm &#194;&#183; akwarium" d="M-37 901C23 903 82 833 177 858C261 880 331 960 334 1094L307 1093C295 985 219 910 157 908C81 906 37 969 -37 966V901Z" fill="url(#paint8_linear_0_1)"/>
+<path id="Rytm &#194;&#183; akwarium" d="M-37 901C23 903 82 833 177 858C261 880 331 960 334 1094L307 1093C295 985 219 910 157 908C81 906 37 969 -37 966V901Z" fill="url(#paint8_linear_0_1)" mask="url(#arc1)"/>
 <path id="Kontur &#194;&#183; akwarium" d="M-30 892C27 892 88 823 182 850C281 878 344 973 343 1100" stroke-width="0.9" stroke-linecap="round" stroke="url(#paint9_linear_0_1)"/>
-<path id="Odbicie przy podstawie" d="M41 1019C55 933 138 871 240 904L229 930C154 900 86 962 66 1038L41 1019Z" fill="url(#paint10_linear_0_1)"/>
+<path id="Odbicie przy podstawie" d="M41 1019C55 933 138 871 240 904L229 930C154 900 86 962 66 1038L41 1019Z" fill="url(#paint10_linear_0_1)" mask="url(#arc2)"/>
 </g>
 <defs>
+<radialGradient id="fadeEnd">
+<stop offset=".27" stop-color="black"/>
+<stop offset=".43" stop-color="black" stop-opacity=".87"/>
+<stop offset=".84" stop-color="black" stop-opacity=".13"/>
+<stop offset="1" stop-color="black" stop-opacity="0"/>
+</radialGradient>
+<mask id="arc1">
+<rect width="402" height="1996" fill="white"/>
+<circle cx="320.5" cy="1093.5" r="57" fill="url(#fadeEnd)"/>
+</mask>
+<mask id="arc2">
+<rect width="402" height="1996" fill="white"/>
+<circle cx="234.5" cy="917" r="59" fill="url(#fadeEnd)"/>
+<circle cx="53.5" cy="1028.5" r="66" fill="url(#fadeEnd)"/>
+</mask>
 <radialGradient id="paint6_radial_0_1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(87 959) scale(316 190)">
 <stop stop-color="#DFE9EF" stop-opacity="0.81"/>
 <stop offset="0.52" stop-color="#DFE9EF" stop-opacity="0.3402"/>

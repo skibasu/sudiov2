@@ -2,10 +2,24 @@
 <g>
 <rect id="Porcelana_2" x="-3" y="804" width="734" height="544" fill="url(#paint6_radial_0_1)"/>
 <rect id="Po&#197;&#155;wiata przy telefonie" x="15" y="939" width="450" height="328" fill="url(#paint7_radial_0_1)"/>
-<path id="Rytm &#194;&#183; telefon" d="M433 946C272 970 183 1104 161 1267H193C229 1122 325 1028 431 1013L433 946Z" fill="url(#paint8_linear_0_1)"/>
-<path id="P&#195;&#179;&#197;&#130;cie&#197;&#132; przy podstawie" d="M420 1056C332 1043 257 1114 223 1232L266 1230C293 1157 348 1098 423 1111L420 1056Z" fill="url(#paint10_linear_0_1)"/>
+<path id="Rytm &#194;&#183; telefon" d="M433 946C272 970 183 1104 161 1267H193C229 1122 325 1028 431 1013L433 946Z" fill="url(#paint8_linear_0_1)" mask="url(#arc1)"/>
+<path id="P&#195;&#179;&#197;&#130;cie&#197;&#132; przy podstawie" d="M420 1056C332 1043 257 1114 223 1232L266 1230C293 1157 348 1098 423 1111L420 1056Z" fill="url(#paint10_linear_0_1)" mask="url(#arc2)"/>
 </g>
 <defs>
+<radialGradient id="fadeEnd">
+<stop offset=".27" stop-color="black"/>
+<stop offset=".43" stop-color="black" stop-opacity=".87"/>
+<stop offset=".84" stop-color="black" stop-opacity=".13"/>
+<stop offset="1" stop-color="black" stop-opacity="0"/>
+</radialGradient>
+<mask id="arc1">
+<rect width="402" height="2380" fill="white"/>
+<circle cx="177" cy="1267" r="67" fill="url(#fadeEnd)"/>
+</mask>
+<mask id="arc2">
+<rect width="402" height="2380" fill="white"/>
+<circle cx="244.5" cy="1231" r="90" fill="url(#fadeEnd)"/>
+</mask>
 <radialGradient id="paint6_radial_0_1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(364 1076) scale(367 272)">
 <stop stop-color="#E0EBF0" stop-opacity="0.82"/>
 <stop offset="0.52" stop-color="#E0EBF0" stop-opacity="0.3444"/>

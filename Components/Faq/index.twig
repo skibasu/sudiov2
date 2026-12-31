@@ -6,8 +6,8 @@
     {% include 'Components/FaqList/index.twig' with {questions: questions} only %}
   </div>
   {% include 'Components/LoopVideo/index.twig' with {
-    media: cradle, class: 'sudio-faq-art',
-    alt: 'Wahadło Newtona na szklanym stoliku',
-    play: 'Odtwórz animację wahadła', pause: 'Wstrzymaj animację wahadła'
+    media: cradle, class: 'sudio-faq-art', mask: 'sudio-desk-fade',
+    alt: sudioText('Wahadło Newtona na szklanym stoliku', 'Newton’s cradle on a glass table'),
+    play: sudioText('Odtwórz animację wahadła', 'Play the pendulum animation'), pause: sudioText('Wstrzymaj animację wahadła', 'Pause the pendulum animation')
   } only %}
 </div>

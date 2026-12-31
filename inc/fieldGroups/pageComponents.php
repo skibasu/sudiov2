@@ -19,12 +19,23 @@ add_action('Flynt/afterRegisterComponents', function (): void {
     $pages = ['param' => 'post_type', 'operator' => '==', 'value' => 'page'];
     $front = ['param' => 'page_type', 'operator' => '==', 'value' => 'front_page'];
 
+    $home = Components\Home\getACFGroup();
+    $home['sub_fields'] = \Flynt\Languages\bilingual($home['sub_fields']);
+    $layouts = [
+        Components\Projects\getACFLayout(),
+        Components\Offer\getACFLayout(),
+        Components\Faq\getACFLayout(),
+        Components\Contact\getACFLayout(),
+    ];
+    foreach ($layouts as $index => $layout) {
+        $layouts[$index]['sub_fields'] = \Flynt\Languages\bilingual($layout['sub_fields']);
+    }
     ACFComposer::registerFieldGroup([
         'name' => 'sudioFront',
         'title' => 'Front Page',
         'style' => 'seamless',
         'fields' => [
-            Components\Home\getACFGroup(),
+            $home,
             [
                 'name' => 'pageComponents',
                 'label' => 'Section Order',
@@ -34,12 +45,7 @@ add_action('Flynt/afterRegisterComponents', function (): void {
                 'min' => 4,
                 'max' => 4,
                 'button_label' => 'Add Section',
-                'layouts' => [
-                    Components\Projects\getACFLayout(),
-                    Components\Offer\getACFLayout(),
-                    Components\Faq\getACFLayout(),
-                    Components\Contact\getACFLayout(),
-                ],
+                'layouts' => $layouts,
             ],
         ],
         'location' => [[$pages, $front]],
@@ -48,18 +54,42 @@ add_action('Flynt/afterRegisterComponents', function (): void {
     ACFComposer::registerFieldGroup([
         'name' => 'sudioSeo',
         'title' => 'Search Appearance',
-        'fields' => [
+        'fields' => \Flynt\Languages\bilingual([
             Fields\field('seoTitle', 'SEO Title', 'text', [
                 'default_value' => 'Sudio – projektowanie stron i sklepów internetowych we Wrocławiu',
             ]),
             Fields\field('seoDescription', 'Meta Description', 'textarea', [
                 'rows' => 3,
-                'default_value' => 'Projektuję i tworzę strony internetowe, sklepy i landing page. '
+                'default_value' => 'Projektuję i tworzę strony internetowe, sklepy i strony produktowe. '
                     . 'Zobacz realizacje Sudio i zamów demo swojej strony przed podjęciem decyzji.',
             ]),
-        ],
+        ]),
         'location' => [[$pages, $front]],
     ]);
+
+    ACFComposer::registerFieldGroup([
+        'name' => 'sudioMenu',
+        'title' => 'English navigation',
+        'fields' => [Fields\field('menuLabelEn', 'Navigation Label (EN)')],
+        'location' => [[['param' => 'nav_menu_item', 'operator' => '==', 'value' => 'all']]],
+    ]);
+
+    ACFComposer::registerFieldGroup([
+        'name' => 'sudioMedia',
+        'title' => 'English image description',
+        'fields' => [Fields\field('imageAltEn', 'Alternative Text (EN)')],
+        'location' => [[['param' => 'attachment', 'operator' => '==', 'value' => 'image']]],
+    ]);
+
+    $policy = (int) get_option('wp_page_for_privacy_policy');
+    if ($policy) {
+        ACFComposer::registerFieldGroup([
+            'name' => 'sudioPrivacy',
+            'title' => 'Privacy Policy',
+            'fields' => [Fields\field('privacyTitleEn', 'Page Title (EN)')],
+            'location' => [[['param' => 'page', 'operator' => '==', 'value' => (string) $policy]]],
+        ]);
+    }
 
     $front['operator'] = '!=';
     ACFComposer::registerFieldGroup([

@@ -12,8 +12,9 @@ add_filter('Flynt/addComponentData?name=Home', function (array $data): array {
         'desktop' => Asset::requireUrl('assets/bgr/home-desktop.webp'),
     ];
     $data['slides'] = [];
-    foreach (glob(__DIR__ . '/slides/*.svg') as $file) {
-        $data['slides'][] = Asset::requireUrl('Components/Home/slides/' . basename($file));
+    $folder = \Flynt\Languages\text('slides/', 'slides/en/');
+    foreach (glob(__DIR__ . '/' . $folder . '*.svg') as $file) {
+        $data['slides'][] = Asset::requireUrl('Components/Home/' . $folder . basename($file));
     }
     return $data;
 });
@@ -32,7 +33,7 @@ function getACFGroup(): array
                     'choices' => [
                         'website' => 'Website',
                         'shop' => 'Online Store',
-                        'landing' => 'Landing Page',
+                        'landing' => 'Product Pages',
                         'support' => 'Support',
                     ],
                 ]),

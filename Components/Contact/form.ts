@@ -2,7 +2,7 @@ import { initPhotos } from './photos'
 
 type Field = HTMLInputElement | HTMLTextAreaElement
 
-const number = new Intl.NumberFormat('pl-PL')
+const number = new Intl.NumberFormat(document.documentElement.lang || 'pl')
 
 function updateCounter(field: Field) {
   const count =

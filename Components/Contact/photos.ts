@@ -39,15 +39,16 @@ export function initPhotos(form: HTMLFormElement, signal: AbortSignal) {
       if (files.length + selected.length > limit) return report('limit')
       if (selected.some((file) => !types.includes(file.type) || !file.size))
         return report('format')
-      const bytes = [...files, ...selected].reduce(
-        (sum, file) => sum + file.size,
-        0
-      )
-      if (
-        bytes > Number(root.dataset.total) ||
-        selected.some((file) => file.size > Number(root.dataset.bytes))
-      )
-        return report('size')
+      let photoBytes = 0
+      for (const file of [...files, ...selected]) {
+        if (file.type === 'application/pdf') {
+          if (file.size > Number(root.dataset.pdfBytes)) return report('size')
+        } else {
+          photoBytes += file.size
+          if (file.size > Number(root.dataset.bytes)) return report('size')
+        }
+      }
+      if (photoBytes > Number(root.dataset.total)) return report('size')
       files.push(...selected)
       render()
     },

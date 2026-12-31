@@ -2,10 +2,24 @@
 <g>
 <rect id="Mgie&#197;&#130;ka &#194;&#183; szk&#197;&#130;o_2" x="726" y="75" width="1388" height="986" fill="url(#paint5_radial_0_1)"/>
 <rect id="Blask za telefonem" x="875" y="329" width="710" height="552" fill="url(#paint6_radial_0_1)"/>
-<path id="S&#197;&#130;uchawka &#194;&#183; morela" d="M1470 402C1167 425 959 614 893 835L941 848C1025 628 1244 481 1470 483V402Z" fill="url(#paint8_linear_0_1)"/>
-<path id="P&#195;&#179;&#197;&#130;cie&#197;&#132; &#194;&#183; szk&#197;&#130;o" d="M1490 502C1312 456 1138 537 1031 744L1109 779C1187 620 1326 548 1490 565V502Z" fill="url(#paint9_linear_0_1)"/>
+<path id="S&#197;&#130;uchawka &#194;&#183; morela" d="M1470 402C1167 425 959 614 893 835L941 848C1025 628 1244 481 1470 483V402Z" fill="url(#paint8_linear_0_1)" mask="url(#arc1)"/>
+<path id="P&#195;&#179;&#197;&#130;cie&#197;&#132; &#194;&#183; szk&#197;&#130;o" d="M1490 502C1312 456 1138 537 1031 744L1109 779C1187 620 1326 548 1490 565V502Z" fill="url(#paint9_linear_0_1)" mask="url(#arc2)"/>
 </g>
 <defs>
+<radialGradient id="fadeEnd">
+<stop offset=".27" stop-color="black"/>
+<stop offset=".43" stop-color="black" stop-opacity=".87"/>
+<stop offset=".84" stop-color="black" stop-opacity=".13"/>
+<stop offset="1" stop-color="black" stop-opacity="0"/>
+</radialGradient>
+<mask id="arc1">
+<rect width="1440" height="1432" fill="white"/>
+<circle cx="917" cy="841.5" r="144" fill="url(#fadeEnd)"/>
+</mask>
+<mask id="arc2">
+<rect width="1440" height="1432" fill="white"/>
+<circle cx="1070" cy="761.5" r="180" fill="url(#fadeEnd)"/>
+</mask>
 <radialGradient id="paint5_radial_0_1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1420 568) scale(694 493)">
 <stop stop-color="#E3EDF2" stop-opacity="0.89"/>
 <stop offset="0.52" stop-color="#E3EDF2" stop-opacity="0.3738"/>

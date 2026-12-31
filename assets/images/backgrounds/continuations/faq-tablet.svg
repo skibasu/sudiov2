@@ -2,10 +2,24 @@
 <g>
 <rect id="Mgie&#197;&#130;ka &#194;&#183; szk&#197;&#130;o" x="-365" y="1114" width="1130" height="698" fill="url(#paint4_radial_0_1)"/>
 <rect id="Blask za wahad&#197;&#130;em" x="2" y="1218" width="674" height="388" fill="url(#paint5_radial_0_1)"/>
-<path id="Rytm &#194;&#183; echo" d="M-30 1325C146 1306 267 1393 331 1560L288 1575C229 1449 123 1356 -30 1404V1325Z" fill="url(#paint6_linear_0_1)"/>
-<path id="Rytm &#194;&#183; wahad&#197;&#130;o" d="M-26 1510C200 1518 397 1476 483 1274L520 1270C467 1465 277 1625 -26 1611V1510Z" fill="url(#paint7_linear_0_1)"/>
+<path id="Rytm &#194;&#183; echo" d="M-30 1325C146 1306 267 1393 331 1560L288 1575C229 1449 123 1356 -30 1404V1325Z" fill="url(#paint6_linear_0_1)" mask="url(#arc1)"/>
+<path id="Rytm &#194;&#183; wahad&#197;&#130;o" d="M-26 1510C200 1518 397 1476 483 1274L520 1270C467 1465 277 1625 -26 1611V1510Z" fill="url(#paint7_linear_0_1)" mask="url(#arc2)"/>
 </g>
 <defs>
+<radialGradient id="fadeEnd">
+<stop offset=".27" stop-color="black"/>
+<stop offset=".43" stop-color="black" stop-opacity=".87"/>
+<stop offset=".84" stop-color="black" stop-opacity=".13"/>
+<stop offset="1" stop-color="black" stop-opacity="0"/>
+</radialGradient>
+<mask id="arc1">
+<rect width="744" height="3160" fill="white"/>
+<circle cx="309.5" cy="1567.5" r="96" fill="url(#fadeEnd)"/>
+</mask>
+<mask id="arc2">
+<rect width="744" height="3160" fill="white"/>
+<circle cx="501.5" cy="1272" r="78" fill="url(#fadeEnd)"/>
+</mask>
 <radialGradient id="paint4_radial_0_1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(200 1463) scale(565 349)">
 <stop stop-color="#DFE9EF" stop-opacity="0.79"/>
 <stop offset="0.52" stop-color="#DFE9EF" stop-opacity="0.3318"/>

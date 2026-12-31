@@ -25,6 +25,7 @@ add_action('Flynt/afterRegisterComponents', function (): void {
         Fields\field('email', 'Public Email', 'email'),
         Fields\field('phone', 'Phone'),
         Fields\field('location', 'Location'),
+        Fields\field('locationEn', 'Location (EN)'),
         Fields\field('recipient', 'Form Recipient', 'email', [
             'instructions' => 'Messages go to this private email address. It is never shown on the website.',
         ]),

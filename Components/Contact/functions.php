@@ -10,6 +10,7 @@ require_once __DIR__ . '/submit.php';
 function getACFLayout(): array
 {
     $defaults = (require get_template_directory() . '/config/front-page.php')['sections']['contact']['form'];
+    $english = (require get_template_directory() . '/config/english.php')['sections']['contact']['form'];
     $text = static fn(string $key, string $label, array $values): array => Fields\field($key, $label, 'text', [
         'required' => 1,
         'default_value' => $values[$key],
@@ -45,12 +46,12 @@ function getACFLayout(): array
         Fields\field('form', 'Form', 'group', [
             'sub_fields' => [
                 ...$inputs,
-                Fields\field('photos', 'Photos', 'group', [
+                Fields\field('photos', 'Attachments', 'group', [
                     'sub_fields' => [
-                        $text('label', 'Add Photos Label', $defaults['photos']),
+                        $text('label', 'Add Files Label', $defaults['photos']),
                         $text('remove', 'Remove Label', $defaults['photos']),
                         $text('hint', 'File Requirements', $defaults['photos']),
-                        $text('limit', 'Photo Count Error', $defaults['photos']),
+                        $text('limit', 'File Count Error', $defaults['photos']),
                         $text('format', 'File Format Error', $defaults['photos']),
                         $text('size', 'File Size Error', $defaults['photos']),
                         $text('upload', 'Upload Error', $defaults['photos']),
@@ -58,6 +59,12 @@ function getACFLayout(): array
                 ]),
                 $text('buttonLabel', 'Button Label', $defaults),
                 $text('sendingLabel', 'Sending Label', $defaults),
+                $text('privacyNotice', 'Privacy Notice Before Link', $defaults) + [
+                    'default_value_en' => $english['privacyNoticeEn'],
+                ],
+                $text('privacyLinkLabel', 'Privacy Link Label', $defaults) + [
+                    'default_value_en' => $english['privacyLinkLabelEn'],
+                ],
                 $text('successMessage', 'Success Message', $defaults),
                 $text('errorMessage', 'Error Message', $defaults),
                 $text('expiredMessage', 'Session Expired Error', $defaults),
@@ -67,19 +74,27 @@ function getACFLayout(): array
 }
 
 add_filter('Flynt/addComponentData?name=Contact', function (array $data): array {
+    $data['privacyUrl'] = get_privacy_policy_url() ? \Flynt\Languages\url(true) : '';
     $data['endpoint'] = admin_url('admin-ajax.php');
     $data['nonce'] = wp_create_nonce('sudio_contact');
     $data['limits'] = LIMITS;
     $data['photoLimits'] = [
-        'count' => PHOTO_LIMIT,
+        'count' => ATTACHMENT_LIMIT,
         'bytes' => PHOTO_BYTES,
-        'total' => TOTAL_BYTES,
-        'accept' => implode(',', array_keys(PHOTO_TYPES)),
+        'pdfBytes' => PDF_BYTES,
+        'total' => PHOTO_TOTAL_BYTES,
+        'accept' => implode(',', array_keys(ATTACHMENT_TYPES)),
     ];
     $data['messageMin'] = MESSAGE_MIN;
     $data['details'] = [];
     foreach (['email' => 'E-MAIL', 'phone' => 'TELEFON', 'location' => 'LOKALIZACJA'] as $field => $label) {
         $value = \Flynt\Utils\Options::getGlobal('Contact', $field);
+        if (\Flynt\Languages\english()) {
+            $label = ['email' => 'EMAIL', 'phone' => 'PHONE', 'location' => 'LOCATION'][$field];
+            if ($field === 'location') {
+                $value = \Flynt\Utils\Options::getGlobal('Contact', 'locationEn') ?: $value;
+            }
+        }
         if ($value) {
             $detail = ['icon' => $field, 'label' => $label, 'value' => $value];
             if ($field === 'phone') {

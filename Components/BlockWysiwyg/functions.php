@@ -23,6 +23,13 @@ function getACFLayout(): array
                 'media_upload' => 0,
                 'required' => 1,
             ],
+            ['label' => 'English', 'name' => 'englishTab', 'type' => 'tab', 'placement' => 'top'],
+            [
+                'label' => 'Text (EN)',
+                'name' => 'contentHtmlEn',
+                'type' => 'wysiwyg',
+                'media_upload' => 0,
+            ],
         ]
     ];
 }

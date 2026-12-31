@@ -18,6 +18,6 @@ if (!validSections($rows)) {
 }
 
 $home = get_field(HOME_KEY, $pageId) ?: [];
-$context['pageComponents'] = [['acf_fc_layout' => 'home'] + $home, ...$rows];
+$context['pageComponents'] = \Flynt\Languages\localized([['acf_fc_layout' => 'home'] + $home, ...$rows]);
 $context['sections'] = SECTIONS;
 Timber::render('templates/front-page.twig', $context);

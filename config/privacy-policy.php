@@ -3,25 +3,70 @@
 defined('ABSPATH') || exit;
 
 return <<<'HTML'
-<p><strong>Wersja robocza.</strong> Przed publikacją uzupełnij dane w nawiasach kwadratowych i sprawdź, czy opis odpowiada usługom, z których korzysta strona.</p>
+<p>Szanuję Twoją prywatność i dbam o bezpieczeństwo powierzonych mi danych osobowych. Poniżej znajdziesz informacje o tym, jakie dane przetwarzam, w jakim celu to robię oraz jakie prawa Ci przysługują podczas korzystania ze strony sudio.pl.</p>
 
-<h2>Kto odpowiada za Twoje dane?</h2>
-<p>Administratorem danych osobowych jest [pełna nazwa firmy lub imię i nazwisko, adres] działający pod marką Sudio. W sprawach związanych z prywatnością napisz na <a href="mailto:hello@sudio.pl">hello@sudio.pl</a>.</p>
+<h2>1. Administrator danych osobowych</h2>
+<p>Administratorem Twoich danych osobowych jest Łukasz Skiba, osoba fizyczna z Wrocławia działająca pod marką Sudio.</p>
+<p>W sprawach dotyczących ochrony danych osobowych możesz napisać do mnie na <a href="mailto:hello@sudio.pl">hello@sudio.pl</a>.</p>
 
-<h2>Co się dzieje, gdy kontaktujesz się z Sudio?</h2>
-<p>Wiadomości z formularza kontaktowego trafiają na moją skrzynkę za pośrednictwem usługi Resend. Gdy piszesz lub dzwonisz, przetwarzam Twój adres e-mail lub numer telefonu oraz informacje, które przekazujesz w rozmowie. Mogą to być imię, nazwa firmy, opis projektu i opcjonalnie załączone zdjęcia. Podanie danych jest dobrowolne, ale bez danych kontaktowych mogę nie być w stanie odpowiedzieć.</p>
-<p>Jeśli prosisz o wycenę lub przygotowanie oferty przed zawarciem umowy z Tobą, podstawą przetwarzania jest art. 6 ust. 1 lit. b RODO. W pozostałych sprawach odpowiadam na wiadomości na podstawie mojego prawnie uzasadnionego interesu, którym jest prowadzenie korespondencji (art. 6 ust. 1 lit. f RODO).</p>
-<p>Korespondencję przechowuję do zakończenia sprawy. Jeśli jest niezbędna do ustalenia, dochodzenia lub obrony roszczeń, mogę zachować potrzebne informacje do czasu przedawnienia roszczeń na podstawie art. 6 ust. 1 lit. f RODO.</p>
+<h2>2. Jakie dane przetwarzam?</h2>
+<p>W zależności od sposobu korzystania ze strony i wybranej formy kontaktu mogę przetwarzać następujące dane:</p>
+<ul>
+<li>imię i nazwisko, adres e-mail i numer telefonu,</li>
+<li>nazwę firmy lub adres strony internetowej,</li>
+<li>treść wiadomości i informacje zawarte w przesłanych zdjęciach i dokumentach PDF,</li>
+<li>adres IP oraz podstawowe informacje techniczne o urządzeniu i przeglądarce.</li>
+</ul>
+<p>Podanie danych jest dobrowolne. Bez niektórych informacji mogę jednak nie być w stanie odpowiedzieć na zapytanie, przygotować wyceny lub zrealizować usługi.</p>
 
-<h2>Jakie informacje zapisuje strona?</h2>
-<p>Serwer może zapisywać adres IP, czas wizyty, adres żądanej strony i informacje o przeglądarce. Dane te służą wykrywaniu błędów i ochronie strony przed nadużyciami. Podstawą jest prawnie uzasadniony interes administratora (art. 6 ust. 1 lit. f RODO). Okres przechowywania logów wynosi [okres zgodny z ustawieniami hostingu].</p>
-<p>W pamięci lokalnej przeglądarki (localStorage) strona zapisuje znacznik <code>sudio:visited</code> o wartości <code>1</code>. Pomaga on rozpoznać kolejną wizytę i zdecydować, czy wyświetlić animację wejścia. Nie zawiera unikalnego identyfikatora. Nie ma ustawionego terminu ważności. Możesz go usunąć, czyszcząc dane witryny w przeglądarce.</p>
-<p>[Uzupełnij informacje o plikach cookies, zgodach i innych narzędziach używanych w docelowej wersji strony.]</p>
+<h2>3. W jakim celu przetwarzam dane?</h2>
+<p>Jeśli prosisz o przygotowanie oferty, wyceny lub wersji demonstracyjnej strony przed zawarciem ze mną umowy, przetwarzam dane, aby podjąć działania na Twoje żądanie. Po zawarciu umowy przetwarzam dane potrzebne do jej wykonania. Podstawą jest art. 6 ust. 1 lit. b RODO.</p>
+<p>W pozostałych sprawach przetwarzam dane na podstawie mojego prawnie uzasadnionego interesu (art. 6 ust. 1 lit. f RODO). Polega on na odpowiadaniu na zapytania, zapewnieniu prawidłowego działania i bezpieczeństwa strony, ochronie przed spamem i nadużyciami oraz ustalaniu, dochodzeniu lub obronie roszczeń.</p>
 
-<h2>Kto może mieć dostęp do danych?</h2>
-<p>W zakresie potrzebnym do świadczenia usług dostęp do danych mogą mieć dostawcy hostingu, poczty elektronicznej i obsługi technicznej. [Sprawdź, czy dostawcy przekazują dane poza Europejski Obszar Gospodarczy. Jeśli tak, podaj podstawę przekazania, stosowane zabezpieczenia i sposób uzyskania ich kopii.]</p>
+<h2>4. Formularz kontaktowy i załączniki</h2>
+<p>Do wiadomości możesz dołączyć zdjęcia i dokumenty PDF. Korzystam z tych materiałów, aby zapoznać się z zapytaniem, przygotować odpowiedź, wycenę lub propozycję projektu.</p>
+<p>Załączniki trafiają do mnie pocztą elektroniczną. Po zakończeniu obsługi wysyłki formularz usuwa z serwera strony utworzone na potrzeby wysyłki pliki tymczasowe.</p>
+<p>Przesyłaj tylko materiały potrzebne do rozpatrzenia zapytania. Unikaj przekazywania danych wrażliwych i poufnych dokumentów.</p>
 
-<h2>Jakie masz prawa?</h2>
-<p>Możesz poprosić o dostęp do swoich danych, ich sprostowanie, usunięcie lub ograniczenie przetwarzania. W przypadkach przewidzianych w RODO przysługuje Ci też prawo do przenoszenia danych. Jeżeli podstawą przetwarzania jest prawnie uzasadniony interes, możesz wnieść sprzeciw z przyczyn związanych z Twoją szczególną sytuacją.</p>
-<p>Aby skorzystać ze swoich praw, napisz na <a href="mailto:hello@sudio.pl">hello@sudio.pl</a>. Jeżeli uważasz, że Twoje dane są przetwarzane niezgodnie z prawem, możesz <a href="https://uodo.gov.pl/pl/526/2464">złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych</a>.</p>
+<h2>5. Kto może mieć dostęp do danych?</h2>
+<p>Przy obsłudze strony i korespondencji korzystam z usług następujących dostawców:</p>
+<ul>
+<li>PixelCloud – hosting strony internetowej i obsługa poczty elektronicznej,</li>
+<li>Resend (Plus Five Five, Inc.) – wysyłka wiadomości z formularza kontaktowego.</li>
+</ul>
+<p>Mogę też udostępnić dane uprawnionym organom publicznym, jeżeli wymagają tego przepisy prawa. Nie sprzedaję danych osobowych ani nie udostępniam ich innym podmiotom do ich własnych celów marketingowych.</p>
+
+<h2>6. Przekazywanie danych poza Europejski Obszar Gospodarczy</h2>
+<p>W związku z korzystaniem z Resend dane zawarte w wiadomościach mogą być przekazywane do Stanów Zjednoczonych i tam przechowywane.</p>
+<p>Resend stosuje standardowe klauzule umowne zatwierdzone przez Komisję Europejską i uczestniczy w programie EU–U.S. Data Privacy Framework.</p>
+<p>Szczegóły znajdziesz w <a href="https://resend.com/legal/dpa">umowie powierzenia przetwarzania danych Resend</a>. Aby uzyskać kopię stosowanych zabezpieczeń, możesz też napisać do mnie.</p>
+
+<h2>7. Jak długo przechowuję dane?</h2>
+<ul>
+<li>Korespondencję, zapytania ofertowe i załączniki przechowuję do zakończenia sprawy.</li>
+<li>Dane związane z realizacją umowy przechowuję przez czas jej trwania oraz przez okres wymagany przez przepisy prawa.</li>
+<li>Jeśli informacje są niezbędne do ustalenia, dochodzenia lub obrony roszczeń, mogę zachować je do czasu przedawnienia roszczeń.</li>
+<li>W obecnym planie Resend przechowuje dane wiadomości i logi wysyłki przez 30 dni.</li>
+<li>Okres przechowywania logów serwera zależy od konfiguracji hostingu i zasad bezpieczeństwa dostawcy.</li>
+</ul>
+
+<h2>8. Pliki cookies i pamięć przeglądarki</h2>
+<p>Strona zapisuje w pamięci lokalnej przeglądarki (localStorage) znacznik <code>sudio:visited</code> o wartości <code>1</code>. Dzięki temu rozpoznaje kolejną wizytę i dostosowuje wyświetlanie animacji wejściowej.</p>
+<p>Znacznik nie zawiera unikalnego identyfikatora i nie ma ustawionego terminu ważności. Możesz go usunąć w dowolnej chwili, czyszcząc dane witryny w ustawieniach przeglądarki.</p>
+<p>Strona nie wykorzystuje obecnie narzędzi reklamowych ani mechanizmów śledzenia użytkowników w celach marketingowych.</p>
+
+<h2>9. Logi serwera</h2>
+<p>Serwer może automatycznie rejestrować adres IP, datę i godzinę wizyty, adres żądanej strony, rodzaj przeglądarki oraz informacje o błędach technicznych. Dane te służą zapewnieniu bezpieczeństwa strony, diagnozowaniu problemów i zapobieganiu nadużyciom.</p>
+
+<h2>10. Twoje prawa</h2>
+<p>Na zasadach określonych w RODO możesz uzyskać dostęp do danych i ich kopię, żądać sprostowania lub usunięcia danych, ograniczenia ich przetwarzania oraz przeniesienia danych.</p>
+<p>Jeśli przetwarzam dane na podstawie prawnie uzasadnionego interesu, możesz wnieść sprzeciw z przyczyn związanych z Twoją szczególną sytuacją.</p>
+<p>Aby skorzystać ze swoich praw, napisz na <a href="mailto:hello@sudio.pl">hello@sudio.pl</a>.</p>
+<p>Jeśli uważasz, że przetwarzam dane niezgodnie z prawem, możesz złożyć skargę do <a href="https://uodo.gov.pl/">Prezesa Urzędu Ochrony Danych Osobowych</a>.</p>
+
+<h2>11. Zautomatyzowane podejmowanie decyzji</h2>
+<p>Nie wykorzystuję Twoich danych do profilowania ani podejmowania automatycznych decyzji, które wywołują wobec Ciebie skutki prawne lub w podobny sposób istotnie na Ciebie wpływają.</p>
+
+<h2>12. Zmiany polityki prywatności</h2>
+<p>Mogę aktualizować tę politykę w związku ze zmianami prawa, rozwojem strony lub wprowadzeniem nowych funkcji. Aktualną wersję zawsze znajdziesz na tej stronie.</p>
 HTML;

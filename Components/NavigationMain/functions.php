@@ -13,7 +13,11 @@ add_action('init', function (): void {
 
 add_filter('Flynt/addComponentData?name=NavigationMain', function (array $data): array {
     $data['menu'] = Timber::get_menu('navigation_main');
-    $data['homeLink'] = is_front_page() ? '#home' : home_url('/#home');
+    $data['homeLink'] = is_front_page() ? '#home' : \Flynt\Languages\url() . '#home';
+    if (is_front_page() || is_privacy_policy()) {
+        $data['languages'] = \Flynt\Languages\urls(is_privacy_policy());
+        $data['activeLanguage'] = \Flynt\Languages\text('pl', 'en');
+    }
     $logoId = get_theme_mod('custom_logo');
     if ($logoId) {
         $data['logo'] = [
