@@ -2,7 +2,7 @@ import { scenes } from './scenes'
 import { select } from './motion'
 import { criticalAssets, load, needsLoader, rememberVisit } from './loading'
 import { intro } from './intro'
-import { navigation } from './navigation'
+import { consumeAnchor, navigation } from './navigation'
 
 export default function init(host: HTMLElement) {
   const main = select(document, '#mainContent')
@@ -12,16 +12,22 @@ export default function init(host: HTMLElement) {
   function mount(enter = false) {
     teardown?.()
     teardown = undefined
+    const anchor = consumeAnchor(sections)
     if (reduced.matches || !sections.length) {
       host.removeAttribute('data-pending')
+      if (!sections.length) return
+      const stopNavigation = navigation(host, main, sections)
+      const stopAlign = enter && anchor ? alignInitialAnchor(anchor) : undefined
+      teardown = () => {
+        stopAlign?.()
+        stopNavigation()
+      }
       return
     }
 
     host.dataset.active = ''
     const scene = scenes(host, sections)
-    const target =
-      sections.find((section) => '#' + section.id === location.hash) ??
-      sections[0]
+    const target = anchor ?? sections[0]
     const events = new AbortController()
     let stopIntro: (() => void) | undefined
     let stopNavigation: (() => void) | undefined
@@ -48,12 +54,13 @@ export default function init(host: HTMLElement) {
     }
 
     if (!enter || host.hasAttribute('data-skip-intro')) {
+      if (anchor) scene.jump(anchor)
       finish()
       return
     }
     const assets = criticalAssets(target)
     if (!needsLoader(host, assets.images)) {
-      if (location.hash === '#' + target.id) scene.jump(target)
+      if (anchor) scene.jump(anchor)
       void Promise.allSettled(assets.tasks)
       finish()
       return
@@ -115,4 +122,36 @@ export default function init(host: HTMLElement) {
     window.removeEventListener('pageshow', restore)
     suspend()
   }
+}
+
+// Native fragment navigation can run before fonts and the project slider settle.
+function alignInitialAnchor(anchor: HTMLElement) {
+  const navigation = performance.getEntriesByType('navigation')[0] as
+    | PerformanceNavigationTiming
+    | undefined
+  if (navigation?.type === 'back_forward') return
+  const events = new AbortController()
+  const { signal } = events
+  const stop = () => events.abort()
+  for (const type of [
+    'wheel',
+    'touchstart',
+    'pointerdown',
+    'keydown',
+    'popstate',
+    'hashchange'
+  ])
+    window.addEventListener(type, stop, { signal, passive: true })
+
+  const align = async () => {
+    await document.fonts.ready
+    requestAnimationFrame(() => {
+      if (!signal.aborted && history.state?.sudioSection === anchor.id)
+        anchor.scrollIntoView({ behavior: 'instant' })
+      stop()
+    })
+  }
+  if (document.readyState === 'complete') void align()
+  else window.addEventListener('load', align, { signal, once: true })
+  return stop
 }

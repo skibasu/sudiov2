@@ -2,10 +2,25 @@
 <g>
 <rect id="Mgie&#197;&#130;ka &#194;&#183; szk&#197;&#130;o_2" x="-443" y="90" width="1250" height="908" fill="url(#paint5_radial_0_1)"/>
 <rect id="Morelowe &#197;&#155;wiat&#197;&#130;o" x="-20" y="286" width="620" height="528" fill="url(#paint6_radial_0_1)"/>
-<path id="Segment &#194;&#183; akwarium" d="M-37 550C85 463 183 359 325 405C473 453 538 607 477 798L447 784C483 605 414 486 307 464C191 440 98 583 -37 626V550Z" fill="url(#paint7_linear_0_1)"/>
-<path id="Odbicie przy podstawie" d="M142 737C143 558 308 415 459 457L446 495C324 466 162 604 175 739L142 737Z" fill="url(#paint9_linear_0_1)"/>
+<path id="Segment &#194;&#183; akwarium" d="M-37 550C85 463 183 359 325 405C473 453 538 607 477 798L447 784C483 605 414 486 307 464C191 440 98 583 -37 626V550Z" fill="url(#paint7_linear_0_1)" mask="url(#arc1)"/>
+<path id="Odbicie przy podstawie" d="M142 737C143 558 308 415 459 457L446 495C324 466 162 604 175 739L142 737Z" fill="url(#paint9_linear_0_1)" mask="url(#arc2)"/>
 </g>
 <defs>
+<radialGradient id="fadeEnd">
+<stop offset=".27" stop-color="black"/>
+<stop offset=".43" stop-color="black" stop-opacity=".87"/>
+<stop offset=".84" stop-color="black" stop-opacity=".13"/>
+<stop offset="1" stop-color="black" stop-opacity="0"/>
+</radialGradient>
+<mask id="arc1">
+<rect width="1440" height="1432" fill="white"/>
+<circle cx="462" cy="791" r="144" fill="url(#fadeEnd)"/>
+</mask>
+<mask id="arc2">
+<rect width="1440" height="1432" fill="white"/>
+<circle cx="452.5" cy="476" r="144" fill="url(#fadeEnd)"/>
+<circle cx="158.5" cy="738" r="144" fill="url(#fadeEnd)"/>
+</mask>
 <radialGradient id="paint5_radial_0_1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(182 544) scale(625 454)">
 <stop stop-color="#E1EAEF" stop-opacity="0.81"/>
 <stop offset="0.52" stop-color="#E1EAEF" stop-opacity="0.3402"/>

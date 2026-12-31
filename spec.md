@@ -25,7 +25,7 @@ Kolejność w tabeli odpowiada prezentacji projektu. Menu i kolejność sekcji w
 
 ### Ustalenia dla etapu 3
 
-- W HTML z serwera nagłówek z logo i nawigacją występuje raz w Home, w normalnym przepływie strony. Jego ruch po uruchomieniu etapu 4 opisuje [sekcja o animacjach](#animacje-i-slider). Na telefonie i tablecie widać logo, a linki menu są dostępne po przejściu do nich klawiaturą.
+- W HTML z serwera nagłówek z logo i nawigacją występuje raz w Home, w normalnym przepływie strony. Jego ruch po uruchomieniu etapu 4 opisuje [sekcja o animacjach](#animacje-i-slider). Na telefonie i tablecie nagłówek zawiera logo, flagę drugiego języka i okrągły przycisk menu. Panel wyświetla linki z menu WordPress w kroju Rethink Sans 20 px o wadze 400, z cienkimi separatorami. Zamyka się po wyborze linku, kliknięciu krzyżyka lub tła, naciśnięciu Escape oraz przejściu do widoku desktopowego. Przy ograniczonym ruchu otwiera się bez animacji.
 - W Home poniżej `46.5rem` laptop wypełnia szerokość między bocznymi paddingami sekcji. Grafiki Home (`home-mobile.webp`, `home-tablet.webp`, `home-desktop.webp`) i stolik Realizacji (`projects.webp`) są stałymi plikami w `assets/bgr/`. Nie mają pól w ACF i nie podlegają importowi do biblioteki mediów. Telefon, tablet i desktop mają osobne ustawienia perspektywy dla animacji ekranu. Po zmianie kadru należy dopasować cztery narożniki wyświetlacza.
 - Home korzysta na wszystkich ekranach z jednego pola Title z tekstem „Dobrze zaprojektowane. Solidnie zbudowane.”. Na wąskim telefonie dopasowujemy rozmiar, aby zachować całe wyrazy.
 - W FAQ wahadło Newtona korzysta z tego samego odtwarzacza co akwarium. Przezroczysty WebM odtwarza się w dwusekundowej pętli. Jeśli przeglądarka nie obsługuje przezroczystości filmu, pozostaje widoczna pierwsza klatka WebP.
@@ -98,12 +98,15 @@ Stany interaktywne korzystają z wariantów Tailwind `hover:`, `focus-visible:`,
 
 - Kod motywu piszemy po angielsku. Dotyczy to nazw plików, zmiennych, funkcji, klas, komponentów, kluczy, komentarzy i komunikatów technicznych.
 - Interfejs administracyjny WordPressa i ACF jest po angielsku. Obejmuje nazwy grup i pól, etykiety, opisy, instrukcje, podpowiedzi edytora, opcje wyboru, przyciski, komunikaty walidacji i ustawienia.
-- Treść strony pozostaje po polsku, również gdy jest zapisana jako wartość początkowa w kodzie lub edytowana w ACF. Przykładowo pole `Success Message` zawiera tekst „Dziękuję za wiadomość! Odpowiem tak szybko, jak tylko mogę. 🙂”. Polskie etykiety menu i adresy kotwic są niezależne od nazw w panelu.
+- Strona działa po polsku pod `/` i po angielsku pod `/en/`. Polityka prywatności korzysta z adresu WordPressa w wersji polskiej i `/en/privacy-policy/` w angielskiej. Jedna flaga w nagłówku prowadzi do drugiej wersji językowej tej samej strony.
+- W ACF oba języki korzystają z tych samych sekcji i wierszy. Zakładki `PL` i `EN` zawierają teksty, a `Shared` grupuje m.in. media, cele linków i listy. Puste pole angielskie korzysta z polskiej treści. Zachowujemy wspólne identyfikatory kotwic.
+- Angielskie nazwy menu edytujemy w `Appearance → Menus`, opisy zdjęć w bibliotece mediów, lokalizację i stopkę w `General Settings`. Adres odbiorcy jest wspólny. Język formularza decyduje o języku komunikatów i powiadomienia e-mail.
+- Przy przenoszeniu strony kopiujemy również bazę danych z tłumaczeniami. Pliki konfiguracyjne z treścią początkową nie nadpisują pól działającej strony.
 - Dokumentację projektu, w tym pliki `.md`, piszemy po polsku. Nazwy elementów panelu i identyfikatory przytaczamy w oryginalnym brzmieniu.
 
 ## Jedna strona i edycja ACF
 
-Home, Realizacje, Oferta, FAQ i Kontakt są sekcjami jednej strony WordPress. Menu prowadzi odpowiednio do `#home`, `#realizacje`, `#oferta`, `#faq` i `#kontakt`. Kotwica jest przypisana do rodzaju sekcji, więc jej adres pozostaje stabilny po edycji tytułu lub zmianie kolejności.
+Home, Realizacje, Oferta, FAQ i Kontakt są sekcjami jednej strony WordPress. Menu prowadzi odpowiednio do `#home`, `#realizacje`, `#oferta`, `#faq` i `#kontakt`. Po rozpoznaniu kotwicy zapisujemy sekcję w historii przeglądarki i usuwamy fragment z paska adresu, zachowując ścieżkę i parametry zapytania. Kotwica jest przypisana do rodzaju sekcji, więc jej adres pozostaje stabilny po edycji tytułu lub zmianie kolejności.
 
 Pola ACF definiujemy w PHP w motywie. Na nowej instalacji administrator wybiera w kokpicie „Set Up Sudio”. Motyw ustawia stronę główną, uzupełnia dane początkowe z `config/front-page.php` i tworzy menu, jeśli lokalizacja menu głównego jest wolna. Odbiorcę formularza administrator wpisuje osobno w General Settings → Contact.
 
@@ -134,7 +137,7 @@ Wymagania do wdrożenia po etapie 3 obejmują cały proces od wypełnienia pól 
 6. **Wiadomość HTML.** WordPress wysyła wiadomość przez `wp_mail()` i wtyczkę Resend. Szablon zawiera logo Sudio, czytelnie ułożone dane kontaktowe klienta oraz treść wiadomości. Dane z formularza wyświetlamy jako tekst z zachowaniem podziału na akapity.
 7. **Odbiorca.** Serwer pobiera adres z edytowalnego pola General Settings → Contact → Form Recipient, niezależnie od adresu pokazanego na stronie.
 8. **Odpowiedź do klienta.** W nagłówku `Reply-To` ustawiamy zweryfikowany pod względem formatu adres e-mail klienta. Nadawcą pozostaje adres skonfigurowany we wtyczce Resend.
-9. **Zdjęcia.** Pod wiadomością wyświetlamy spinacz, przycisk „Dodaj zdjęcia”, licznik i listę nazw z przyciskiem „Usuń”. Zdjęcia są opcjonalne. Można je dodawać partiami do 5 plików JPG, PNG lub WebP po maksymalnie 5 MB i 15 MB łącznie. Przeglądarka i serwer sprawdzają limity. Serwer sprawdza też zawartość plików. Zdjęcia trafiają jako załączniki do wiadomości, bez zapisu w bibliotece mediów. Po błędzie wysyłki użytkownik zachowuje wybór, po sukcesie lista się zeruje. Etykiety i komunikaty edytujemy w Contact → Form → Photos.
+9. **Załączniki.** Pod wiadomością wyświetlamy spinacz, przycisk „Dodaj pliki”, licznik i listę nazw z przyciskiem „Usuń”. Załączniki są opcjonalne. Można je dodawać partiami do 5 plików. Zdjęcia JPG, PNG i WebP mogą mieć do 5 MB każde i do 15 MB łącznie. Każdy PDF może mieć do 25 MB i nie wlicza się do limitu rozmiaru zdjęć. Zestawy przekraczające 25 MB wysyłamy w ponumerowanych wiadomościach ze wspólnym identyfikatorem. Przeglądarka i serwer sprawdzają limity. Serwer sprawdza też zawartość plików. Pliki trafiają jako załączniki do wiadomości, bez zapisu w bibliotece mediów. Po błędzie wysyłki użytkownik zachowuje wybór, po sukcesie lista się zeruje. Etykiety i komunikaty edytujemy w Contact → Form → Attachments.
 
 W Contact → Form administrator edytuje oddzielnie etykietę i podpowiedzi dla telefonu z tabletem oraz dla desktopu. Każde pole ma własny komunikat „Invalid Value Error”, a pola wymagane także „Required Field Error”. Te same teksty obowiązują przy walidacji w przeglądarce i po odpowiedzi serwera.
 
@@ -167,9 +170,9 @@ Postęp zależy od gotowości fontów, tła i obrazów docelowej sekcji. Nie nar
 
 | Wejście | Odsłonięcie sekcji |
 | --- | --- |
-| `/` lub `/#home` z loaderem | Logo gaśnie na środku białego ekranu. Tytuł, opis i przyciski płynnie zwiększają krycie od 0 do 100% przez 0,28 s bez przesunięcia. Równocześnie zaczynają się animacje biurka (1,05 s) i tła (0,7 s). Po ich zakończeniu pojawiają się kafelki usług. Na końcu cały nagłówek wysuwa się z góry przez 0,55 s. |
+| `/` lub `/#home` z loaderem | Logo gaśnie na środku białego ekranu. Fala odsłania stronę przez 0,8 s. Tytuł, opis i przyciski płynnie zwiększają krycie od 0 do 100% przez 0,28 s bez przesunięcia. Równocześnie zaczynają się animacje biurka (1,05 s) i tła (0,7 s). Po ich zakończeniu pojawiają się kafelki usług. Na końcu cały nagłówek wysuwa się z góry przez 0,55 s. |
 | `/` lub `/#home` bez loadera | Home jest od razu dostępne. |
-| Poprawna kotwica innej sekcji, gdy wyświetla się loader | Pod loaderem ustawiamy widok docelowy. Po zniknięciu logo od razu widać treść, a cały nagłówek wysuwa się z góry. |
+| Poprawna kotwica innej sekcji, gdy wyświetla się loader | Pod loaderem ustawiamy widok docelowy. Po zniknięciu logo fala odsłania treść, a następnie cały nagłówek wysuwa się z góry. |
 | Poprawna kotwica innej sekcji, gdy loader się nie wyświetla | Od razu pokazujemy docelową sekcję. |
 | Włączone `prefers-reduced-motion: reduce` | Pokazujemy docelową treść bez fali, animacji wejściowych i paralaksy. |
 
@@ -185,7 +188,7 @@ Każde z pięciu teł ma trzy wersje rozmiaru. W Realizacjach, Ofercie i Kontakc
 
 Nagłówek wyjeżdża razem z Home. Wraca od góry, gdy do końca Home zostaje 8% wysokości okna. Przy przewijaniu wstecz chowa się po przekroczeniu 20% i wraca na swoje miejsce przy początku strony. Aktywny link odpowiada sekcji widocznej w środku okna. Kolejność linków pozostaje niezależna od kolejności sekcji.
 
-Kliknięcie linku w menu lub logo uruchamia falę pod widocznym nagłówkiem. W trakcie przejścia ustawiamy docelową sekcję. Aktywny link ma krótkie limonkowe podkreślenie. Po najechaniu lub ustawieniu fokusu klawiaturą linia rozwija się do szerokości tekstu. Linki CTA korzystają z domyślnego przewijania przeglądarki. Przy zwykłym przewijaniu nie odtwarzamy fali. Shader WebGL działa tylko podczas przejścia. Przy braku WebGL działa eliptyczna maska CSS. Bez JS i przy ograniczonym ruchu zostają pierwotny nagłówek, statyczne tła i zwykłe kotwice.
+Kliknięcie linku w menu lub logo uruchamia falę pod widocznym nagłówkiem. W trakcie przejścia ustawiamy docelową sekcję. Aktywny link ma krótkie limonkowe podkreślenie. Po najechaniu lub ustawieniu fokusu klawiaturą linia rozwija się do szerokości tekstu. Linki CTA korzystają z domyślnego przewijania przeglądarki. Przy zwykłym przewijaniu nie odtwarzamy fali. Shader WebGL działa po loaderze i podczas przejścia między sekcjami. Przy braku WebGL działa eliptyczna maska CSS. Bez JS i przy ograniczonym ruchu zostają pierwotny nagłówek, statyczne tła i zwykłe kotwice.
 
 ### Slider Realizacji
 

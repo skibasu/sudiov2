@@ -493,7 +493,7 @@
   }
 
   .sudio-hero-nav {
-    @apply min-h-sudio-home-nav pt-4 md:pt-8 md:pb-2 lg:py-3;
+    @apply min-h-sudio-home-nav py-2 lg:py-3;
   }
 
   .sudio-hero {
@@ -689,6 +689,11 @@
 
   .sudio-aquarium {
     mask: url('./videos/aquarium-mask.svg') center / contain no-repeat;
+  }
+
+  /* Match the leg fade in aquarium-mask.svg on both the poster and video. */
+  .sudio-desk-fade {
+    mask-image: linear-gradient(black 85%, transparent);
   }
 
   .sudio-faq-art {

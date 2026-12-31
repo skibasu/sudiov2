@@ -2,13 +2,13 @@
 {% if gallery|default(false) %}
   <div class="sudio-track flex min-w-0 flex-wrap justify-center">
     {% for index in 1..total %}
-      <button type="button" aria-label="Pokaż projekt {{ index|e }} z {{ total|e }}" aria-pressed="{{ index == position ? 'true' : 'false' }}"
+      <button type="button" aria-label="{{ sudioText('Pokaż projekt', 'Show project')|e }} {{ index|e }}{{ sudioText(' z ', ' of ')|e }}{{ total|e }}" aria-pressed="{{ index == position ? 'true' : 'false' }}"
               class="grid h-11 w-9 cursor-pointer place-items-center rounded-full border-0 bg-transparent p-0"></button>
     {% endfor %}
   </div>
 {% else %}
   <span class="flex min-h-sudio-slider-height w-sudio-slider-rail flex-col items-center gap-3 py-2"
-        role="img" aria-label="Pozycja {{ position|e }} z {{ total|e }}">
+        role="img" aria-label="{{ sudioText('Pozycja', 'Position')|e }} {{ position|e }}{{ sudioText(' z ', ' of ')|e }}{{ total|e }}">
     {% for index in 1..total %}
       <span class="size-sudio-slider-dot rounded-full {{ index == position ? 'border-sudio-focus border-solid border-sudio-text bg-sudio-accent' : 'bg-sudio-text-muted' }}"></span>
     {% endfor %}

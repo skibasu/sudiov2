@@ -1,9 +1,24 @@
 <svg width="744" height="1133" viewBox="0 0 744 1133" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g>
-<path id="Rytm &#194;&#183; od g&#195;&#179;ry" d="M474 -20C671 164 720 317 551 502L604 515C786 351 763 133 617 -20H474Z" fill="url(#paint2_linear_0_1)"/>
-<path id="Odbicie przy laptopie" d="M389 489C400 416 453 349 548 335L553 370C481 379 437 430 422 481L389 489Z" fill="url(#paint4_linear_0_1)"/>
+<path id="Rytm &#194;&#183; od g&#195;&#179;ry" d="M474 -20C671 164 720 317 551 502L604 515C786 351 763 133 617 -20H474Z" fill="url(#paint2_linear_0_1)" mask="url(#arc1)"/>
+<path id="Odbicie przy laptopie" d="M389 489C400 416 453 349 548 335L553 370C481 379 437 430 422 481L389 489Z" fill="url(#paint4_linear_0_1)" mask="url(#arc2)"/>
 </g>
 <defs>
+<radialGradient id="fadeEnd">
+<stop offset=".27" stop-color="black"/>
+<stop offset=".43" stop-color="black" stop-opacity=".87"/>
+<stop offset=".84" stop-color="black" stop-opacity=".13"/>
+<stop offset="1" stop-color="black" stop-opacity="0"/>
+</radialGradient>
+<mask id="arc1">
+<rect width="744" height="1133" fill="white"/>
+<circle cx="577.5" cy="508.5" r="115" fill="url(#fadeEnd)"/>
+</mask>
+<mask id="arc2">
+<rect width="744" height="1133" fill="white"/>
+<circle cx="550.5" cy="352.5" r="74" fill="url(#fadeEnd)"/>
+<circle cx="405.5" cy="485" r="74" fill="url(#fadeEnd)"/>
+</mask>
 <linearGradient id="paint2_linear_0_1" x1="551.859" y1="1.4" x2="823.77" y2="296.449" gradientUnits="userSpaceOnUse">
 <stop stop-color="#FF893C" stop-opacity="0.93"/>
 <stop offset="0.38" stop-color="#FFAD64" stop-opacity="0.95"/>

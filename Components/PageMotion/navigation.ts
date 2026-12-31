@@ -2,16 +2,29 @@ import { ease, gsap, select, timing } from './motion'
 import type { Scenes } from './scenes'
 import { wave } from './wave'
 
+// Keep real anchors for shared links and browsers without JavaScript.
+export function consumeAnchor(sections: HTMLElement[]) {
+  const section = sections.find((item) => '#' + item.id === location.hash)
+  if (section) {
+    history.replaceState(
+      { ...history.state, sudioSection: section.id },
+      '',
+      location.pathname + location.search
+    )
+  }
+  return section
+}
+
 export function navigation(
   host: HTMLElement,
   main: HTMLElement,
   sections: HTMLElement[],
-  scene: Scenes
+  scene?: Scenes
 ) {
   const events = new AbortController()
   const { signal } = events
   const curtain = select(host, '.sudio-curtain')
-  const { header } = scene
+  const header = scene?.header.element
   const footer =
     main.parentElement?.querySelector<HTMLElement>('[data-site-footer]')
   let transition: gsap.core.Timeline | undefined
@@ -54,7 +67,13 @@ export function navigation(
     if (transition) return
     const focus = () => section.focus({ preventScroll: true })
     const updateHistory = () => {
-      if (location.hash !== link.hash) history.pushState(null, '', link.hash)
+      if (history.state?.sudioSection !== section.id || location.hash) {
+        history.pushState(
+          { ...history.state, sudioSection: section.id },
+          '',
+          location.pathname + location.search
+        )
+      }
     }
     const distance = Math.abs(section.getBoundingClientRect().top)
     if (distance < 1) {
@@ -62,7 +81,7 @@ export function navigation(
       focus()
       return
     }
-    if (!header.element.contains(link) && !footer?.contains(link)) {
+    if (!scene || (!header?.contains(link) && !footer?.contains(link))) {
       updateHistory()
       focus()
       section.scrollIntoView()
@@ -98,13 +117,16 @@ export function navigation(
   }
   function restore() {
     finish()
-    const target = sections.find((item) => '#' + item.id === location.hash)
-    if (target) scene.jump(target)
-    else if (!location.hash) scene.jump(sections[0])
+    const target = consumeAnchor(sections)
+    if (!target) return
+    if (scene) scene.jump(target)
+    else target.scrollIntoView()
   }
   main.addEventListener('click', navigate, { signal })
   footer?.addEventListener('click', navigate, { signal })
-  header.element.addEventListener('click', navigate, { signal })
+  header?.addEventListener('click', navigate, { signal })
+  // Let the browser restore the actual scroll offset for same-URL history entries.
+  window.addEventListener('popstate', finish, { signal })
   window.addEventListener('hashchange', restore, { signal })
   window.addEventListener('wheel', finish, { signal, passive: true })
   window.addEventListener('touchmove', finish, { signal, passive: true })

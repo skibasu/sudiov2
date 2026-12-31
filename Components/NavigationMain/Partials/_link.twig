@@ -1,4 +1,4 @@
-<a class="sudio-nav-link relative block px-3 py-2 text-sudio-navigation no-underline {{ hover|default(false) ? 'is-hover' : '' }}"
+<a class="sudio-nav-link relative text-sudio-navigation no-underline {{ mobile|default(false) ? 'flex min-h-16 w-fit items-center py-2 font-normal after:inset-x-0 after:bottom-3' : 'block px-3 py-2' }} {{ hover|default(false) ? 'is-hover' : '' }}"
    href="{{ item.link|e('esc_url') }}"
    {% if current|default(false) %}aria-current="page"{% endif %}
    {% if item.is_external|default(false) or item.is_target_blank|default(false) %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.title|e }}</a>

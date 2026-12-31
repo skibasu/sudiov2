@@ -2,10 +2,20 @@
 <g>
 <rect id="Porcelana" x="-609" y="757" width="1292" height="574" fill="url(#paint6_radial_0_1)"/>
 <rect id="Morelowe &#197;&#155;wiat&#197;&#130;o" x="6" y="834" width="610" height="308" fill="url(#paint7_radial_0_1)"/>
-<path id="Rytm &#194;&#183; akwarium" d="M-74 944C58 971 185 797 337 868C503 944 528 1091 564 1243L513 1244C490 1114 424 981 305 937C189 894 58 1060 -77 1043L-74 944Z" fill="url(#paint8_linear_0_1)"/>
+<path id="Rytm &#194;&#183; akwarium" d="M-74 944C58 971 185 797 337 868C503 944 528 1091 564 1243L513 1244C490 1114 424 981 305 937C189 894 58 1060 -77 1043L-74 944Z" fill="url(#paint8_linear_0_1)" mask="url(#arc1)"/>
 <path id="Kontur &#194;&#183; akwarium" d="M-72 930C55 957 188 785 342 854C509 929 547 1102 578 1253" stroke-width="1.1" stroke-linecap="round" stroke="url(#paint9_linear_0_1)"/>
 </g>
 <defs>
+<radialGradient id="fadeEnd">
+<stop offset=".27" stop-color="black"/>
+<stop offset=".43" stop-color="black" stop-opacity=".87"/>
+<stop offset=".84" stop-color="black" stop-opacity=".13"/>
+<stop offset="1" stop-color="black" stop-opacity="0"/>
+</radialGradient>
+<mask id="arc1">
+<rect width="744" height="2266" fill="white"/>
+<circle cx="538.5" cy="1243.5" r="107" fill="url(#fadeEnd)"/>
+</mask>
 <radialGradient id="paint6_radial_0_1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(37 1044) scale(646 287)">
 <stop stop-color="#DFE9EF" stop-opacity="0.81"/>
 <stop offset="0.52" stop-color="#DFE9EF" stop-opacity="0.3402"/>

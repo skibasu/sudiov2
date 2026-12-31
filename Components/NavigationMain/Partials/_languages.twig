@@ -1,0 +1,18 @@
+{% set code = activeLanguage == 'pl' ? 'en' : 'pl' %}
+{% set label = code == 'pl' ? 'Polski' : 'English' %}
+<a class="ml-auto grid size-11 shrink-0 place-items-center rounded-full no-underline hover:bg-sudio-hover focus-visible:outline-sudio-text"
+   data-language-switch lang="{{ code|e }}" hreflang="{{ code|e }}" href="{{ languages[code]|e('esc_url') }}"
+   aria-label="{{ label|e }}" title="{{ label|e }}">
+  <svg class="block h-3 w-4.5 rounded-xs outline outline-sudio-border" viewBox="0 0 36 24" aria-hidden="true">
+    {% if code == 'pl' %}
+      <path fill="#fff" d="M0 0h36v24H0z"/>
+      <path fill="#dc143c" d="M0 12h36v12H0z"/>
+    {% else %}
+      <path fill="#012169" d="M0 0h36v24H0z"/>
+      <path stroke="#fff" stroke-width="5" d="M0 3l36 18M0 21L36 3"/>
+      <path fill="#c8102e" d="M0 3l18 9h-3.6L0 4.8zM36 21l-18-9h3.6L36 19.2zM0 21l18-9v1.8L0 22.8zM36 3l-18 9v-1.8L36 1.2z"/>
+      <path stroke="#fff" stroke-width="8" d="M18 0v24M0 12h36"/>
+      <path stroke="#c8102e" stroke-width="4.8" d="M18 0v24M0 12h36"/>
+    {% endif %}
+  </svg>
+</a>

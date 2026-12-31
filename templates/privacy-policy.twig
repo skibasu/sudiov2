@@ -7,12 +7,12 @@
     </header>
     <main id="mainContent" class="sudio-policy py-10 md:py-16">
       <div class="sudio-container">
-        <h1 class="mx-auto my-0 max-w-sudio-reading wrap-anywhere text-sudio-h1">{{ post.title|e }}</h1>
+        <h1 class="mx-auto my-0 max-w-sudio-reading wrap-anywhere text-sudio-h1">{{ policyTitle|e }}</h1>
       </div>
       {% if function('post_password_required') %}
         {{ function('get_the_password_form') }}
       {% else %}
-        {% for component in post.meta('pageComponents') %}
+        {% for component in blocks %}
           {{ renderComponent(component) }}
         {% else %}
           <div class="sudio-section">

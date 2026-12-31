@@ -1,5 +1,5 @@
 <div class="min-w-0 text-sudio-caption font-normal" data-photos
-  data-limit="{{ limits.count }}" data-bytes="{{ limits.bytes }}" data-total="{{ limits.total }}"
+  data-limit="{{ limits.count }}" data-bytes="{{ limits.bytes }}" data-pdf-bytes="{{ limits.pdfBytes }}" data-total="{{ limits.total }}"
   data-errors="{{ photos|json_encode|e('html_attr') }}">
   <input hidden type="file" accept="{{ limits.accept|e('html_attr') }}" multiple>
   <div class="flex items-center gap-3">

@@ -1,8 +1,18 @@
 <svg width="402" height="966" viewBox="0 0 402 966" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g>
-<path id="&#197;&#129;uk &#194;&#183; odbicie" d="M-14 229C77 218 150 268 183 342L156 359C116 284 47 264 -14 281V229Z" fill="url(#paint4_linear_0_1)"/>
+<path id="&#197;&#129;uk &#194;&#183; odbicie" d="M-14 229C77 218 150 268 183 342L156 359C116 284 47 264 -14 281V229Z" fill="url(#paint4_linear_0_1)" mask="url(#arc1)"/>
 </g>
 <defs>
+<radialGradient id="fadeEnd">
+<stop offset=".27" stop-color="black"/>
+<stop offset=".43" stop-color="black" stop-opacity=".87"/>
+<stop offset=".84" stop-color="black" stop-opacity=".13"/>
+<stop offset="1" stop-color="black" stop-opacity="0"/>
+</radialGradient>
+<mask id="arc1">
+<rect width="402" height="966" fill="white"/>
+<circle cx="169.5" cy="350.5" r="67" fill="url(#fadeEnd)"/>
+</mask>
 <linearGradient id="paint4_linear_0_1" x1="-14" y1="252.472" x2="157.233" y2="325.37" gradientUnits="userSpaceOnUse">
 <stop stop-color="#FFAD64" stop-opacity="0.54"/>
 <stop offset="0.46" stop-color="#FFAD64" stop-opacity="0.29"/>

@@ -12,8 +12,13 @@ add_action('wp', function (): void {
     }
 
     $pageId = get_queried_object_id();
-    $title = trim((string) get_field('field_sudioSeo_seoTitle', $pageId));
-    $description = trim((string) get_field('field_sudioSeo_seoDescription', $pageId));
+    $read = static function (string $field) use ($pageId): string {
+        $key = 'field_sudioSeo_' . $field;
+        $translated = \Flynt\Languages\english() ? get_field($key . 'En', $pageId) : '';
+        return trim((string) ($translated ?: get_field($key, $pageId)));
+    };
+    $title = $read('seoTitle');
+    $description = $read('seoDescription');
 
     if ($title !== '') {
         add_filter('pre_get_document_title', static fn ($current) => $current ?: esc_html($title));
